@@ -21,6 +21,20 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://donialabstech.online/blog/2026-11-30-am.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <news:news xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+      <news:publication>
+        <news:name>DONIA LABS TECH</news:name>
+        <news:language>ar</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-30</news:publication_date>
+      <news:title>كيف تستعمل الذكاء الاصطناعي لتحسين إنتاجيتك اليومية</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://donialabstech.online/blog/2026-11-29.html</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
@@ -1544,20 +1558,6 @@
       </news:publication>
       <news:publication_date>2026-10-01</news:publication_date>
       <news:title>كيف تستخدم تلخيص المستندات الطويلة آلياً لتوفير ساعة من وقتك يومياً</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://donialabstech.online/blog/2026-09-30-am.html</loc>
-    <lastmod>2026-09-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-    <news:news xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
-      <news:publication>
-        <news:name>DONIA LABS TECH</news:name>
-        <news:language>ar</news:language>
-      </news:publication>
-      <news:publication_date>2026-09-30</news:publication_date>
-      <news:title>كيف تستعمل الذكاء الاصطناعي لتحسين إنتاجيتك اليومية</news:title>
     </news:news>
   </url>
   <url>
