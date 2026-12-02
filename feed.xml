@@ -6,13 +6,26 @@
   <link>https://donialabstech.online</link>
   <description>أحدث مقالات التكنولوجيا، الذكاء الاصطناعي، وريادة الأعمال الرقمية من مختبر DONIA LABS TECH</description>
   <language>ar</language>
-  <lastBuildDate>Tue, 01 Dec 2026 08:38:52 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 08:01:19 +0000</lastBuildDate>
   <atom:link href="https://donialabstech.online/feed.xml" rel="self" type="application/rss+xml"/>
   <image>
     <url>https://donialabstech.online/images/daoud-touina.jpg</url>
     <title>DONIA LABS TECH — مدونة مختبر الأفكار الذكية</title>
     <link>https://donialabstech.online</link>
   </image>
+  <item>
+    <title>بناء فريق عمل عن بعد فعّال: أدوات ونصائح عملية</title>
+    <link>https://donialabstech.online/blog/2026-12-02-am.html</link>
+    <guid isPermaLink="true">https://donialabstech.online/blog/2026-12-02-am.html</guid>
+    <description>📝 بناء فريق عمل عن بعد فعّال: أدوات ونصائح عملية
+
+دليل عملي لرواد الأعمال الجزائريين لبناء فريق عن بعد منظم وفعّال، يغطي اختيار الأدوات، تنظيم العمل، بناء الثقة، وتجنب الأخطاء الشائعة، مع أمثلة واقعية من السوق
+
+🔗 https://donialabstech.online/blog/2026-12-02-am.html</description>
+    <author>noreply@donialabstech.online (Daoud Touina)</author>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+    <enclosure url="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=1200&amp;q=80" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>التكامل مع أدوات الذكاء الاصطناعي: دليل عملي لغير المبرمجين</title>
     <link>https://donialabstech.online/blog/2026-12-01.html</link>
@@ -233,19 +246,6 @@
     <author>noreply@donialabstech.online (Daoud Touina)</author>
     <pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>
     <enclosure url="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&amp;q=80" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>بناء فريق عمل عن بعد فعّال: أدوات ونصائح عملية</title>
-    <link>https://donialabstech.online/blog/2026-11-22-am.html</link>
-    <guid isPermaLink="true">https://donialabstech.online/blog/2026-11-22-am.html</guid>
-    <description>📝 بناء فريق عمل عن بعد فعّال: أدوات ونصائح عملية
-
-دليل عملي لرواد الأعمال الجزائريين لبناء فريق عن بعد منتج، يغطي اختيار الأدوات، تنظيم التواصل، إدارة المهام، وبناء الثقة عبر المسافات.
-
-🔗 https://donialabstech.online/blog/2026-11-22-am.html</description>
-    <author>noreply@donialabstech.online (Daoud Touina)</author>
-    <pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>
-    <enclosure url="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=1200&amp;q=80" type="image/jpeg" length="0"/>
   </item>
   <item>
     <title>متى تتوقف عن التخمين وتبدأ بدراسة جدوى مصغرة؟</title>
