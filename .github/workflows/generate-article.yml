@@ -1,15 +1,16 @@
-name: Generate Daily Article
+name: نشر مقال الذكاء يربح — الاثنين والخميس
 
 on:
   schedule:
-    - cron: '0 18 * * *'   # 18:00 UTC daily
+    - cron: '0 7 * * 1'   # الاثنين  07:00 UTC = 08:00 توقيت الجزائر
+    - cron: '0 7 * * 4'   # الخميس   07:00 UTC = 08:00 توقيت الجزائر
   workflow_dispatch:
     inputs:
       forced_topic:
-        description: 'موضوع محدد (اختياري)'
+        description: 'موضوع محدد (اختياري) — مثال: ChatGPT كيف تكسب من كتابة المحتوى'
         required: false
       forced_area:
-        description: 'القسم (marketing / tech / entrepreneurship)'
+        description: 'القسم (ai_earn / products / entrepreneurship)'
         required: false
       force_overwrite:
         description: 'استبدال مقال اليوم إن كان موجوداً (للاختبار فقط)'
