@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """
-generate_daily_article.py v3 — Diverse topics + DONIA LABS TECH products
---------------------------------------------------------------------------
-4 topic areas rotate in a planned schedule so content stays diverse
-and consistent with the brand identity of DONIA LABS TECH:
-  Mon/Thu → Digital Marketing & Community
-  Tue/Fri → Platform Building & Technology
-  Wed/Sat → Entrepreneurship & AI Business
-  Sun     → DONIA LABS TECH Products (IntelliCore, DSS, QualTech, VOTE…)
+generate_daily_article.py v4 — سلسلة "الذكاء يربح" + منتجات DONIA LABS TECH
+------------------------------------------------------------------------------
+جدول النشر: الاثنين والخميس فقط (مرتان في الأسبوع)
+  الاثنين → سلسلة "الذكاء يربح": أداة AI + كيف تكسب منها (ai_earn)
+  الخميس  → سلسلة "الذكاء يربح": استمرار الحلقات (ai_earn)
+
+كل حلقة = أداة ذكاء اصطناعي + طريقة ربح عملية مباشرة
+مع الترويج الطبيعي لمتجر DONIA LABS TECH على Payhip
 
 Required env var:
   DEEPSEEK_API_KEY — set as GitHub secret
 
-Run by: .github/workflows/generate-article.yml
+Run by: .github/workflows/generate-article.yml (Mon + Thu 07:00 UTC)
 """
 import json, os, re, sys, urllib.request, urllib.error
 from datetime import datetime, timezone
@@ -24,8 +24,53 @@ AUTHOR_NAME    = "Daoud Touina"
 AUTHOR_TITLE   = "رائد أعمال | مؤسس مختبر الأفكار الذكية وقائد المشاريع"
 MAX_ARTICLES   = 60
 
-# ─── 4 rotating areas — the 4th (products) runs every Sunday ─────────────────
+# ─── سلسلة "الذكاء يربح" — 20 حلقة (Mon + Thu) ────────────────────────────────
+# كل حلقة: أداة AI واحدة + طريقة ربح عملية — تُكمل بعضها كحلقات متسلسلة
 TOPIC_ROTATION = {
+    # Area ai_earn — سلسلة "الذكاء يربح" (days: Mon, Thu)
+    "ai_earn": [
+        # الحلقة 1
+        "الحلقة 1 | الذكاء يربح: ChatGPT — كيف تكسب من كتابة المحتوى العربي بـ AI",
+        # الحلقة 2
+        "الحلقة 2 | الذكاء يربح: Canva AI — بيع تصاميم احترافية على Fiverr بدون خبرة مسبقة",
+        # الحلقة 3
+        "الحلقة 3 | الذكاء يربح: كيف حوّلت أداة AI إلى منتج رقمي أبيعه على Payhip — تجربتي مع CALCTER PRO",
+        # الحلقة 4
+        "الحلقة 4 | الذكاء يربح: Midjourney — بيع صور الذكاء الاصطناعي وكسب مئات الدولارات",
+        # الحلقة 5
+        "الحلقة 5 | الذكاء يربح: DeepSeek — بناء خدمة ترجمة وكتابة مدفوعة بالذكاء الاصطناعي",
+        # الحلقة 6
+        "الحلقة 6 | الذكاء يربح: ElevenLabs — كسب المال من تحويل النص لصوت عربي احترافي",
+        # الحلقة 7
+        "الحلقة 7 | الذكاء يربح: HeyGen — صناعة فيديوهات AI بدون كاميرا وبيعها للشركات",
+        # الحلقة 8
+        "الحلقة 8 | الذكاء يربح: Gamma.app — بناء عروض تقديمية بالذكاء الاصطناعي وبيعها",
+        # الحلقة 9
+        "الحلقة 9 | الذكاء يربح: Payhip — بناء متجرك الرقمي من الصفر وبيع منتجاتك للعالم",
+        # الحلقة 10
+        "الحلقة 10 | الذكاء يربح: Make.com — بناء أتمتة ذكية وبيعها للمشاريع الصغيرة",
+        # الحلقة 11
+        "الحلقة 11 | الذكاء يربح: Notion AI — خدمة إدارة أعمال بالذكاء الاصطناعي تبدأ بها اليوم",
+        # الحلقة 12
+        "الحلقة 12 | الذكاء يربح: Remove.bg — خدمة بسيطة ودخل حقيقي من تحرير الصور",
+        # الحلقة 13
+        "الحلقة 13 | الذكاء يربح: GitHub Copilot — مضاعفة إنتاجيتك كمطور وتقديم خدمات أسرع",
+        # الحلقة 14
+        "الحلقة 14 | الذكاء يربح: Perplexity AI — بناء خدمة بحث وتقارير للشركات بالذكاء الاصطناعي",
+        # الحلقة 15
+        "الحلقة 15 | الذكاء يربح: Runway ML — توليد فيديوهات احترافية بالذكاء الاصطناعي وبيعها",
+        # الحلقة 16
+        "الحلقة 16 | الذكاء يربح: Claude — بناء وكيل ذكي لعملك يعمل 24 ساعة",
+        # الحلقة 17
+        "الحلقة 17 | الذكاء يربح: Zapier — أتمتة أعمال عملائك وتحصيل اشتراك شهري",
+        # الحلقة 18
+        "الحلقة 18 | الذكاء يربح: Descript — تحرير الفيديو بالذكاء الاصطناعي وبناء خدمة بودكاست",
+        # الحلقة 19
+        "الحلقة 19 | الذكاء يربح: AI Agents — بناء وكلاء ذكيين للشركات الصغيرة وكسب دخل متكرر",
+        # الحلقة 20
+        "الحلقة 20 | الذكاء يربح: تلخيص الموسم — 20 أداة AI + 20 طريقة ربح + خطوتك التالية",
+    ],
+
     # Area A — Digital Marketing & Community (days: Mon, Thu)
     "marketing": [
         "كيف تستثمر المحتوى المرئي لزيادة مبيعاتك دون ميزانية كبيرة",
@@ -235,13 +280,14 @@ AR_MONTHS = {1:"جانفي",2:"فيفري",3:"مارس",4:"أفريل",5:"ماي
 AR_DAYS   = ["الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"]
 
 IMAGE_POOL = {
+    "ai_earn":         "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=1200&q=80",
     "marketing":       "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&q=80",
     "tech":            "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=1200&q=80",
     "entrepreneurship":"https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=1200&q=80",
     "products":        "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=1200&q=80",
 }
 
-# روابط منتجات DONIA LABS TECH — تُضمَّن في prompt قسم products
+# روابط منتجات DONIA LABS TECH — تُضمَّن في prompt قسم products و ai_earn
 PRODUCT_LINKS = {
     "DONIA SMART SCHOOL": "https://dss-license-server.onrender.com",
     "IntelliCore":         "https://intellicore-five.vercel.app",
@@ -249,7 +295,10 @@ PRODUCT_LINKS = {
     "DONIA VOTE":          "https://donia-vote.vercel.app",
     "مساعد المدير الذكي": "https://donia-principal-agent.vercel.app",
     "DoniaNova":           "https://donianova.vercel.app",
+    "CALCTER PRO":         "https://payhip.com/builder/public",
 }
+
+PAYHIP_STORE = "https://payhip.com/DONIALABSTECH"
 
 def ar_date(dt):
     return f"{AR_DAYS[dt.weekday()]}، {dt.day} {AR_MONTHS[dt.month]} {dt.year}"
@@ -257,7 +306,7 @@ def ar_date(dt):
 def pick_area_and_topic(existing_titles, now):
     """Pick topic area based on weekday, then rotate through unused topics."""
     weekday = now.weekday()  # 0=Mon … 6=Sun
-    if weekday in (0, 3):   area = "marketing"
+    if weekday in (0, 3):   area = "ai_earn"       # الاثنين والخميس = سلسلة "الذكاء يربح"
     elif weekday in (1, 4): area = "tech"
     elif weekday == 6:      area = "products"       # الأحد = منتجات DONIA LABS TECH
     else:                   area = "entrepreneurship"
@@ -275,6 +324,40 @@ def pick_area_and_topic(existing_titles, now):
     return forced_area, candidates[0]
 
 def build_prompt(topic, area, date_str):
+    # سلسلة "الذكاء يربح" — حلقة تجمع أداة AI + طريقة ربح + ترويج لمتجر Payhip
+    if area == "ai_earn":
+        calcter_url = PRODUCT_LINKS["CALCTER PRO"]
+        return f"""أنت كاتب محتوى متخصص في الذكاء الاصطناعي والربح الرقمي، تكتب لمدونة DONIA LABS TECH.
+اكتب حلقة من سلسلة "الذكاء يربح" حول: "{topic}"
+تاريخ اليوم: {date_str}
+
+السياق — سلسلة "الذكاء يربح":
+- سلسلة حلقات متسلسلة تجمع أداة AI واحدة + طريقة ربح عملية مباشرة
+- الجمهور: شباب جزائري وعربي يريد الربح من الإنترنت بأدوات الذكاء الاصطناعي
+- الهدف: إلهام + خطوات عملية + ترويج طبيعي لمنتجات DONIA LABS TECH
+
+روابط مهمة (استخدمها بشكل طبيعي في المحتوى):
+  • CALCTER PRO (حاسبة رقمية، منتج رقمي فوري): {calcter_url}
+  • متجر DONIA LABS TECH الرقمي: {PAYHIP_STORE}
+
+القواعد الإلزامية:
+- ابدأ بسؤال استفزازي أو قصة قصيرة تُشوّق القارئ
+- اشرح الأداة المذكورة في العنوان: ما هي، لماذا مفيدة، كيف تبدأ بها مجاناً أو بتكلفة بسيطة
+- اشرح طريقة الربح خطوة بخطوة (3-5 خطوات عملية)
+- اذكر أرقاماً واقعية أو تقريبية (دخل، وقت، تكلفة)
+- إذا كانت الحلقة رقم 3 أو تذكر Payhip: اذكر CALCTER PRO مع رابطه كمثال ملهم
+- في الخاتمة: دعوة لزيارة متجر {PAYHIP_STORE} لاكتشاف المنتجات الرقمية
+- لا تبدأ بـ "في عصر..." أو عبارات مبهمة
+- أسلوب مباشر وحماسي ومُحفّز
+
+أعد الإجابة بهذا الشكل فقط (بدون أي نص إضافي):
+
+عنوان: <عنوان جذاب يذكر الأداة وطريقة الربح>
+ملخص: <جملتان تُشوّقان وتذكران الفائدة العملية>
+وسوم: <3 وسوم مفصولة بفاصلة تشمل اسم الأداة و#الذكاء_يربح>
+---
+<محتوى Markdown: يبدأ بـ ## (لا #)، 4-5 أقسام، 600-800 كلمة، يختتم برابط المتجر>"""
+
     # قسم المنتجات — prompt خاص يذكر الروابط ويُنتج مقال تسويقي تقني
     if area == "products":
         links_block = "\n".join(
@@ -307,7 +390,7 @@ def build_prompt(topic, area, date_str):
         "marketing":       "التسويق الرقمي وبناء المجتمعات",
         "tech":            "بناء المنصات والتكنولوجيا",
         "entrepreneurship":"ريادة الأعمال الرقمية والذكاء الاصطناعي",
-    }[area]
+    }.get(area, "الذكاء الاصطناعي والمحتوى الرقمي")
 
     return f"""أنت كاتب متخصص في {area_context} لمختبر DONIA LABS TECH الرقمي.
 اكتب مقالاً احترافياً عملياً حول: "{topic}"
