@@ -33,7 +33,7 @@
 <meta name="twitter:image" content="https://donialabstech.online/images/og-donia-labs-tech.jpg">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://donialabstech.online/#org","name":"DONIA LABS TECH","alternateName":["مختبر الأفكار الذكية","دونيا لابس تك"],"url":"https://donialabstech.online/","logo":"https://donialabstech.online/images/favicon-192.png","image":"https://donialabstech.online/images/og-donia-labs-tech.jpg","slogan":"حلول رقمية مبتكرة","description":"مختبر رقمي يعمل عن بُعد بالكامل، يبني منصات الذكاء الاصطناعي والمواقع الاحترافية وحلول التعليم الرقمي.","email":"contact@donialabstech.online","telephone":"+213674661737","areaServed":["DZ","Arab world"],"knowsLanguage":["ar","fr","en"],"founder":{"@type":"Person","name":"Daoud Touina","alternateName":"داود طوينة","jobTitle":"Founder & Technical Lead","image":"https://donialabstech.online/images/daoud-touina-hd.jpg"},"sameAs":["https://www.youtube.com/@Donialabstech","https://t.me/donialabstech","https://www.linkedin.com/in/daoud-touina-8a9049134","https://www.instagram.com/daoud_touina","https://www.facebook.com/share/1BnXCMnQfs/"]},
+{"@type":"Organization","@id":"https://donialabstech.online/#org","name":"DONIA LABS TECH","alternateName":["مختبر الأفكار الذكية","دونيا لابس تك"],"url":"https://donialabstech.online/","logo":"https://donialabstech.online/images/favicon-192.png","image":"https://donialabstech.online/images/og-donia-labs-tech.jpg","slogan":"حلول رقمية مبتكرة","description":"مختبر رقمي يعمل عن بُعد بالكامل، يبني منصات الذكاء الاصطناعي والمواقع الاحترافية وحلول التعليم الرقمي.","email":"contact@donialabstech.online","telephone":"+213674661737","areaServed":["DZ","Arab world"],"knowsLanguage":["ar","fr","en"],"founder":{"@type":"Person","name":"Daoud Touina","alternateName":"داود طوينة","jobTitle":"Founder & Technical Lead","image":"https://donialabstech.online/images/daoud-circle.jpg"},"sameAs":["https://www.youtube.com/@Donialabstech","https://t.me/donialabstech","https://www.linkedin.com/in/daoud-touina-8a9049134","https://www.instagram.com/daoud_touina","https://www.facebook.com/share/1BnXCMnQfs/"]},
 {"@type":"WebSite","@id":"https://donialabstech.online/#site","url":"https://donialabstech.online/","name":"DONIA LABS TECH | مختبر الأفكار الذكية","inLanguage":["ar","fr","en"],"publisher":{"@id":"https://donialabstech.online/#org"}}
 ]}
 </script>
@@ -190,7 +190,33 @@ section{padding:clamp(72px,10vw,120px) 0}
 .creds{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
 .creds li{display:flex;gap:12px;align-items:flex-start;color:var(--mist)}
 .creds svg.i{color:var(--gold);margin-top:4px}
-@media(max-width:860px){.founder{grid-template-columns:1fr}.photo{max-width:380px}}
+@media(max-width:860px){.founder{grid-template-columns:1fr}.photo{max-width:380px}.ascent{max-width:420px}}
+/* founder ascent visual */
+.ascent{position:relative;max-width:520px;width:100%;justify-self:center}
+.asc-stage{position:relative;aspect-ratio:500/620}
+.asc-bg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.asc-bg .rays{transform-origin:250px 232px;animation:rays 40s linear infinite;opacity:.8}
+@keyframes rays{to{transform:rotate(360deg)}}
+.asc-bg .se{opacity:.25;animation:stepon 4.2s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes stepon{0%,100%{opacity:.25}20%,45%{opacity:1}}
+.asc-bg .arc{stroke-dasharray:6 9;animation:dash 2.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-30}}
+.asc-bg .pt{opacity:0;animation:float var(--u) ease-in infinite;animation-delay:var(--d)}
+@keyframes float{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-200px)}}
+.asc-bg .star{transform-box:fill-box;transform-origin:center;animation:twinkle 2.6s ease-in-out infinite}
+@keyframes twinkle{50%{transform:scale(1.35) rotate(45deg);opacity:.7}}
+.portrait{position:absolute;left:20%;top:12.9%;width:60%;aspect-ratio:1;border-radius:50%;z-index:1}
+.portrait::before{content:"";position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(from var(--a,0deg),var(--gold2),var(--gold) 20%,transparent 35%,var(--blue) 50%,transparent 65%,var(--gold) 85%,var(--gold2));animation:spin 6s linear infinite;z-index:-1}
+.portrait::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 3px rgba(7,22,52,.9),inset 0 -40px 60px -30px rgba(7,22,52,.7),0 0 60px 6px rgba(233,185,73,.35),0 0 120px 20px rgba(46,139,255,.18);pointer-events:none}
+.portrait picture,.portrait img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.portrait img{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.ascent:hover .portrait img{transform:scale(1.04)}
+.portrait picture{overflow:hidden;border-radius:50%}
+.asc-cap{text-align:center;margin-top:-6px}
+.asc-cap b{display:block;font:800 clamp(24px,3vw,34px)/1.3 var(--disp);background:linear-gradient(90deg,var(--gold2),var(--gold),#fff1c2,var(--gold2));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
+@keyframes sheen{to{background-position:200% 0}}
+.asc-cap span{display:block;margin-top:6px;font:700 12px var(--disp);letter-spacing:3px;color:var(--mist)}
+
 
 /* packages */
 .packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
@@ -444,7 +470,34 @@ footer a:hover{color:var(--gold2)}
 
 <section id="founder">
  <div class="wrap founder">
-  <div class="photo" data-r><picture><source srcset="images/daoud-touina.webp" type="image/webp"><img src="images/daoud-touina-hd.jpg" alt="داود طوينة، مؤسس DONIA LABS TECH" loading="lazy" width="768" height="960"></picture><span class="sig">DAOUD TOUINA · FOUNDER</span></div>
+  <div class="ascent" data-r>
+   <div class="asc-stage">
+    <svg class="asc-bg" viewBox="0 0 500 620" aria-hidden="true">
+<defs>
+<radialGradient id="halo"><stop offset="0" stop-color="#f7dc8a" stop-opacity=".45"/><stop offset=".55" stop-color="#e9b949" stop-opacity=".12"/><stop offset="1" stop-color="#e9b949" stop-opacity="0"/></radialGradient>
+<linearGradient id="ray" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f7dc8a" stop-opacity=".22"/><stop offset="1" stop-color="#f7dc8a" stop-opacity="0"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4596"/><stop offset="1" stop-color="#071634" stop-opacity=".2"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9b949"/><stop offset="1" stop-color="#f7dc8a"/></linearGradient>
+<linearGradient id="mtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12306e"/><stop offset="1" stop-color="#071634" stop-opacity="0"/></linearGradient>
+<linearGradient id="arc" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2e8bff" stop-opacity="0"/><stop offset=".6" stop-color="#2e8bff"/><stop offset="1" stop-color="#f7dc8a"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g class="rays" fill="url(#ray)"><path d="M250 232L236 -68L264 -68Z" transform="rotate(0 250 232)"/><path d="M250 232L236 -68L264 -68Z" transform="rotate(30 250 232)"/><path d="M250 232L236 -68L264 -68Z" transform="rotate(60 250 232)"/><path d="M250 232L236 -68L264 -68Z" transform="rotate(90 250 232)"/><path d="M250 232L236 -68L264 -68Z" transform="rotate(120 250 232)"/><path d="M250 232L236 -68L264 -68Z" transform="rotate(150 250 232)"/><path d="M250 232L236 -68L264 -68Z" transform="rotate(180 250 232)"/><path d="M250 232L236 -68L264 -68Z" transform="rotate(210 250 232)"/><path d="M250 232L236 -68L264 -68Z" transform="rotate(240 250 232)"/><path d="M250 232L236 -68L264 -68Z" transform="rotate(270 250 232)"/><path d="M250 232L236 -68L264 -68Z" transform="rotate(300 250 232)"/><path d="M250 232L236 -68L264 -68Z" transform="rotate(330 250 232)"/></g>
+<circle cx="250" cy="232" r="235" fill="url(#halo)"/>
+<path d="M0 470L60 395L105 430L150 360L200 410L250 330L300 400L350 352L400 418L445 372L500 430V620H0Z" fill="url(#mtn)"/>
+<path d="M0 470L60 395L105 430L150 360L200 410L250 330L300 400L350 352L400 418L445 372L500 430" fill="none" stroke="#e9b949" stroke-opacity=".35" stroke-width="1.2"/>
+<path class="arc" d="M30 600C40 470 110 420 150 330" fill="none" stroke="url(#arc)" stroke-width="2.6" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M141 336l11 -10l2 15z" fill="#f7dc8a" class="arch"/>
+<path class="sf" d="M438 570H470V600H438Z" fill="url(#face)"/><path class="st" d="M438 570l10 -7H480l-10 7Z" fill="url(#top)" opacity=".85"/><path class="se" style="--d:0.00s" d="M438 570H470" stroke="#f7dc8a" stroke-width="2.2" stroke-linecap="round" filter="url(#glow)"/><path class="sf" d="M406 540H438V600H406Z" fill="url(#face)"/><path class="st" d="M406 540l10 -7H448l-10 7Z" fill="url(#top)" opacity=".85"/><path class="se" style="--d:0.28s" d="M406 540H438" stroke="#f7dc8a" stroke-width="2.2" stroke-linecap="round" filter="url(#glow)"/><path class="sf" d="M374 510H406V600H374Z" fill="url(#face)"/><path class="st" d="M374 510l10 -7H416l-10 7Z" fill="url(#top)" opacity=".85"/><path class="se" style="--d:0.56s" d="M374 510H406" stroke="#f7dc8a" stroke-width="2.2" stroke-linecap="round" filter="url(#glow)"/><path class="sf" d="M342 480H374V600H342Z" fill="url(#face)"/><path class="st" d="M342 480l10 -7H384l-10 7Z" fill="url(#top)" opacity=".85"/><path class="se" style="--d:0.84s" d="M342 480H374" stroke="#f7dc8a" stroke-width="2.2" stroke-linecap="round" filter="url(#glow)"/><path class="sf" d="M310 450H342V600H310Z" fill="url(#face)"/><path class="st" d="M310 450l10 -7H352l-10 7Z" fill="url(#top)" opacity=".85"/><path class="se" style="--d:1.12s" d="M310 450H342" stroke="#f7dc8a" stroke-width="2.2" stroke-linecap="round" filter="url(#glow)"/><path class="sf" d="M278 420H310V600H278Z" fill="url(#face)"/><path class="st" d="M278 420l10 -7H320l-10 7Z" fill="url(#top)" opacity=".85"/><path class="se" style="--d:1.40s" d="M278 420H310" stroke="#f7dc8a" stroke-width="2.2" stroke-linecap="round" filter="url(#glow)"/><path class="sf" d="M246 390H278V600H246Z" fill="url(#face)"/><path class="st" d="M246 390l10 -7H288l-10 7Z" fill="url(#top)" opacity=".85"/><path class="se" style="--d:1.68s" d="M246 390H278" stroke="#f7dc8a" stroke-width="2.2" stroke-linecap="round" filter="url(#glow)"/>
+<path id="climb" d="M480 596 L466 567 L444 567 L434 537 L412 537 L402 507 L380 507 L370 477 L348 477 L338 447 L316 447 L306 417 L284 417 L274 387 L252 387 L246 382" fill="none"/>
+<circle r="5" fill="#fff6d6" filter="url(#glow)" class="climber"><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.85;1" calcMode="linear"><mpath href="#climb"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.8;.9" dur="6s" repeatCount="indefinite"/></circle>
+<g fill="#f7dc8a"><circle class="pt" cx="205" cy="418" r="2.4" style="--d:3.9s;--u:5.3s"/><circle class="pt" cx="314" cy="404" r="2" style="--d:3.5s;--u:8.6s"/><circle class="pt" cx="149" cy="389" r="1.2" style="--d:2.6s;--u:5.3s"/><circle class="pt" cx="86" cy="521" r="2.4" style="--d:0.4s;--u:7.3s"/><circle class="pt" cx="154" cy="541" r="1.2" style="--d:3.5s;--u:6.6s"/><circle class="pt" cx="153" cy="391" r="1.6" style="--d:1.7s;--u:5.6s"/><circle class="pt" cx="100" cy="526" r="2" style="--d:3.4s;--u:7.7s"/><circle class="pt" cx="92" cy="528" r="1.6" style="--d:2.2s;--u:7.2s"/><circle class="pt" cx="72" cy="524" r="1.2" style="--d:3.7s;--u:7.0s"/><circle class="pt" cx="312" cy="489" r="2" style="--d:2.8s;--u:8.7s"/><circle class="pt" cx="225" cy="456" r="1.6" style="--d:4.8s;--u:7.8s"/><circle class="pt" cx="164" cy="400" r="2" style="--d:3.2s;--u:8.5s"/><circle class="pt" cx="413" cy="494" r="2" style="--d:3.7s;--u:5.3s"/><circle class="pt" cx="302" cy="487" r="1.6" style="--d:4.5s;--u:5.6s"/><circle class="pt" cx="290" cy="487" r="1.2" style="--d:5.8s;--u:5.3s"/><circle class="pt" cx="325" cy="526" r="2" style="--d:2.0s;--u:6.4s"/></g>
+<path class="star" d="M250 18l4.5 12.5L267 35l-12.5 4.5L250 52l-4.5-12.5L233 35l12.5-4.5z" fill="#fff1c2" filter="url(#glow)"/>
+</svg>
+    <div class="portrait"><picture><source srcset="images/daoud-circle.webp" type="image/webp"><img src="images/daoud-circle.jpg" alt="داود طوينة، مؤسس DONIA LABS TECH" loading="lazy" width="720" height="720"></picture></div>
+   </div>
+   <div class="asc-cap"><b data-i="f.slogan">معاً نصعد إلى القمة</b><span>DAOUD TOUINA · FOUNDER</span></div>
+  </div>
   <div data-r>
    <div class="who" data-i="f.who">داود طوينة، المؤسس والقائد التقني</div>
    <blockquote data-i="f.q">«أؤمن أن التكنولوجيا الحقيقية هي التي تخدم الناس في حياتهم اليومية: في المدرسة، والعيادة، والحقل، والمسجد.»</blockquote>
@@ -678,8 +731,8 @@ const T={
  'ft.p':'An Arab tech lab building AI platforms, digital education tools and professional websites. Fully online, with no physical office.','ft.lab':'The lab','ft.plat':'Our platforms','ft.ct':'Contact','ft.bot':'The AI coach on Telegram','ft.rights':'All rights reserved.','ft.priv':'Privacy policy','ft.terms':'Terms of use',
  'ai.t':'DONIA AI assistant','ai.s':'Online','ai.hi':"Hi! I'm the DONIA LABS TECH assistant. Ask me about our services, products or packages.",'ai.err':"I can't answer right now. Message us on WhatsApp: ",'p.mentor.n':'Digital Mentor','go':'Visit','live':'Live','sale':'On sale','sent':'WhatsApp is opening. If it does not, ','sent.l':'tap here','err':'Please fill in your name, contact and idea.'}
 };
-Object.assign(T.fr,{'hero.h1a':'Vos idées intelligentes méritent de devenir','tg.tip':'Parlez à Donia sur Telegram 🤖','nova.s':'Les meilleurs produits jusqu’à vous','nova.go':'Visiter la boutique →','ai.say':'Écouter','ai.stop':'Arrêter','ai.listen':'Je vous écoute…'});
-Object.assign(T.en,{'hero.h1a':'Your smart ideas deserve to become','tg.tip':'Chat with Donia on Telegram 🤖','nova.s':'We bring you the best products','nova.go':'Visit the store →','ai.say':'Listen','ai.stop':'Stop','ai.listen':'Listening…'});
+Object.assign(T.fr,{'f.slogan':'Ensemble vers le sommet','hero.h1a':'Vos idées intelligentes méritent de devenir','tg.tip':'Parlez à Donia sur Telegram 🤖','nova.s':'Les meilleurs produits jusqu’à vous','nova.go':'Visiter la boutique →','ai.say':'Écouter','ai.stop':'Arrêter','ai.listen':'Je vous écoute…'});
+Object.assign(T.en,{'f.slogan':'Together, to the top','hero.h1a':'Your smart ideas deserve to become','tg.tip':'Chat with Donia on Telegram 🤖','nova.s':'We bring you the best products','nova.go':'Visit the store →','ai.say':'Listen','ai.stop':'Stop','ai.listen':'Listening…'});
 const ROT={
  ar:['منتجاً حيّاً','منصة ذكية','وكيلاً ذكياً','علامة عالمية','قصة نجاح','واقعاً رقمياً'],
  fr:['de vrais produits','une plateforme','un agent IA','une marque forte','un succès','une référence'],
