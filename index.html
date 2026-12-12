@@ -64,6 +64,7 @@ p{margin:0}
 .ghost:hover{border-color:var(--gold)}
 svg.i{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
+
 /* nav */
 header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 header.solid{background:rgba(7,22,52,.86);backdrop-filter:blur(14px);border-color:var(--line2)}
@@ -215,7 +216,7 @@ section{padding:clamp(72px,10vw,120px) 0}
 .asc-cap{text-align:center;margin-top:-6px}
 .asc-cap b{display:block;font:800 clamp(24px,3vw,34px)/1.3 var(--disp);background:linear-gradient(90deg,var(--gold2),var(--gold),#fff1c2,var(--gold2));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
 @keyframes sheen{to{background-position:200% 0}}
-.asc-cap span{display:block;margin-top:6px;font:700 12px var(--disp);letter-spacing:3px;color:var(--mist)}
+.asc-cap span{display:inline-block;margin-top:10px;font:600 14px var(--disp);color:var(--gold2);padding:5px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(233,185,73,.08)}
 
 
 /* packages */
@@ -357,6 +358,31 @@ footer a:hover{color:var(--gold2)}
 [data-r]{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
 [data-r].in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}[data-r]{opacity:1;transform:none}}
+
+.hi{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ice);background:rgba(46,139,255,.12);border:1px solid rgba(46,139,255,.28);padding:6px 14px;border-radius:999px;margin-bottom:14px;opacity:0;transform:translateY(6px);transition:.6s}
+.hi.on{opacity:1;transform:none}
+.hi:empty{display:none}
+.lab{display:flex}
+.mchip{display:inline-flex;align-items:center;gap:10px;margin-top:22px;color:var(--gold2);text-decoration:none;font-size:15px;border-bottom:1px dashed rgba(233,185,73,.45);padding-bottom:3px}
+.mchip:hover{color:#fff;border-bottom-color:var(--gold)}
+.mchip .i{width:18px;height:18px}
+.cpy{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:none;border:1px dashed var(--line);color:var(--gold2);padding:9px 16px;border-radius:12px;font:inherit;font-size:14px;cursor:pointer}
+.cpy:hover{border-color:var(--gold);color:#fff}
+.cpy .i{width:16px;height:16px}
+.qrc{margin-top:26px;display:flex;align-items:center;gap:20px;padding:18px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(233,185,73,.10),rgba(46,139,255,.08));position:relative;overflow:hidden}
+.qrc::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(247,220,138,.16) 50%,transparent 70%);transform:translateX(-100%);animation:qsh 6s ease-in-out infinite;pointer-events:none}
+@keyframes qsh{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.qrb{flex:0 0 140px;width:140px;border-radius:18px;padding:4px;background:linear-gradient(135deg,var(--gold2),var(--gold) 45%,var(--blue));box-shadow:0 10px 30px rgba(233,185,73,.25);transition:transform .4s}
+.qrb:hover{transform:scale(1.06) rotate(-1deg)}
+.qr{display:block;width:100%;height:auto;border-radius:14px}
+.qrt b{display:block;font:700 18px var(--disp);color:var(--ice)}
+.qrt>span{display:block;color:var(--mist);font-size:14px;margin-top:6px}
+.qra{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.qra .btn{padding:9px 16px;font-size:14px}
+@media(max-width:520px){.qrc{flex-direction:column;text-align:center}.qra{justify-content:center}.qrb{flex-basis:auto;width:170px}}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--deep);color:var(--ice);border:1px solid var(--gold);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.35s;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.qrc::after{animation:none}}
 </style>
 </head>
 <body>
@@ -416,6 +442,7 @@ footer a:hover{color:var(--gold2)}
  <div class="spot" id="spot" aria-hidden="true"></div>
  <div class="wrap">
   <div>
+   <div class="hi" id="hi" aria-live="polite"></div>
    <div class="lab" data-i="hero.lab">مختبر الأفكار الذكية والتكنولوجيا المتقدمة</div>
    <h1><span data-i="hero.h1a">أفكارك الذكية تستحق أن تصبح</span> <span class="rot" id="rot">منتجاً حيّاً</span></h1>
    <p class="lede" data-i="hero.lede">نبني منصات الذكاء الاصطناعي، والمواقع الاحترافية، وحلول التعليم الرقمي، من الفكرة الأولى حتى يوم الإطلاق. بعقول جزائرية، ومعايير عالمية، ولمسة إنسانية في كل سطر برمجي.</p>
@@ -423,10 +450,11 @@ footer a:hover{color:var(--gold2)}
     <a class="btn gold" href="#contact"><span data-i="hero.cta1">احصل على استشارة مجانية</span></a>
     <a class="btn ghost" href="#products"><span data-i="hero.cta2">شاهد منتجاتنا الحيّة</span></a>
    </div>
+   <a class="mchip" href="mailto:contact@donialabstech.online"><svg class="i"><use href="#i-mail"/></svg><span dir="ltr">contact@donialabstech.online</span></a>
    <div class="proof">
-    <span><b>10</b><span data-i="proof.1">منتجات رقمية تعمل الآن</span></span>
-    <span><b>3</b><span data-i="proof.2">لغات: العربية والفرنسية والإنجليزية</span></span>
-    <span><b>100%</b><span data-i="proof.3">عن بُعد، أينما كنت</span></span>
+    <span><b data-n="10">10</b><span data-i="proof.1">منتجات رقمية تعمل الآن</span></span>
+    <span><b data-n="3">3</b><span data-i="proof.2">لغات: العربية والفرنسية والإنجليزية</span></span>
+    <span><b data-n="100" data-s="%">100%</b><span data-i="proof.3">عن بُعد، أينما كنت</span></span>
    </div>
   </div>
   <div class="orb">
@@ -496,7 +524,7 @@ footer a:hover{color:var(--gold2)}
 </svg>
     <div class="portrait"><picture><source srcset="images/daoud-circle.webp" type="image/webp"><img src="images/daoud-circle.jpg" alt="داود طوينة، مؤسس DONIA LABS TECH" loading="lazy" width="720" height="720"></picture></div>
    </div>
-   <div class="asc-cap"><b data-i="f.slogan">معاً نصعد إلى القمة</b><span>DAOUD TOUINA · FOUNDER</span></div>
+   <div class="asc-cap"><b data-i="f.slogan">معاً نصعد إلى القمة</b><span data-i="f.role">رائد أعمال</span></div>
   </div>
   <div data-r>
    <div class="who" data-i="f.who">داود طوينة، المؤسس والقائد التقني</div>
@@ -562,6 +590,15 @@ footer a:hover{color:var(--gold2)}
     <a href="https://wa.me/213674661737" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg><div><span data-i="ct.wa">واتساب، الأسرع للرد</span><b>+213 674 66 17 37</b></div></a>
     <a href="mailto:contact@donialabstech.online"><svg class="i"><use href="#i-mail"/></svg><div><span data-i="ct.mail">البريد الإلكتروني</span><b>contact@donialabstech.online</b></div></a>
     <a href="tel:+213674661737"><svg class="i"><use href="#i-phone"/></svg><div><span data-i="ct.tel">الهاتف</span><b>+213 674 66 17 37</b></div></a>
+   </div>
+   <button type="button" class="cpy" data-copy="contact@donialabstech.online"><svg class="i"><use href="#i-mail"/></svg><span data-i="ct.copy">انسخ البريد الإلكتروني</span></button>
+   <div class="qrc">
+    <div class="qrb"><svg class="qr" viewBox="-4 -4 41 41" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR donialabstech.online"><defs><linearGradient id="qrg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2150"/><stop offset=".55" stop-color="#12306e"/><stop offset="1" stop-color="#1a4fae"/></linearGradient></defs><rect x="-4" y="-4" width="41" height="41" rx="4" fill="#fffaf0"/><path stroke="url(#qrg)" stroke-width=".86" stroke-linecap="round" fill="none" d="M9.5 0.5h0M11.5 0.5h0M13.5 0.5h0M18.5 0.5h1M21.5 0.5h1M24.5 0.5h0M8.5 1.5h2M12.5 1.5h0M15.5 1.5h0M19.5 1.5h0M8.5 2.5h1M13.5 2.5h2M19.5 2.5h2M24.5 2.5h0M8.5 3.5h1M12.5 3.5h0M16.5 3.5h0M18.5 3.5h5M8.5 4.5h3M15.5 4.5h0M22.5 4.5h1M8.5 5.5h1M11.5 5.5h0M14.5 5.5h1M17.5 5.5h0M19.5 5.5h4M8.5 6.5h0M10.5 6.5h0M12.5 6.5h0M14.5 6.5h0M16.5 6.5h0M18.5 6.5h0M20.5 6.5h0M22.5 6.5h0M24.5 6.5h0M9.5 7.5h0M11.5 7.5h1M14.5 7.5h1M17.5 7.5h2M23.5 7.5h1M2.5 8.5h0M5.5 8.5h3M11.5 8.5h1M15.5 8.5h3M24.5 8.5h1M27.5 8.5h4M0.5 9.5h2M4.5 9.5h1M10.5 9.5h0M13.5 9.5h3M23.5 9.5h4M29.5 9.5h0M32.5 9.5h0M0.5 10.5h0M6.5 10.5h1M10.5 10.5h2M14.5 10.5h1M17.5 10.5h6M25.5 10.5h0M27.5 10.5h3M32.5 10.5h0M0.5 11.5h0M2.5 11.5h0M4.5 11.5h1M9.5 11.5h0M12.5 11.5h0M17.5 11.5h1M20.5 11.5h0M22.5 11.5h3M27.5 11.5h0M29.5 11.5h0M0.5 12.5h0M5.5 12.5h3M10.5 12.5h0M12.5 12.5h0M14.5 12.5h1M18.5 12.5h4M24.5 12.5h0M26.5 12.5h3M32.5 12.5h0M2.5 13.5h0M5.5 13.5h0M7.5 13.5h0M20.5 13.5h4M26.5 13.5h0M29.5 13.5h1M32.5 13.5h0M0.5 14.5h3M6.5 14.5h0M8.5 14.5h0M12.5 14.5h0M20.5 14.5h0M23.5 14.5h2M29.5 14.5h0M32.5 14.5h0M5.5 15.5h0M10.5 15.5h2M20.5 15.5h0M22.5 15.5h0M24.5 15.5h0M27.5 15.5h2M31.5 15.5h0M1.5 16.5h0M3.5 16.5h0M5.5 16.5h2M9.5 16.5h0M11.5 16.5h0M22.5 16.5h0M25.5 16.5h2M29.5 16.5h0M0.5 17.5h0M4.5 17.5h1M9.5 17.5h1M20.5 17.5h0M23.5 17.5h0M26.5 17.5h1M30.5 17.5h0M32.5 17.5h0M0.5 18.5h2M4.5 18.5h0M6.5 18.5h1M11.5 18.5h0M20.5 18.5h0M22.5 18.5h1M29.5 18.5h1M32.5 18.5h0M0.5 19.5h1M4.5 19.5h1M7.5 19.5h4M20.5 19.5h0M23.5 19.5h0M26.5 19.5h0M29.5 19.5h0M31.5 19.5h0M1.5 20.5h0M3.5 20.5h1M6.5 20.5h0M9.5 20.5h4M15.5 20.5h1M19.5 20.5h1M23.5 20.5h0M27.5 20.5h0M31.5 20.5h0M3.5 21.5h0M5.5 21.5h0M9.5 21.5h0M16.5 21.5h0M19.5 21.5h3M27.5 21.5h0M29.5 21.5h3M0.5 22.5h1M5.5 22.5h1M8.5 22.5h0M10.5 22.5h1M13.5 22.5h0M15.5 22.5h0M17.5 22.5h0M20.5 22.5h1M23.5 22.5h0M25.5 22.5h2M32.5 22.5h0M2.5 23.5h0M4.5 23.5h1M7.5 23.5h1M10.5 23.5h1M15.5 23.5h0M27.5 23.5h2M31.5 23.5h1M0.5 24.5h4M6.5 24.5h1M9.5 24.5h1M13.5 24.5h0M18.5 24.5h2M23.5 24.5h6M31.5 24.5h1M8.5 25.5h1M13.5 25.5h5M20.5 25.5h1M24.5 25.5h0M28.5 25.5h1M32.5 25.5h0M8.5 26.5h0M10.5 26.5h1M14.5 26.5h0M16.5 26.5h2M20.5 26.5h0M24.5 26.5h0M26.5 26.5h0M28.5 26.5h0M30.5 26.5h0M32.5 26.5h0M8.5 27.5h2M12.5 27.5h1M15.5 27.5h1M19.5 27.5h2M23.5 27.5h1M28.5 27.5h1M31.5 27.5h1M9.5 28.5h1M12.5 28.5h1M15.5 28.5h0M18.5 28.5h1M21.5 28.5h0M23.5 28.5h6M9.5 29.5h0M12.5 29.5h1M15.5 29.5h0M17.5 29.5h1M21.5 29.5h0M24.5 29.5h1M27.5 29.5h2M31.5 29.5h0M8.5 30.5h1M11.5 30.5h0M14.5 30.5h0M16.5 30.5h2M20.5 30.5h0M22.5 30.5h0M28.5 30.5h0M30.5 30.5h2M12.5 31.5h0M18.5 31.5h0M20.5 31.5h1M24.5 31.5h0M9.5 32.5h1M12.5 32.5h2M17.5 32.5h2M21.5 32.5h0M24.5 32.5h0M26.5 32.5h0M28.5 32.5h1M32.5 32.5h0"/><rect x="0.5" y="0.5" width="6" height="6" rx="0" fill="none" stroke="url(#qrg)" stroke-width="1"/><rect x="2" y="2" width="3" height="3" rx="0" fill="url(#qrg)"/><rect x="26.5" y="0.5" width="6" height="6" rx="0" fill="none" stroke="url(#qrg)" stroke-width="1"/><rect x="28" y="2" width="3" height="3" rx="0" fill="url(#qrg)"/><rect x="0.5" y="26.5" width="6" height="6" rx="0" fill="none" stroke="url(#qrg)" stroke-width="1"/><rect x="2" y="28" width="3" height="3" rx="0" fill="url(#qrg)"/><rect x="13.2" y="13.2" width="6.6000000000000005" height="6.6000000000000005" rx="1.6" fill="#fffaf0" stroke="#e9b949" stroke-width=".5"/><image href="images/favicon-192.png" x="13.899999999999999" y="13.899999999999999" width="5.200000000000001" height="5.200000000000001"/></svg></div>
+    <div class="qrt">
+     <b data-i="qr.h">امسح الرمز وافتح المختبر من هاتفك</b>
+     <span data-i="qr.p">أو شارك رابط الموقع مع من يحتاج فكرة ذكية.</span>
+     <div class="qra"><button type="button" class="btn ghost" id="shareBtn"><span data-i="qr.share">شارك الموقع</span></button><a class="btn ghost" href="images/qr-donialabstech.png" download="DONIA-LABS-TECH-QR.png"><span data-i="qr.dl">حمّل الرمز</span></a></div>
+    </div>
    </div>
   </div>
   <form id="lead" data-r novalidate>
@@ -731,8 +768,8 @@ const T={
  'ft.p':'An Arab tech lab building AI platforms, digital education tools and professional websites. Fully online, with no physical office.','ft.lab':'The lab','ft.plat':'Our platforms','ft.ct':'Contact','ft.bot':'The AI coach on Telegram','ft.rights':'All rights reserved.','ft.priv':'Privacy policy','ft.terms':'Terms of use',
  'ai.t':'DONIA AI assistant','ai.s':'Online','ai.hi':"Hi! I'm the DONIA LABS TECH assistant. Ask me about our services, products or packages.",'ai.err':"I can't answer right now. Message us on WhatsApp: ",'p.mentor.n':'Digital Mentor','go':'Visit','live':'Live','sale':'On sale','sent':'WhatsApp is opening. If it does not, ','sent.l':'tap here','err':'Please fill in your name, contact and idea.'}
 };
-Object.assign(T.fr,{'f.slogan':'Ensemble vers le sommet','hero.h1a':'Vos idées intelligentes méritent de devenir','tg.tip':'Parlez à Donia sur Telegram 🤖','nova.s':'Les meilleurs produits jusqu’à vous','nova.go':'Visiter la boutique →','ai.say':'Écouter','ai.stop':'Arrêter','ai.listen':'Je vous écoute…'});
-Object.assign(T.en,{'f.slogan':'Together, to the top','hero.h1a':'Your smart ideas deserve to become','tg.tip':'Chat with Donia on Telegram 🤖','nova.s':'We bring you the best products','nova.go':'Visit the store →','ai.say':'Listen','ai.stop':'Stop','ai.listen':'Listening…'});
+Object.assign(T.fr,{'f.slogan':'Ensemble vers le sommet','f.role':'Entrepreneur','ct.copy':"Copier l'e-mail",'qr.h':'Scannez et ouvrez le laboratoire sur votre téléphone','qr.p':'Ou partagez le lien avec quelqu’un qui a besoin d’une idée intelligente.','qr.share':'Partager le site','qr.dl':'Télécharger le QR','hero.h1a':'Vos idées intelligentes méritent de devenir','tg.tip':'Parlez à Donia sur Telegram 🤖','nova.s':'Les meilleurs produits jusqu’à vous','nova.go':'Visiter la boutique →','ai.say':'Écouter','ai.stop':'Arrêter','ai.listen':'Je vous écoute…'});
+Object.assign(T.en,{'f.slogan':'Together, to the top','f.role':'Entrepreneur','ct.copy':'Copy email','qr.h':'Scan to open the lab on your phone','qr.p':'Or share the link with someone who needs a smart idea.','qr.share':'Share the site','qr.dl':'Download QR','hero.h1a':'Your smart ideas deserve to become','tg.tip':'Chat with Donia on Telegram 🤖','nova.s':'We bring you the best products','nova.go':'Visit the store →','ai.say':'Listen','ai.stop':'Stop','ai.listen':'Listening…'});
 const ROT={
  ar:['منتجاً حيّاً','منصة ذكية','وكيلاً ذكياً','علامة عالمية','قصة نجاح','واقعاً رقمياً'],
  fr:['de vrais produits','une plateforme','un agent IA','une marque forte','un succès','une référence'],
@@ -765,6 +802,7 @@ const render=()=>{
  const rw=RIB[lang].map(w=>`<span>${esc(w)}</span><span><i>✦</i></span>`).join('');
  document.getElementById('ribbon').innerHTML=rw+rw;
  startRot();
+ greet();
 };
 
 const setLang=l=>{
@@ -776,6 +814,20 @@ const setLang=l=>{
  render();
 };
 document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+
+/* greeting, counters, copy, share */
+const HI={ar:['صباح الخير، أهلاً بك في مختبر الأفكار الذكية ☀️','مساء الخير، أهلاً بك في مختبر الأفكار الذكية 🌙'],fr:['Bonjour et bienvenue au laboratoire des idées intelligentes ☀️','Bonsoir et bienvenue au laboratoire des idées intelligentes 🌙'],en:['Good morning, welcome to the smart ideas lab ☀️','Good evening, welcome to the smart ideas lab 🌙']};
+const MSG={ar:{copied:'تم النسخ ✓',link:'تم نسخ رابط الموقع ✓'},fr:{copied:'Copié ✓',link:'Lien du site copié ✓'},en:{copied:'Copied ✓',link:'Site link copied ✓'}};
+function greet(){const h=new Date().getHours(),el=document.getElementById('hi');if(!el)return;el.textContent=HI[lang][(h>=5&&h<17)?0:1];requestAnimationFrame(()=>el.classList.add('on'))}
+let tT;function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('on'),2200)}
+async function copyTxt(v){try{await navigator.clipboard.writeText(v);return true}catch(e){const a=document.createElement('textarea');a.value=v;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{if(await copyTxt(b.dataset.copy))toast(MSG[lang].copied)}));
+document.getElementById('shareBtn').addEventListener('click',async()=>{const url='https://donialabstech.online/';if(navigator.share){try{await navigator.share({title:'DONIA LABS TECH',text:t('hero.lab'),url});return}catch(e){if(e&&e.name==='AbortError')return}}if(await copyTxt(url))toast(MSG[lang].link)});
+(()=>{const bs=[...document.querySelectorAll('.proof b[data-n]')];if(!bs.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ bs.forEach(b=>{b.textContent='0'+(b.dataset.s||'')});
+ const run=()=>{const t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/1400),e=1-Math.pow(1-k,3);bs.forEach(b=>{b.textContent=Math.round(e*b.dataset.n)+(b.dataset.s||'')});if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+ setTimeout(run,500)})();
+
 
 /* nav */
 const hdr=document.getElementById('top');
@@ -955,5 +1007,6 @@ if(still){start=-1e5;size();draw()}else requestAnimationFrame(loop);
 setLang(lang);
 }
 </script>
+<div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
