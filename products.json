@@ -1,0 +1,675 @@
+{
+ "_readme": "مصدر واحد لكل منتجات DONIA LABS TECH. أضف منتجاً هنا ثم شغّل scripts/build_product_pages.py: يحدّث قسم المنتجات في index.html وصفحة كل منتج و products/index.html. isNew=true يجعل وكيل المقالات يكتب عنه أولاً. status: live | sale | soon. لا تكتب ميزة أو سعراً غير صحيح، فالوكيل يكتب من هذه البيانات فقط.",
+ "products": [
+  {
+   "slug": "donia-smart-stock",
+   "name": {
+    "ar": "DONIA SMART STOCK — تسيير المخازن",
+    "fr": "DONIA SMART STOCK",
+    "en": "DONIA SMART STOCK"
+   },
+   "cat": {
+    "ar": "مخازن المؤسسات التربوية",
+    "fr": "Gestion de stock scolaire",
+    "en": "School stock management"
+   },
+   "desc": {
+    "ar": "تطبيق لتسيير مخزن المطعم المدرسي ومخزن اللوازم المكتبية: بطاقة مخزون آلية، وصولات طلب واستلام، فواتير، ورقة استهلاك يومي، وجرد، مع ماسح QR ومساعد صوتي يعمل دون إنترنت.",
+    "fr": "Gestion du magasin de la cantine et des fournitures : fiche de stock automatique, bons de commande et de livraison, factures, consommation journalière, inventaire, scanner QR et assistant vocal hors ligne.",
+    "en": "Manage the school canteen and office-supplies stores: automatic stock card, order and delivery slips, invoices, daily consumption sheet, inventory, QR scanner and an offline voice assistant."
+   },
+   "url": "https://donia-school-stock.vercel.app",
+   "status": "live",
+   "isNew": true,
+   "added": "2026-12-17",
+   "glyph": "box",
+   "colors": [
+    "#f59e0b",
+    "#7c2d12"
+   ],
+   "audience": "المؤسسات التربوية التي تسيّر مطعماً مدرسياً أو مخزن لوازم مكتبية",
+   "features": [
+    "بطاقة مخزون آلية",
+    "وصولات الطلب والاستلام والفواتير",
+    "ورقة الاستهلاك اليومي ووصولات الخروج",
+    "الجرد",
+    "ماسح QR",
+    "مساعد صوتي يجيب من البيانات المحفوظة على الجهاز دون إنترنت",
+    "يُثبّت على الهاتف والحاسوب (PWA)"
+   ],
+   "keywords": [
+    "مخزن",
+    "مخزون",
+    "مطعم مدرسي",
+    "لوازم مكتبية",
+    "جرد",
+    "فواتير",
+    "DONIA SMART STOCK"
+   ]
+  },
+  {
+   "slug": "donia-shield-agent",
+   "name": {
+    "ar": "وكيل درع دنيا — مراقبة أمنية مستمرة",
+    "fr": "DONIA SHIELD AGENT",
+    "en": "DONIA SHIELD AGENT"
+   },
+   "cat": {
+    "ar": "مراقبة أمنية بالاشتراك",
+    "fr": "Surveillance par abonnement",
+    "en": "Subscription monitoring"
+   },
+   "desc": {
+    "ar": "وكيل يفحص موقعك بانتظام، يحفظ تاريخ درجات الأمان، وينبّهك عند ظهور مشكلة أو نزول الدرجة، مع إرشادات إصلاح بالعربية. يبدأ بخطة مجانية لموقع واحد بفحص أسبوعي.",
+    "fr": "Un agent qui scanne votre site régulièrement, garde l'historique des scores et vous alerte en cas de problème. Offre gratuite : un site, scan hebdomadaire.",
+    "en": "An agent that scans your site regularly, keeps a score history and alerts you when issues appear. Free plan: one site with a weekly scan."
+   },
+   "url": "https://shield.donialabstech.online",
+   "status": "live",
+   "isNew": true,
+   "added": "2026-12-17",
+   "glyph": "shield",
+   "colors": [
+    "#a78bfa",
+    "#1e1b4b"
+   ],
+   "audience": "أصحاب المواقع الذين يريدون مراقبة أمنية دائمة بدل فحص لمرة واحدة",
+   "features": [
+    "فحص دوري يومي أو أسبوعي حسب الخطة",
+    "تاريخ لدرجات الأمان",
+    "تنبيه عند ظهور مشكلة أو نزول الدرجة",
+    "إرشادات إصلاح بالعربية",
+    "يراقب فقط المواقع التي أثبت أصحابها ملكيتها",
+    "خطة مجانية: موقع واحد بفحص أسبوعي"
+   ],
+   "keywords": [
+    "مراقبة",
+    "أمن",
+    "تنبيه",
+    "حماية الموقع",
+    "الأمن السيبراني",
+    "DONIA SHIELD"
+   ]
+  },
+  {
+   "slug": "donia-shield",
+   "name": {
+    "ar": "DONIA SHIELD — درع دنيا",
+    "fr": "DONIA SHIELD",
+    "en": "DONIA SHIELD"
+   },
+   "cat": {
+    "ar": "أمن المواقع",
+    "fr": "Sécurité web",
+    "en": "Web security"
+   },
+   "desc": {
+    "ar": "فاحص أمان سلبي للمواقع يفحص الترويسات وشهادة SSL والكوكيز والملفات الحساسة المكشوفة والمحتوى المختلط وإعدادات CORS، ويعطيك تقريراً بالعربية والإنجليزية مع خطوات الإصلاح.",
+    "fr": "Scanner de sécurité passif : en-têtes, SSL, cookies, fichiers sensibles exposés, contenu mixte et CORS, avec un rapport bilingue arabe/anglais et des correctifs.",
+    "en": "A passive website security scanner for headers, SSL, cookies, exposed files, mixed content and CORS, with a bilingual Arabic/English report and fixes."
+   },
+   "url": "https://donia-shield.vercel.app",
+   "status": "live",
+   "isNew": true,
+   "added": "2026-12-17",
+   "glyph": "shield",
+   "colors": [
+    "#38bdf8",
+    "#0c2a5b"
+   ],
+   "audience": "أصحاب المواقع أو من لديهم تفويض صريح من صاحب الموقع",
+   "features": [
+    "فحص سلبي لا يهاجم الموقع",
+    "الترويسات الأمنية وشهادة SSL والكوكيز",
+    "كشف الملفات الحساسة المكشوفة والمحتوى المختلط",
+    "فحص إعدادات CORS",
+    "تقرير بالعربية والإنجليزية مع درجة الخطورة وخطوات الإصلاح"
+   ],
+   "keywords": [
+    "أمن",
+    "حماية الموقع",
+    "SSL",
+    "ثغرات",
+    "الأمن السيبراني",
+    "اختراق",
+    "DONIA SHIELD"
+   ]
+  },
+  {
+   "slug": "donia-smart-teacher",
+   "name": {
+    "ar": "DONIA SMART TEACHER — منصة المعلم الذكي",
+    "fr": "DONIA SMART TEACHER",
+    "en": "DONIA SMART TEACHER"
+   },
+   "cat": {
+    "ar": "منصة الأستاذ",
+    "fr": "Plateforme enseignant",
+    "en": "Teacher platform"
+   },
+   "desc": {
+    "ar": "منصة للأستاذ تجمع تسيير النقاط والغيابات، وتحضير الدروس وتصحيح الاختبارات بمساعدة الذكاء الاصطناعي، ومخبراً افتراضياً وسبورة رسم، مع بوابة خاصة لكل تلميذ.",
+    "fr": "Plateforme enseignant : notes et absences, préparation des cours et correction assistées par IA, labo virtuel, tableau de dessin et portail élève.",
+    "en": "A teacher platform for grades and attendance, AI-assisted lesson planning and exam correction, a virtual lab, a whiteboard and a private student portal."
+   },
+   "url": "https://teacher.donialabstech.online",
+   "status": "live",
+   "isNew": true,
+   "added": "2026-12-10",
+   "glyph": "mentor",
+   "colors": [
+    "#22d3ee",
+    "#0b4f7a"
+   ],
+   "audience": "الأساتذة في الجزائر وفق المنهاج الوطني، من الابتدائي إلى شعب البكالوريا",
+   "features": [
+    "تسيير النقاط والغيابات",
+    "تحضير الدروس وتصحيح الاختبارات بمساعدة الذكاء الاصطناعي",
+    "مخبر افتراضي وسبورة رسم",
+    "مولّد قصص ونصوص مسرحية تعليمية",
+    "بوابة للتلميذ يرى فيها نقاطه وغياباته فقط",
+    "تجربة مجانية قبل تفعيل الاشتراك"
+   ],
+   "keywords": [
+    "أستاذ",
+    "معلم",
+    "تحضير الدروس",
+    "تصحيح",
+    "نقاط",
+    "تلميذ",
+    "DONIA SMART TEACHER"
+   ]
+  },
+  {
+   "slug": "donianova",
+   "name": {
+    "ar": "DoniaNova",
+    "fr": "DoniaNova",
+    "en": "DoniaNova"
+   },
+   "cat": {
+    "ar": "مراجعات ومقارنات",
+    "fr": "Avis et comparatifs",
+    "en": "Reviews & deals"
+   },
+   "desc": {
+    "ar": "موقع يختار المنتجات الأعلى تقييماً والأكثر مبيعاً في التقنية والصحة والسفر، أغلبها من AliExpress، مع مراجعات وأسعار محدّثة، بالعربية والفرنسية والإنجليزية.",
+    "fr": "Sélection des produits les mieux notés en tech, santé et voyage, surtout sur AliExpress, avec avis et prix à jour, en arabe, français et anglais.",
+    "en": "Top-rated, best-selling tech, health and travel picks, mostly from AliExpress, with reviews and live prices in Arabic, French and English."
+   },
+   "url": "https://donianova.vercel.app/",
+   "status": "live",
+   "isNew": true,
+   "added": "2026-12-14",
+   "glyph": "cart",
+   "colors": [
+    "#fb7185",
+    "#7f1d1d"
+   ],
+   "audience": "المتسوّقون عبر الإنترنت الذين يبحثون عن أفضل المنتجات والأسعار",
+   "features": [
+    "منتجات مختارة في التقنية والصحة والسفر",
+    "مراجعات وأسعار محدّثة",
+    "ثلاث لغات: العربية والفرنسية والإنجليزية"
+   ],
+   "keywords": [
+    "AliExpress",
+    "تسوق",
+    "منتجات",
+    "أجهزة",
+    "عروض"
+   ]
+  },
+  {
+   "slug": "donia-smart-school",
+   "name": {
+    "ar": "DONIA SMART SCHOOL",
+    "fr": "DONIA SMART SCHOOL",
+    "en": "DONIA SMART SCHOOL"
+   },
+   "cat": {
+    "ar": "تسيير المدارس",
+    "fr": "Gestion scolaire",
+    "en": "School management"
+   },
+   "desc": {
+    "ar": "نظام ذكي لتسيير المؤسسات التربوية: الغيابات والنتائج وبوابة الأولياء وتتبع التلاميذ، مع مساعد ذكي للمدير.",
+    "fr": "Gestion intelligente des établissements : absences, résultats, portail parents, suivi des élèves et assistant IA pour le directeur.",
+    "en": "Smart school management: attendance, results, parent portal, student tracking and an AI assistant for the principal."
+   },
+   "url": "https://ecole-dss.org/",
+   "status": "live",
+   "isNew": false,
+   "added": "2026-06-01",
+   "glyph": "school",
+   "colors": [
+    "#3b9bff",
+    "#123a8a"
+   ],
+   "keywords": [
+    "مدرسة",
+    "مدير",
+    "غيابات",
+    "تسيير المدارس",
+    "DSS",
+    "DONIA SMART SCHOOL",
+    "مؤسسة تربوية"
+   ],
+   "features": []
+  },
+  {
+   "slug": "digital-mentor",
+   "name": {
+    "ar": "المدرب الرقمي",
+    "fr": "Le Coach Digital",
+    "en": "Digital Mentor"
+   },
+   "cat": {
+    "ar": "تدريب بالذكاء الاصطناعي",
+    "fr": "Coaching IA",
+    "en": "AI coaching"
+   },
+   "desc": {
+    "ar": "منصة تدريب مجانية للجميع في التكنولوجيا والتصميم والتسويق، يقودها مدرب يحمل 17 مهارة دولية.",
+    "fr": "Plateforme de formation gratuite en technologie, design et marketing, animée par un coach aux 17 compétences internationales.",
+    "en": "A free training platform in tech, design and marketing, led by a coach with 17 international skills."
+   },
+   "url": "https://mentor.donialabstech.online/",
+   "status": "live",
+   "isNew": false,
+   "added": "2026-06-01",
+   "glyph": "mentor",
+   "colors": [
+    "#f2c14e",
+    "#a86b0c"
+   ],
+   "keywords": [
+    "تدريب",
+    "تعلم",
+    "مهارات",
+    "دورة",
+    "المدرب الرقمي"
+   ],
+   "features": []
+  },
+  {
+   "slug": "intellicore",
+   "name": {
+    "ar": "INTELLI CORE",
+    "fr": "INTELLI CORE",
+    "en": "INTELLI CORE"
+   },
+   "cat": {
+    "ar": "استشارات",
+    "fr": "Conseil",
+    "en": "Consulting"
+   },
+   "desc": {
+    "ar": "مجلس استشاري رقمي من 6 خبراء يطوّر فكرتك ويساعدك على إيجاد المساهمين، مع بصمة رقمية لكل فكرة.",
+    "fr": "Un conseil numérique de 6 experts qui développe votre idée et vous aide à trouver des associés.",
+    "en": "A digital board of 6 experts that develops your idea and helps you find partners, with a digital fingerprint for every idea."
+   },
+   "url": "https://intellicore.donialabstech.online/",
+   "status": "live",
+   "isNew": false,
+   "added": "2026-06-01",
+   "glyph": "core",
+   "colors": [
+    "#a78bfa",
+    "#4c1d95"
+   ],
+   "keywords": [
+    "فكرة",
+    "مشروع",
+    "مستثمر",
+    "دراسة جدوى",
+    "IntelliCore",
+    "INTELLI CORE"
+   ],
+   "features": []
+  },
+  {
+   "slug": "quran-schools",
+   "name": {
+    "ar": "مدارس القرآن الكريم",
+    "fr": "Écoles coraniques",
+    "en": "Quran schools"
+   },
+   "cat": {
+    "ar": "وقف لله تعالى",
+    "fr": "Projet waqf",
+    "en": "Waqf project"
+   },
+   "desc": {
+    "ar": "منصة وقفية لمدارس القرآن الكريم: متابعة الطلاب وإدارة الحلقات بتقنية التتبع الذكي.",
+    "fr": "Plateforme waqf pour les écoles coraniques : suivi des élèves et gestion des halaqat.",
+    "en": "A waqf platform for Quran schools: student follow-up and circle management."
+   },
+   "url": "https://masjid-hassan.vercel.app/?demo=1",
+   "status": "live",
+   "isNew": false,
+   "added": "2026-06-01",
+   "glyph": "quran",
+   "colors": [
+    "#2fbf85",
+    "#0b4f3a"
+   ],
+   "keywords": [
+    "القرآن",
+    "حلقات",
+    "مدارس قرآنية"
+   ],
+   "features": []
+  },
+  {
+   "slug": "ataa",
+   "name": {
+    "ar": "عطاء ATAA",
+    "fr": "ATAA",
+    "en": "ATAA"
+   },
+   "cat": {
+    "ar": "عمل خيري",
+    "fr": "Solidarité",
+    "en": "Charity"
+   },
+   "desc": {
+    "ar": "منصة خيرية تنظّم حملات التبرع وتصل الجمعيات بالمستحقين، بالعربية والفرنسية.",
+    "fr": "Plateforme caritative qui organise les campagnes de dons et relie associations et bénéficiaires.",
+    "en": "A charity platform that runs donation campaigns and connects associations with people in need."
+   },
+   "url": "https://ataa-platform-rv2y.vercel.app/ar/launch",
+   "status": "live",
+   "isNew": false,
+   "added": "2026-06-01",
+   "glyph": "heart",
+   "colors": [
+    "#f5b942",
+    "#9a5b06"
+   ],
+   "keywords": [
+    "تبرع",
+    "خيري",
+    "جمعية",
+    "عطاء"
+   ],
+   "features": [],
+   "img": "https://ataa-platform-rv2y.vercel.app/_next/image?url=%2Flogo.jpg&w=256&q=80"
+  },
+  {
+   "slug": "tabibak",
+   "name": {
+    "ar": "طبيبك TABIBAK",
+    "fr": "TABIBAK",
+    "en": "TABIBAK"
+   },
+   "cat": {
+    "ar": "الصحة",
+    "fr": "Santé",
+    "en": "Health"
+   },
+   "desc": {
+    "ar": "منصة طبية مجانية للمرضى، والعيادات تشترك لإدارة المواعيد والحجوزات الذكية.",
+    "fr": "Plateforme médicale gratuite pour les patients ; les cliniques s’abonnent pour gérer leurs rendez-vous.",
+    "en": "A medical platform free for patients; clinics subscribe to manage appointments and bookings."
+   },
+   "url": "https://tabibak-chi.vercel.app/",
+   "status": "live",
+   "isNew": false,
+   "added": "2026-06-01",
+   "glyph": "heart",
+   "colors": [
+    "#ff6b8b",
+    "#8a1538"
+   ],
+   "keywords": [
+    "طبيب",
+    "عيادة",
+    "مواعيد",
+    "صحة",
+    "TABIBAK"
+   ],
+   "features": []
+  },
+  {
+   "slug": "qualtech",
+   "name": {
+    "ar": "QUALTECH",
+    "fr": "QUALTECH",
+    "en": "QUALTECH"
+   },
+   "cat": {
+    "ar": "الفلاحة الذكية",
+    "fr": "AgriTech",
+    "en": "AgriTech"
+   },
+   "desc": {
+    "ar": "تحليل التربة والري الآلي ومراقبة المحاصيل بالذكاء الاصطناعي لزيادة المردود.",
+    "fr": "Analyse du sol, irrigation automatique et suivi des cultures par IA.",
+    "en": "Soil analysis, automatic irrigation and AI crop monitoring for better yields."
+   },
+   "url": "https://donia-labstech.github.io/QualTech/",
+   "status": "live",
+   "isNew": false,
+   "added": "2026-06-01",
+   "glyph": "leaf",
+   "colors": [
+    "#8fd14f",
+    "#1f6b2e"
+   ],
+   "keywords": [
+    "فلاحة",
+    "زراعة",
+    "ري",
+    "تربة",
+    "فلاح",
+    "QualTech",
+    "QUALTECH"
+   ],
+   "features": []
+  },
+  {
+   "slug": "donia-vote",
+   "name": {
+    "ar": "DONIA VOTE",
+    "fr": "DONIA VOTE",
+    "en": "DONIA VOTE"
+   },
+   "cat": {
+    "ar": "الحملات الانتخابية",
+    "fr": "Campagnes électorales",
+    "en": "Election campaigns"
+   },
+   "desc": {
+    "ar": "منصة لإدارة الحملات الانتخابية المحلية APC وAPW: تحليل البيانات وأدوات التواصل مع الناخبين.",
+    "fr": "Gestion des campagnes locales APC et APW : analyse des données et outils de communication.",
+    "en": "Local election campaign management for APC and APW: data analysis and voter outreach tools."
+   },
+   "url": "https://donia-vote.vercel.app",
+   "status": "live",
+   "isNew": false,
+   "added": "2026-06-01",
+   "glyph": "vote",
+   "colors": [
+    "#4f7cff",
+    "#7a2bd1"
+   ],
+   "keywords": [
+    "انتخابات",
+    "حملة انتخابية",
+    "مرشح",
+    "APC",
+    "APW",
+    "DONIA VOTE"
+   ],
+   "features": []
+  },
+  {
+   "slug": "principal-agent",
+   "name": {
+    "ar": "مساعد المدير الذكي",
+    "fr": "L'agent du directeur",
+    "en": "Principal AI Agent"
+   },
+   "cat": {
+    "ar": "وكيل ذكاء اصطناعي",
+    "fr": "Agent IA",
+    "en": "AI agent"
+   },
+   "desc": {
+    "ar": "وكيل ذكاء اصطناعي لمدير المدرسة يدير الجداول والتقارير والمراسلات الإدارية.",
+    "fr": "Un agent IA pour le directeur d'école : emplois du temps, rapports et correspondance.",
+    "en": "An AI agent for school principals that handles timetables, reports and admin letters."
+   },
+   "url": "https://donia-principal-agent.vercel.app",
+   "status": "live",
+   "isNew": false,
+   "added": "2026-06-01",
+   "glyph": "agent",
+   "colors": [
+    "#2dd4bf",
+    "#0b5a63"
+   ],
+   "keywords": [
+    "مدير المدرسة",
+    "مراسلات إدارية",
+    "تقرير التسيير",
+    "مساعد المدير"
+   ],
+   "features": []
+  },
+  {
+   "slug": "calcter-pro",
+   "name": {
+    "ar": "CALCTER PRO",
+    "fr": "CALCTER PRO",
+    "en": "CALCTER PRO"
+   },
+   "cat": {
+    "ar": "منتج رقمي",
+    "fr": "Produit digital",
+    "en": "Digital product"
+   },
+   "desc": {
+    "ar": "آلة حاسبة احترافية بنسختين، عربية RTL وأوروبية LTR، متاحة على متجر Payhip بـ29 دولاراً.",
+    "fr": "Calculatrice professionnelle en version arabe RTL et européenne LTR, 29 $ sur Payhip.",
+    "en": "A professional calculator in Arabic RTL and European LTR editions, $29 on Payhip."
+   },
+   "url": "https://payhip.com/builder/public",
+   "status": "sale",
+   "isNew": false,
+   "added": "2026-06-01",
+   "glyph": "calc",
+   "colors": [
+    "#ffa94d",
+    "#b3410e"
+   ],
+   "keywords": [
+    "حاسبة",
+    "حسابات",
+    "CALCTER",
+    "Payhip"
+   ],
+   "features": []
+  },
+  {
+   "slug": "donia-smart-finance",
+   "name": {
+    "ar": "DONIA SMART FINANCE — التسيير المالي",
+    "fr": "DONIA SMART FINANCE",
+    "en": "DONIA SMART FINANCE"
+   },
+   "cat": {
+    "ar": "التسيير المالي للمؤسسات التربوية",
+    "fr": "Gestion financière scolaire",
+    "en": "School finance"
+   },
+   "desc": {
+    "ar": "نظام للتسيير المالي في المؤسسات التربوية الجزائرية، ويكون تطبيق المخازن DONIA SMART STOCK جزءاً منه. قيد التطوير.",
+    "fr": "Système de gestion financière pour les établissements scolaires algériens, intégrant DONIA SMART STOCK. En développement.",
+    "en": "A financial-management system for Algerian schools, with DONIA SMART STOCK as one module. In development."
+   },
+   "url": "",
+   "status": "soon",
+   "isNew": false,
+   "added": "2026-12-17",
+   "glyph": "calc",
+   "colors": [
+    "#34d399",
+    "#064e3b"
+   ],
+   "features": [],
+   "keywords": [
+    "التسيير المالي",
+    "ميزانية",
+    "محاسبة"
+   ]
+  },
+  {
+   "slug": "con-classe",
+   "name": {
+    "ar": "CON CLASSE — تحليل مجالس الأقسام",
+    "fr": "CON CLASSE",
+    "en": "CON CLASSE"
+   },
+   "cat": {
+    "ar": "مجالس الأقسام",
+    "fr": "Conseils de classe",
+    "en": "Class councils"
+   },
+   "desc": {
+    "ar": "منصة لتحليل نتائج مجالس الأقسام. قيد التطوير.",
+    "fr": "Plateforme d'analyse des résultats des conseils de classe. En développement.",
+    "en": "A platform for analysing class-council results. In development."
+   },
+   "url": "",
+   "status": "soon",
+   "isNew": false,
+   "added": "2026-12-15",
+   "glyph": "school",
+   "colors": [
+    "#60a5fa",
+    "#1e3a8a"
+   ],
+   "features": [],
+   "keywords": [
+    "مجلس القسم",
+    "نتائج",
+    "تحليل النتائج"
+   ]
+  },
+  {
+   "slug": "donia-agent",
+   "name": {
+    "ar": "DONIA AGENT — وكيل العمل",
+    "fr": "DONIA AGENT",
+    "en": "DONIA AGENT"
+   },
+   "cat": {
+    "ar": "وكيل ذكاء اصطناعي",
+    "fr": "Agent IA",
+    "en": "AI agent"
+   },
+   "desc": {
+    "ar": "وكيل عمل حقيقي، لا مجرد محادثة، يعمل مع وكلاء مساعدين لإنجاز المهام. قيد التطوير.",
+    "fr": "Un véritable agent de travail, avec des sous-agents qui accomplissent les tâches. En développement.",
+    "en": "A real work agent, not a chatbot, with helper sub-agents that get tasks done. In development."
+   },
+   "url": "",
+   "status": "soon",
+   "isNew": false,
+   "added": "2026-12-12",
+   "glyph": "agent",
+   "colors": [
+    "#2dd4bf",
+    "#134e4a"
+   ],
+   "features": [],
+   "keywords": [
+    "وكيل ذكي",
+    "أتمتة",
+    "AI Agent"
+   ]
+  }
+ ]
+}

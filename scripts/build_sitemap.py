@@ -16,6 +16,7 @@ SITE_URL    = "https://donialabstech.online"
 # Static pages with priority and change frequency
 STATIC_PAGES = [
     ("",                     "1.0",  "weekly"),
+    ("products/",            "0.9",  "weekly"),
     ("privacy-policy.html",  "0.4",  "yearly"),
     ("terms-of-service.html","0.4",  "yearly"),
 ]
@@ -39,6 +40,20 @@ def main():
     <lastmod>{now}</lastmod>
     <changefreq>{freq}</changefreq>
     <priority>{priority}</priority>
+  </url>""")
+
+    # Product pages (from products.json)
+    try:
+        with open(os.path.join(REPO_ROOT, "products.json"), encoding="utf-8") as f:
+            products = json.load(f).get("products", [])
+    except FileNotFoundError:
+        products = []
+    for pr in products:
+        urls.append(f"""  <url>
+    <loc>{SITE_URL}/products/{pr['slug']}.html</loc>
+    <lastmod>{now}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>{'0.9' if pr.get('isNew') else '0.8'}</priority>
   </url>""")
 
     # Blog articles
@@ -69,7 +84,7 @@ def main():
 """
     with open(SITEMAP, "w", encoding="utf-8") as f:
         f.write(sitemap)
-    print(f"sitemap.xml: {len(articles)} articles + {len(STATIC_PAGES)} static pages")
+    print(f"sitemap.xml: {len(articles)} articles + {len(products)} products + {len(STATIC_PAGES)} static pages")
 
 if __name__ == "__main__":
     main()

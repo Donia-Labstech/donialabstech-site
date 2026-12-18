@@ -4,7 +4,10 @@ generate_daily_article.py v4 — سلسلة "الذكاء يربح" + منتجا
 ------------------------------------------------------------------------------
 جدول النشر: الاثنين والخميس فقط (مرتان في الأسبوع)
   الاثنين → سلسلة "الذكاء يربح": أداة AI + كيف تكسب منها (ai_earn)
-  الخميس  → سلسلة "الذكاء يربح": استمرار الحلقات (ai_earn)
+  الخميس  → منتجات DONIA LABS TECH (products): المنتجات الجديدة أولاً، من products.json
+
+v5: يقرأ المنتجات من products.json، ويضع روابط العمولة من affiliates.json
+    بذكاء (عرض أو عرضان مناسبان فقط + سطر إفصاح)، ويقترح منتج DONIA مناسباً.
 
 كل حلقة = أداة ذكاء اصطناعي + طريقة ربح عملية مباشرة
 مع الترويج الطبيعي لمتجر DONIA LABS TECH على Payhip
@@ -290,16 +293,29 @@ IMAGE_POOL = {
     "products":        "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=1200&q=80",
 }
 
-# روابط منتجات DONIA LABS TECH — تُضمَّن في prompt قسم products و ai_earn
-PRODUCT_LINKS = {
-    "DONIA SMART SCHOOL": "https://dss-license-server.onrender.com",
-    "IntelliCore":         "https://intellicore-five.vercel.app",
-    "QualTech":            "https://donia-labstech.github.io/QualTech/",
-    "DONIA VOTE":          "https://donia-vote.vercel.app",
-    "مساعد المدير الذكي": "https://donia-principal-agent.vercel.app",
-    "DoniaNova":           "https://donianova.vercel.app",
-    "CALCTER PRO":         "https://payhip.com/builder/public",
-}
+# ─── منتجات DONIA LABS TECH من products.json (مصدر واحد) ─────────────────────
+def _load_json(name, default):
+    try:
+        with open(os.path.join(REPO_ROOT, name), encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError) as e:
+        print(f"::warning::{name}: {e}")
+        return default
+
+PRODUCTS   = _load_json("products.json", {"products": []}).get("products", [])
+AFFILIATES = _load_json("affiliates.json", {"offers": []})
+
+def short_name(p):
+    return p["name"]["en"].split("—")[0].strip()
+
+def product_page(p):
+    return f"{SITE_URL}/products/{p['slug']}.html"
+
+LIVE_PRODUCTS = [p for p in PRODUCTS if p.get("status") != "soon"]
+
+# روابط المنتجات — تُضمَّن في prompt قسم products و ai_earn
+PRODUCT_LINKS = {short_name(p): (p.get("url") or product_page(p)) for p in LIVE_PRODUCTS}
+PRODUCT_LINKS.setdefault("CALCTER PRO", "https://payhip.com/builder/public")
 
 PAYHIP_STORE = "https://payhip.com/DONIALABSTECH"
 
@@ -309,24 +325,74 @@ def ar_date(dt):
 def pick_area_and_topic(existing_titles, now):
     """Pick topic area based on weekday, then rotate through unused topics."""
     weekday = now.weekday()  # 0=Mon … 6=Sun
-    if weekday in (0, 3):   area = "ai_earn"       # الاثنين والخميس = سلسلة "الذكاء يربح"
+    if weekday == 0:        area = "ai_earn"       # الاثنين = سلسلة "الذكاء يربح"
+    elif weekday == 3:      area = "products"      # الخميس = منتجات DONIA (الجديدة أولاً)
     elif weekday in (1, 4): area = "tech"
-    elif weekday == 6:      area = "products"       # الأحد = منتجات DONIA LABS TECH
+    elif weekday == 6:      area = "products"       # الأحد = منتجات DONIA LABS TECH (إن شُغّل يدوياً)
     else:                   area = "entrepreneurship"
 
-    forced_area  = os.environ.get("FORCED_AREA") or area
+    forced_area  = (os.environ.get("FORCED_AREA") or area).strip()
     forced_topic = os.environ.get("FORCED_TOPIC")
+    if forced_area == "products":
+        product = find_product(forced_topic) if forced_topic else None
+        if forced_topic:
+            return forced_area, forced_topic, product
+        topic, product = pick_product_topic(existing_titles)
+        if topic:
+            return forced_area, topic, product
     if forced_topic:
-        return forced_area, forced_topic
+        return forced_area, forced_topic, None
 
-    pool       = TOPIC_ROTATION[forced_area]
+    pool       = TOPIC_ROTATION.get(forced_area) or TOPIC_ROTATION["ai_earn"]
     candidates = [t for t in pool if t not in existing_titles]
     if not candidates:
         candidates = pool  # All used — restart cycle
     import random; random.shuffle(candidates)
-    return forced_area, candidates[0]
+    return forced_area, candidates[0], None
 
-def build_prompt(topic, area, date_str):
+# ─── اختيار المنتج: الجديد أولاً ─────────────────────────────────────────────
+# كل منتج جديد (isNew) يأخذ حتى NEW_PRODUCT_ARTICLES مقالات بزوايا مختلفة قبل أن
+# يعود الوكيل إلى بقية المنتجات بالتناوب (الأقل مقالات أولاً).
+NEW_PRODUCT_ARTICLES = 3
+PRODUCT_ANGLES = [
+    "ما هو {name}؟ المشكلة التي يحلّها وكيف يعمل",
+    "دليل البدء مع {name} خطوة بخطوة: من أول دخول إلى أول نتيجة",
+    "قبل وبعد {name}: كيف يتغيّر يوم العمل مقارنة بالطريقة التقليدية",
+    "أسئلة شائعة عن {name} وأجوبتها الواضحة",
+    "5 مواقف يومية يوفّر فيها {name} الوقت والجهد",
+]
+
+def count_articles_about(p, titles):
+    key = short_name(p).lower()
+    return sum(1 for t in titles if key in t.lower())
+
+def find_product(text):
+    t = (text or "").lower()
+    for p in sorted(LIVE_PRODUCTS, key=lambda x: -len(short_name(x))):
+        if short_name(p).lower() in t:
+            return p
+    return None
+
+def pick_product_topic(existing_titles):
+    cands = [p for p in LIVE_PRODUCTS if p.get("desc", {}).get("ar")]
+    if not cands:
+        return None, None
+    counts = {p["slug"]: count_articles_about(p, existing_titles) for p in cands}
+    fresh = [p for p in cands if p.get("isNew") and counts[p["slug"]] < NEW_PRODUCT_ARTICLES]
+    if fresh:
+        fresh.sort(key=lambda p: (counts[p["slug"]], p.get("added", "")), reverse=False)
+        # الأحدث إضافةً أولاً عند تساوي العدد
+        low = min(counts[p["slug"]] for p in fresh)
+        prod = sorted([p for p in fresh if counts[p["slug"]] == low], key=lambda p: p.get("added", ""), reverse=True)[0]
+    else:
+        prod = sorted(cands, key=lambda p: (counts[p["slug"]], p.get("added", "")))[0]
+    n = counts[prod["slug"]]
+    aud = prod.get("audience") or "المستخدمين"
+    aud = aud.split("،")[0].split(" من ")[0].strip()
+    angle = PRODUCT_ANGLES[n % len(PRODUCT_ANGLES)].format(name=short_name(prod), aud=aud)
+    return angle, prod
+
+def build_prompt(topic, area, date_str, product=None):
     # سلسلة "الذكاء يربح" — حلقة تجمع أداة AI + طريقة ربح + ترويج لمتجر Payhip
     if area == "ai_earn":
         calcter_url = PRODUCT_LINKS["CALCTER PRO"]
@@ -361,24 +427,36 @@ def build_prompt(topic, area, date_str):
 ---
 <محتوى Markdown: يبدأ بـ ## (لا #)، 4-5 أقسام، 600-800 كلمة، يختتم برابط المتجر>"""
 
-    # قسم المنتجات — prompt خاص يذكر الروابط ويُنتج مقال تسويقي تقني
+    # قسم المنتجات — مقال عن منتج واحد من بيانات products.json فقط
     if area == "products":
-        links_block = "\n".join(
-            f"  • {name}: {url}" for name, url in PRODUCT_LINKS.items()
-        )
+        if product:
+            feats = "\n".join(f"  - {f}" for f in product.get("features", [])) or "  - (لا توجد قائمة مزايا: اعتمد على الوصف فقط)"
+            facts = f"""بيانات المنتج (المصدر الوحيد المسموح به):
+  • الاسم: {short_name(product)} ({product['name']['ar']})
+  • الفئة: {product['cat']['ar']}
+  • الوصف: {product['desc']['ar']}
+  • الجمهور: {product.get('audience', 'غير محدد')}
+  • المزايا:
+{feats}
+  • صفحة المنتج على موقعنا: {product_page(product)}
+  • رابط المنتج نفسه: {product.get('url') or 'غير متاح بعد'}"""
+            name_rule = f"اسم المنتج {short_name(product)} يجب أن يظهر في العنوان"
+        else:
+            facts = "روابط منتجات DONIA LABS TECH:\n" + "\n".join(f"  • {n}: {u}" for n, u in PRODUCT_LINKS.items())
+            name_rule = "اذكر اسم المنتج في العنوان"
         return f"""أنت كاتب محتوى تقني لشركة DONIA LABS TECH الجزائرية الناشئة.
-اكتب مقالاً تقنياً تسويقياً عملياً حول: "{topic}"
+اكتب مقالاً مفيداً وتسويقياً حول: "{topic}"
 تاريخ اليوم: {date_str}
 
-روابط منتجات DONIA LABS TECH (استخدم الرابط المناسب للمنتج المذكور في الموضوع):
-{links_block}
+{facts}
 
 القواعد الإلزامية:
-- ابدأ بمشكلة حقيقية يعاني منها الجمهور المستهدف (مدير، فلاح، مرشح، صاحب فكرة...)
-- اشرح كيف يحلّ منتج DONIA LABS TECH هذه المشكلة بالتحديد
-- اذكر 3-4 مزايا ملموسة بأمثلة واقعية أو أرقام تقريبية
-- في الخاتمة: ضع رابط المنتج المباشر + دعوة للتجربة
-- أسلوب مباشر وحماسي لكن احترافي — ليس إعلاناً بل محتوى مفيد
+- ابدأ بمشكلة حقيقية يعيشها الجمهور المستهدف، ثم اشرح كيف يحلّها المنتج
+- لا تذكر أي ميزة أو سعر أو رقم أو عدد مستخدمين أو شهادة غير موجودة في البيانات أعلاه. إن احتجت مثالاً فاجعله مثالاً افتراضياً واضحاً ("تخيّل أن...")
+- {name_rule}
+- ضع رابط صفحة المنتج على موقعنا مرة واحدة على الأقل داخل النص، وفي الخاتمة دعوة للتجربة مع رابط المنتج (إن وُجد)
+- لا تضع أي رابط آخر غير الروابط المذكورة أعلاه
+- أسلوب مباشر وحماسي لكن احترافي — محتوى مفيد وليس إعلاناً
 - لا تبدأ بـ "في عصر..." أو عبارات مبهمة
 
 أعد الإجابة بهذا الشكل فقط (بدون أي نص إضافي):
@@ -479,7 +557,75 @@ def md_to_html(md):
     cl(); fp()
     return "\n".join(out)
 
-def build_html_page(p, area, now, image):
+# ─── روابط العمولة الذكية + اقتراح منتج DONIA ────────────────────────────────
+def _plain(html_text):
+    return re.sub(r"<[^>]+>", " ", html_text)
+
+def _kw_hits(kw, text):
+    if re.search(r"[A-Za-z]", kw):
+        return len(re.findall(r"(?<![A-Za-z])" + re.escape(kw) + r"(?![A-Za-z])", text, re.I))
+    return text.count(kw)
+
+def _link_first(body_html, keywords, href, rel):
+    """يضع الرابط على أول ذكر للكلمة داخل فقرة <p> (ليس في عنوان ولا داخل رابط آخر)."""
+    for kw in sorted(keywords, key=len, reverse=True):
+        pat = (r"(?<![A-Za-z])(" + re.escape(kw) + r")(?![A-Za-z])") if re.search(r"[A-Za-z]", kw) else "(" + re.escape(kw) + ")"
+        for pm in re.finditer(r"<p>(.*?)</p>", body_html, re.S):
+            para = pm.group(1)
+            parts = re.split(r"(<a\b.*?</a>|<[^>]+>)", para, flags=re.S)
+            for i, part in enumerate(parts):
+                if part.startswith("<"):
+                    continue
+                m = re.search(pat, part, re.I)
+                if m:
+                    parts[i] = part[:m.start()] + f'<a href="{href}" target="_blank" rel="{rel}">{m.group(1)}</a>' + part[m.end():]
+                    new_para = "".join(parts)
+                    return body_html[:pm.start(1)] + new_para + body_html[pm.end(1):], True
+    return body_html, False
+
+def apply_affiliates(body_html, p):
+    """يختار عرضاً أو عرضين مناسبين فقط حسب الكلمات المفتاحية، ويضيف صندوقاً وسطر إفصاح."""
+    offers = [o for o in AFFILIATES.get("offers", []) if o.get("enabled") and (o.get("url") or "").startswith("https://")]
+    if not offers:
+        return body_html, []
+    text = " ".join([p["title"], " ".join(p["tags"]), _plain(body_html)])
+    scored = []
+    for o in offers:
+        score = sum(_kw_hits(k, text) for k in o.get("keywords", []))
+        if score > 0:
+            scored.append((score, o))
+    scored.sort(key=lambda x: -x[0])
+    chosen = [o for _, o in scored[: int(AFFILIATES.get("max_per_article", 2))]]
+    if not chosen:
+        return body_html, []
+    items = []
+    for o in chosen:
+        rel = "sponsored nofollow noopener" if o.get("sponsored", True) else "noopener"
+        if o.get("inline", True):
+            body_html, _ = _link_first(body_html, o.get("keywords", []), o["url"], rel)
+        items.append(f'<li><a href="{o["url"]}" target="_blank" rel="{rel}"><strong>{o["name"]}</strong></a> — {o.get("pitch", "")}</li>')
+    box = '<aside class="aff"><h4>🔗 أدوات ذكرناها في المقال</h4><ul>' + "".join(items) + "</ul>"
+    if any(o.get("sponsored", True) for o in chosen):
+        box += f'<p class="disc">{AFFILIATES.get("disclosure", "")}</p>'
+    box += "</aside>"
+    return body_html + "\n" + box, [o["id"] for o in chosen]
+
+def product_box(p, area, product):
+    """صندوق «من منتجات DONIA» — للمقال عن منتج: رابط صفحته، ولغيره: أنسب منتج حسب الكلمات."""
+    if area == "products" and product:
+        best = product
+    else:
+        text = " ".join([p["title"], " ".join(p["tags"]), p["markdown"]])
+        scored = sorted(((sum(_kw_hits(k, text) for k in x.get("keywords", [])), x) for x in LIVE_PRODUCTS),
+                        key=lambda t: -t[0])
+        if not scored or scored[0][0] < 2:
+            return ""
+        best = scored[0][1]
+    cta = f'<a class="pbtn" href="{product_page(best)}">اكتشف {short_name(best)}</a>'
+    return (f'<aside class="dprod"><span>من منتجات DONIA LABS TECH</span><h4>{best["name"]["ar"]}</h4>'
+            f'<p>{best["desc"]["ar"]}</p>{cta}</aside>')
+
+def build_html_page(p, area, now, image, product=None):
     canonical = f"{SITE_URL}/blog/{now.strftime('%Y-%m-%d')}.html"
     esc = lambda s: str(s).replace('"','&quot;').replace('<','&lt;').replace('>','&gt;')
     jsonld = json.dumps({
@@ -493,6 +639,8 @@ def build_html_page(p, area, now, image):
         "url": canonical, "keywords": ", ".join(p["tags"]), "inLanguage": "ar",
     }, ensure_ascii=False, indent=2)
     body_html = md_to_html(p["markdown"])
+    body_html, _aff = apply_affiliates(body_html, p)
+    body_html += product_box(p, area, product)
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -538,6 +686,14 @@ hr{{border:none;border-top:2px solid #e2e8f0;margin:2rem 0}}
 .tags{{display:flex;flex-wrap:wrap;gap:8px;margin:2rem 0 0}}
 .tag{{background:#ede9fe;color:#7c3aed;padding:4px 14px;border-radius:20px;font-size:.8rem;font-weight:700}}
 footer{{text-align:center;padding:24px;font-size:.8rem;color:#64748b;border-top:1px solid #e2e8f0}}
+.aff{{background:#f0f9ff;border:1px solid #bae6fd;border-radius:14px;padding:16px 18px;margin:2rem 0}}
+.aff h4{{margin:0 0 .5rem;color:#0b2150}}
+.aff .disc{{font-size:.78rem;color:#64748b;margin:.6rem 0 0}}
+.dprod{{background:linear-gradient(135deg,#071634,#12306e);color:#e9eefb;border-radius:18px;padding:20px;margin:2rem 0;border:1px solid rgba(233,185,73,.35)}}
+.dprod span{{color:#f7dc8a;font-size:.8rem;font-weight:700}}
+.dprod h4{{color:#fff;margin:.3rem 0}}
+.dprod p{{color:#a7b6d8;font-size:.92rem}}
+.dprod .pbtn{{display:inline-block;background:linear-gradient(90deg,#e9b949,#f7dc8a);color:#071634;border:0;border-radius:999px;padding:8px 20px;font-weight:800;margin-top:.4rem}}
 </style>
 </head>
 <body>
@@ -570,7 +726,8 @@ def main():
         with open(manifest_path, encoding="utf-8") as f:
             existing_titles = {a.get("title","") for a in json.load(f).get("articles",[])}
 
-    area, topic = pick_area_and_topic(existing_titles, now)
+    area, topic, product = pick_area_and_topic(existing_titles, now)
+    print(f"🧭 Area: {area} | Topic: {topic} | Product: {short_name(product) if product else '-'}")
 
     # Guard against overwriting an already-published article for today when
     # the workflow is re-run manually the same day (e.g. for testing).
@@ -587,14 +744,14 @@ def main():
         return
 
     try:
-        raw = call_deepseek(build_prompt(topic, area, date_str))
+        raw = call_deepseek(build_prompt(topic, area, date_str, product))
     except urllib.error.HTTPError as e:
         print(f"::error::DeepSeek API {e.code}: {e.read().decode('utf-8','ignore')}", file=sys.stderr)
         sys.exit(1)
 
     p     = parse(raw, topic)
-    image = IMAGE_POOL[area]
-    html  = build_html_page(p, area, now, image)
+    image = IMAGE_POOL.get(area, IMAGE_POOL["ai_earn"])
+    html  = build_html_page(p, area, now, image, product)
 
     with open(path, "w", encoding="utf-8") as f:
         f.write(html)

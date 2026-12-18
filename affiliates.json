@@ -1,0 +1,28 @@
+{
+ "_readme": "روابط التسويق بالعمولة التي يضعها وكيل المقالات. الوكيل يختار عرضاً أو عرضين فقط يناسبان موضوع المقال (حسب الكلمات المفتاحية)، يضع الرابط على أول ذكر طبيعي للكلمة، ويضيف صندوق «أدوات ذكرناها» مع سطر إفصاح. أي عرض رابطه فارغ أو enabled=false لا يُستعمل. لتفعيل عرض: ضع رابط العمولة الخاص بك في url واجعل enabled=true. لا تضع رابطاً لا تملكه.",
+ "disclosure": "إفصاح: بعض الروابط في هذا المقال روابط تسويق بالعمولة. إذا اشتريت من خلالها قد نحصل على عمولة صغيرة دون أي تكلفة إضافية عليك، وهذا يساعدنا على الاستمرار في تقديم محتوى مجاني.",
+ "max_per_article": 2,
+ "offers": [
+  {"id": "donianova", "name": "DoniaNova", "url": "https://donianova.vercel.app/ar/", "sponsored": false, "enabled": true, "inline": false,
+   "pitch": "اختيارات من أفضل المنتجات التقنية على AliExpress مع مراجعات وأسعار محدّثة",
+   "keywords": ["AliExpress", "علي إكسبريس", "ميكروفون", "كاميرا", "سماعة", "سماعات", "هاتف ذكي", "حاسوب محمول", "ESP32", "مستشعر", "مستشعرات", "إلكترونيات", "معدات"]},
+  {"id": "aliexpress", "name": "AliExpress", "url": "", "sponsored": true, "enabled": false,
+   "pitch": "منتجات بأسعار منخفضة وشحن إلى الجزائر", "keywords": ["AliExpress", "علي إكسبريس"]},
+  {"id": "canva", "name": "Canva", "url": "", "sponsored": true, "enabled": false,
+   "pitch": "تصميم منشورات وعروض بسهولة مع أدوات ذكاء اصطناعي", "keywords": ["Canva", "كانفا"]},
+  {"id": "fiverr", "name": "Fiverr", "url": "", "sponsored": true, "enabled": false,
+   "pitch": "منصة لبيع خدماتك المستقلة لعملاء من كل العالم", "keywords": ["Fiverr", "فايفر"]},
+  {"id": "payhip", "name": "Payhip", "url": "", "sponsored": true, "enabled": false,
+   "pitch": "متجر رقمي مجاني لبيع الكتب والقوالب والدورات", "keywords": ["Payhip"]},
+  {"id": "hostinger", "name": "Hostinger", "url": "", "sponsored": true, "enabled": false,
+   "pitch": "استضافة مواقع بسعر مناسب للمبتدئين", "keywords": ["Hostinger", "استضافة"]},
+  {"id": "elevenlabs", "name": "ElevenLabs", "url": "", "sponsored": true, "enabled": false,
+   "pitch": "تحويل النص إلى صوت عربي طبيعي", "keywords": ["ElevenLabs"]},
+  {"id": "make", "name": "Make.com", "url": "", "sponsored": true, "enabled": false,
+   "pitch": "أتمتة المهام وربط التطبيقات بدون برمجة", "keywords": ["Make.com", "Make"]},
+  {"id": "zapier", "name": "Zapier", "url": "", "sponsored": true, "enabled": false,
+   "pitch": "أتمتة الأعمال وربط آلاف التطبيقات", "keywords": ["Zapier"]},
+  {"id": "notion", "name": "Notion", "url": "", "sponsored": true, "enabled": false,
+   "pitch": "تنظيم العمل والملاحظات مع الذكاء الاصطناعي", "keywords": ["Notion"]}
+ ]
+}
