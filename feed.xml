@@ -6,13 +6,26 @@
   <link>https://donialabstech.online</link>
   <description>أحدث مقالات التكنولوجيا، الذكاء الاصطناعي، وريادة الأعمال الرقمية من مختبر DONIA LABS TECH</description>
   <language>ar</language>
-  <lastBuildDate>Sun, 20 Dec 2026 21:50:21 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 16:21:43 +0000</lastBuildDate>
   <atom:link href="https://donialabstech.online/feed.xml" rel="self" type="application/rss+xml"/>
   <image>
     <url>https://donialabstech.online/images/daoud-touina.jpg</url>
     <title>DONIA LABS TECH — مدونة مختبر الأفكار الذكية</title>
     <link>https://donialabstech.online</link>
   </image>
+  <item>
+    <title>الحلقة 8 | الذكاء يربح: Gamma.app — بناء عروض تقديمية بالذكاء الاصطناعي وبيعها</title>
+    <link>https://donialabstech.online/blog/2026-12-21.html</link>
+    <guid isPermaLink="true">https://donialabstech.online/blog/2026-12-21.html</guid>
+    <description>📝 الحلقة 8 | الذكاء يربح: Gamma.app — بناء عروض تقديمية بالذكاء الاصطناعي وبيعها
+
+تخيّل أن تحوّل فكرة مكتوبة في 3 أسطر إلى عرض تقديمي احترافي من 12 شريحة خلال دقيقتين، ثم تبيعه لمن يحتاجه. في هذه الحلقة نكشف كيف تحوّل Gamma.app إلى مصدر دخل ش
+
+🔗 https://donialabstech.online/blog/2026-12-21.html</description>
+    <author>noreply@donialabstech.online (Daoud Touina)</author>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+    <enclosure url="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&amp;q=80" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>Claude يشتغل عنك 24 ساعة: كيف تبني وكيلاً ذكياً يجلب لك الدخل وأنت نائم</title>
     <link>https://donialabstech.online/blog/2026-12-17.html</link>
@@ -259,19 +272,6 @@
     <author>noreply@donialabstech.online (Daoud Touina)</author>
     <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
     <enclosure url="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&amp;q=80" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>كيف تبني علامة تجارية شخصية قوية في مجالك</title>
-    <link>https://donialabstech.online/blog/2026-11-26-am.html</link>
-    <guid isPermaLink="true">https://donialabstech.online/blog/2026-11-26-am.html</guid>
-    <description>📝 كيف تبني علامة تجارية شخصية قوية في مجالك
-
-دليل عملي لرواد الأعمال الجزائريين لبناء علامة تجارية شخصية تُحدث فرقاً في السوق، من تحديد التخصص والجمهور إلى صناعة المحتوى وقياس الأثر.
-
-🔗 https://donialabstech.online/blog/2026-11-26-am.html</description>
-    <author>noreply@donialabstech.online (Daoud Touina)</author>
-    <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
-    <enclosure url="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=1200&amp;q=80" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
