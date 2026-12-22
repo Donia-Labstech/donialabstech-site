@@ -131,7 +131,7 @@ def product_page(p, products, articles, apps=()):
         {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": SITE_URL + "/"},
         {"@type": "ListItem", "position": 2, "name": "المنتجات", "item": SITE_URL + "/products/"},
         {"@type": "ListItem", "position": 3, "name": name, "item": canonical}]}]}
-    return shell(f"{name} | DONIA LABS TECH", f"{cat} — {desc}", canonical, body, ld, active="/products/", qr=True)
+    return shell(f"{name} | DONIA LABS TECH", f"{cat} — {desc}", canonical, body, ld, active="/products/", qr=True, back="/products/")
 
 def card(p):
     return (f'<a class="card" href="/{page_url(p)}"><span class="cat">{esc(p["cat"]["ar"])}</span>'

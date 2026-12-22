@@ -33,6 +33,7 @@ a{color:inherit}
 .hdr nav a.t{color:var(--gold2)}
 .mb{display:none;margin-inline-start:auto;background:none;border:1px solid var(--line2);color:var(--ice);border-radius:12px;width:44px;height:40px;font-size:20px;cursor:pointer}
 @media(max-width:860px){.mb{display:block}.hdr nav{display:none;position:fixed;inset:66px 0 auto;flex-direction:column;background:rgba(7,22,52,.98);padding:12px 20px 20px;border-bottom:1px solid var(--line2)}.hdr nav.open{display:flex}.hdr nav a{font-size:18px;padding:12px}}
+.bk{display:inline-flex;align-items:center;gap:6px;margin-top:18px;padding:7px 16px;border-radius:999px;border:1px solid var(--line);color:var(--gold2);text-decoration:none;font-weight:700;font-size:14px}.bk:hover{background:var(--gold);color:var(--night)}
 .crumb{font-size:14px;color:var(--mist);margin:22px 0 0}.crumb a{text-decoration:none;color:var(--mist)}.crumb a:hover{color:var(--gold2)}
 .hero{padding:34px 0 30px;display:grid;grid-template-columns:104px 1fr;gap:26px;align-items:center}
 .ico{width:104px;height:104px;border-radius:28px;display:grid;place-items:center;overflow:hidden;font:800 34px "Alexandria",sans-serif;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 20px 40px -16px rgba(46,139,255,.6)}
@@ -122,7 +123,7 @@ def footer():
 <nav aria-label="روابط"><a href="/products/">المنتجات</a><a href="/apps/">التطبيقات</a><a href="/testers/">كن مختبراً</a><a href="/#blog">المدونة</a><a href="{WA}" target="_blank" rel="noopener">واتساب</a><a href="mailto:{MAIL}">{MAIL}</a><a href="/privacy-policy.html">الخصوصية</a></nav>
 </div></footer>"""
 
-def shell(title, desc, canonical, body, jsonld, active="", og_img=None, qr=False):
+def shell(title, desc, canonical, body, jsonld, active="", og_img=None, qr=False, back="/"):
     qr_lib = '<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>' if qr else ""
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -151,6 +152,7 @@ def shell(title, desc, canonical, body, jsonld, active="", og_img=None, qr=False
 <body>
 {header(active)}
 <main class="wrap">
+<a class="bk" href="{back}" onclick="if(document.referrer.indexOf(location.host)>-1&&history.length>1){{history.back();return false}}">→ رجوع</a>
 {body}
 </main>
 {footer()}

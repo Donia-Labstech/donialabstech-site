@@ -104,7 +104,7 @@ def app_page(a, apps, products, cfg):
             {"@type": "ListItem", "position": 2, "name": "التطبيقات", "item": SITE_URL + "/apps/"},
             {"@type": "ListItem", "position": 3, "name": name, "item": canonical}]}]}
     return shell(f"{name} | تطبيق DONIA LABS TECH على Google Play", f"{name}: {desc}", canonical, body, ld,
-                 active="/apps/", qr=True)
+                 active="/apps/", qr=True, back="/apps/")
 
 def index_page(apps, cfg):
     canonical = f"{SITE_URL}/apps/"
