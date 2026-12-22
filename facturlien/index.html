@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FacturLien pour WooCommerce et Shopify</title>
+<meta name="claude:search" content="Page de présentation en français d'une extension WooCommerce et d'une application Shopify en développement qui transforme les commandes en factures électroniques Factur-X et les transmet à une plateforme agréée. Le visiteur lit le calendrier de la réforme, les fonctions prévues, le prix annuel et s'inscrit à l'accès anticipé. Style clair bleu glace et encre avec un accent rose, schéma commande vers facture.">
+<meta name="description" content="Extension WooCommerce et application Shopify en développement : vos commandes B2B en factures électroniques Factur-X, transmises à votre plateforme agréée. Accès anticipé, 99 € par an et par boutique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e4f3f8);--soft:light-dark(#3d5a66,#a9c6d1);--card:light-dark(#ffffff,#0b3242);--line:light-dark(#b9dbe6,#1d4b5c);--hot:#ff2e7e;--hotink:light-dark(#c4004f,#ff6fa5);--band:light-dark(#06222e,#021720);--bandink:#e4f3f8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--hotink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.brand{font-family:"Space Grotesk";font-weight:700;font-size:20px}
+.brand small{font-family:Inter;font-weight:400;font-size:13px;color:var(--soft);margin-inline-start:6px}
+button,.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.main{background:var(--hot);border-color:var(--hot);color:#fff}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:28px 0 56px}
+.lead{font-size:18px;color:var(--soft)}
+.status{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;margin-bottom:14px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+/* picture */
+.flow{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:14px;box-shadow:0 20px 50px light-dark(rgba(6,34,46,.12),rgba(0,0,0,.4))}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px}
+.step svg{width:52px;height:52px}
+.step b{display:block;font-family:"Space Grotesk";font-size:17px}
+.step span{font-size:14px;color:var(--soft)}
+.arrow{justify-self:center;color:var(--hot);font-size:22px;line-height:1}
+.xml{font:13px/1.45 ui-monospace,Menlo,monospace;background:var(--bg);border-radius:8px;padding:8px 10px;margin-top:6px;color:var(--soft);overflow-x:auto;white-space:pre}
+.ok{color:var(--hotink);font-weight:700}
+/* bands */
+section{padding:56px 0}
+.dark{background:var(--band);color:var(--bandink)}
+.dark p,.dark .muted{color:#a9c6d1}
+.dark a{color:#ff6fa5}
+.timeline{display:grid;gap:14px;margin-top:20px}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:16px;align-items:start;border-top:1px solid #1d4b5c;padding-top:14px}
+.row strong{font-family:"Space Grotesk";font-size:20px;font-weight:500;color:#fff}
+.row.now strong{color:#ff6fa5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:22px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.feat p{color:var(--soft);margin:0;font-size:15px}
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.tag{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:24px}
+.amount{font-family:"Space Grotesk";font-size:56px;line-height:1}
+.amount small{font-size:18px;color:var(--soft)}
+.tag ul{padding-inline-start:20px;margin:14px 0}
+.note{font-size:14px;color:var(--soft)}
+form{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px Inter,sans-serif;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:90px;resize:vertical}
+.mic{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hint{font-size:13px;color:var(--soft)}
+.done{display:none;border:2px solid var(--hot);border-radius:12px;padding:14px}
+.done.show{display:block}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+details p{color:var(--soft);margin-top:8px}
+.qr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+#qrbox{background:#fff;padding:10px;border-radius:12px;width:160px;height:160px;display:grid;place-items:center}
+#qrbox img,#qrbox canvas{width:140px!important;height:140px!important}
+footer{padding:28px 0;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+@media(max-width:860px){.hero,.price{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:480px){.qr{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">FacturLien <small>nom provisoire</small></div>
+    <button id="readBtn" type="button" aria-pressed="false">Écouter la page</button>
+  </header>
+
+  <main id="main">
+  <div class="hero">
+    <div>
+      <span class="status">En développement · accès anticipé ouvert</span>
+      <h1>Vos commandes WooCommerce ou Shopify deviennent des factures électroniques Factur-X</h1>
+      <p class="lead">Les PME et micro-entreprises françaises devront émettre leurs factures entre professionnels sous forme électronique au plus tard le 1er septembre 2027. FacturLien prépare chaque facture au bon format et l'envoie à la plateforme agréée que vous avez choisie, sans ressaisie.</p>
+      <div class="ctas">
+        <a class="btn main" href="#acces">Réserver mon accès anticipé</a>
+        <a class="btn" href="#calendrier">Voir le calendrier</a>
+      </div>
+    </div>
+
+    <div class="flow" aria-label="Schéma : d'une commande à une facture électronique">
+      <div class="step">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="4" y="10" width="44" height="32" rx="6" fill="#7f54b3"/><path d="M12 22l4 10 4-8 4 8 4-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="27" r="4" fill="#fff"/></svg>
+        <div><b>Commande n° 1042 payée sur votre boutique</b><span>Client professionnel · SIREN et n° de TVA vérifiés</span></div>
+      </div>
+      <div class="arrow" aria-hidden="true">↓</div>
+      <div class="step">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M12 4h20l10 10v34H12z" fill="#ff2e7e"/><path d="M32 4v10h10" fill="#ffd1e2"/><text x="27" y="38" text-anchor="middle" font-size="10" font-family="Arial" font-weight="700" fill="#fff">PDF</text></svg>
+        <div><b>Facture Factur-X générée</b><span>PDF lisible + données XML intégrées</span>
+          <div class="xml">&lt;ram:TypeCode&gt;380&lt;/ram:TypeCode&gt;
+&lt;ram:GrandTotalAmount&gt;1 248,00&lt;/ram:GrandTotalAmount&gt;</div></div>
+      </div>
+      <div class="arrow" aria-hidden="true">↓</div>
+      <div class="step">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" fill="#06222e"/><path d="M16 27l7 7 13-15" stroke="#dff1f7" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>Transmise à votre plateforme agréée</b><span class="ok">Statut suivi dans la commande</span></div>
+      </div>
+      <p class="hint" style="margin:0">Illustration d'une commande fictive.</p>
+    </div>
+  </div>
+  </main>
+</div>
+
+<section class="dark" id="calendrier">
+  <div class="wrap">
+    <h2>La réforme arrive en deux temps</h2>
+    <p>Selon l'administration française, toutes les factures entre entreprises passeront par une plateforme agréée.</p>
+    <div class="timeline">
+      <div class="row now"><strong>1er septembre 2026</strong><p>Toutes les entreprises, quelle que soit leur taille, doivent pouvoir recevoir des factures électroniques. Les grandes entreprises et les ETI doivent aussi les émettre.</p></div>
+      <div class="row"><strong>1er septembre 2027</strong><p>Les PME et les micro-entreprises doivent à leur tour émettre leurs factures en électronique. La plupart des boutiques WooCommerce sont concernées à cette date.</p></div>
+    </div>
+    <p class="muted" style="margin-top:18px;font-size:14px">Sources : <a href="https://entreprendre.service-public.gouv.fr/actualites/A15683">service-public.gouv.fr</a> et <a href="https://www.impots.gouv.fr/foire-aux-questions-je-decouvre-la-facturation-electronique">impots.gouv.fr</a>. Vérifiez votre situation avec votre expert-comptable.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ce que FacturLien fera pour votre boutique</h2>
+    <p>Une extension pour WooCommerce et une application pour Shopify, avec les mêmes fonctions. Fonctions prévues pour la première version ; la liste peut évoluer pendant le développement.</p>
+    <div class="grid" id="feats"></div>
+  </div>
+</section>
+
+<section style="padding-top:0" id="acces">
+  <div class="wrap price">
+    <div class="tag">
+      <h2>Un prix fixe, sans compteur de factures</h2>
+      <div class="amount">99 € <small>par an et par boutique</small></div>
+      <ul>
+        <li>Factures illimitées</li>
+        <li>WooCommerce ou Shopify, même prix</li>
+        <li>Mises à jour liées à l'évolution de la réforme</li>
+        <li>Support par e-mail en français</li>
+      </ul>
+      <!-- FREEMIUS CHECKOUT : remplacer ce bouton par le bouton de paiement Freemius une fois le compte vendeur prêt -->
+      <button class="btn main" type="button" disabled aria-disabled="true" title="Paiement bientôt disponible">Précommander · bientôt disponible</button>
+      <p class="note" style="margin-top:12px">Le paiement en ligne n'est pas encore ouvert. Inscrivez-vous à côté : les premiers inscrits seront prévenus en priorité et garderont ce prix la première année. TVA éventuelle selon votre pays.</p>
+    </div>
+
+    <form id="waitForm" novalidate>
+      <h3>Accès anticipé</h3>
+      <label>E-mail professionnel
+        <input id="email" name="email" type="email" required autocomplete="email" placeholder="vous@boutique.fr">
+      </label>
+      <label>Adresse de votre boutique
+        <input id="shop" name="shop" type="url" placeholder="https://www.votre-boutique.fr">
+      </label>
+      <label>Votre boutique tourne sur
+        <select id="platform" name="platform" required>
+          <option value="">Choisir</option>
+          <option>WooCommerce</option>
+          <option>Shopify</option>
+          <option>Les deux</option>
+          <option>Autre</option>
+        </select>
+      </label>
+      <label>Factures à des professionnels par mois
+        <select id="volume" name="volume">
+          <option value="">Choisir</option>
+          <option>Moins de 20</option>
+          <option>20 à 100</option>
+          <option>100 à 500</option>
+          <option>Plus de 500</option>
+        </select>
+      </label>
+      <label>Plateforme agréée choisie (si vous en avez une)
+        <input id="pa" name="pa" type="text" placeholder="Pas encore choisie">
+      </label>
+      <label for="msg">Votre besoin en une phrase</label>
+      <textarea id="msg" name="msg" placeholder="Par exemple : je vends du matériel à des artisans"></textarea>
+      <div class="mic">
+        <button type="button" id="micBtn">Dicter mon message</button>
+        <span class="hint" id="micHint"></span>
+      </div>
+      <input type="text" name="_gotcha" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <button class="btn main" type="submit" id="sendBtn">M'inscrire à l'accès anticipé</button>
+      <p class="hint" id="formErr" role="alert"></p>
+      <div class="done" id="ok" role="status"><p><strong>Merci, votre inscription est enregistrée.</strong> Nous vous écrirons dès l'ouverture de l'accès anticipé.</p></div>
+      <div class="done" id="done" role="status">
+        <p><strong>Votre demande est prête.</strong> Envoyez-la par e-mail pour confirmer votre place : <a id="mailLink" href="#">contact@donialabstech.online</a></p>
+        <button type="button" id="copyBtn">Copier le message</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <h2>Questions fréquentes</h2>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap qr">
+    <div id="qrbox" aria-label="Code QR de cette page"></div>
+    <div>
+      <h3>Partager cette page</h3>
+      <p>Scannez ce code pour ouvrir la page sur votre téléphone ou l'envoyer à votre comptable.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">FacturLien est un nom provisoire, édité par DONIA LABS TECH. FacturLien n'est pas une plateforme agréée et ne remplace pas l'avis de votre expert-comptable. WooCommerce et Shopify sont des marques de leurs propriétaires, sans lien avec ce projet.</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+  const SITE_URL = "https://donialabstech.online/facturlien/"; // mettre ici l'adresse publique finale de la page
+  const FORM_ENDPOINT = "https://formspree.io/f/meakpeap"; // coller ici l'adresse Formspree, par exemple https://formspree.io/f/abcdwxyz
+  const MAIL = "contact@donialabstech.online";
+  const $ = id => document.getElementById(id);
+
+  const feats = [
+    ["Facture créée à chaque commande", "Dès qu'une commande passe au statut choisi, la facture Factur-X (PDF et données XML) est générée."],
+    ["Numérotation et avoirs", "Numéros de facture continus, avoirs automatiques lors d'un remboursement."],
+    ["TVA et mentions obligatoires", "Taux de TVA, autoliquidation intracommunautaire et nouvelles mentions de la réforme."],
+    ["Vérification du client", "Contrôle du SIREN et du numéro de TVA intracommunautaire avant l'envoi."],
+    ["Envoi à votre plateforme agréée", "Connexion à la plateforme agréée que vous choisissez. Les premiers connecteurs sont en cours de développement."],
+    ["Suivi dans votre boutique", "Le statut de chaque facture (déposée, reçue, refusée) apparaît dans la commande, sur WooCommerce comme sur Shopify."]
+  ];
+  $("feats").innerHTML = feats.map(([t, d]) => `<div class="feat"><h3>${t}</h3><p>${d}</p></div>`).join("");
+
+  const faq = [
+    ["Sur quelles boutiques fonctionne FacturLien ?", "WooCommerce (extension WordPress) et Shopify (application). Indiquez votre plateforme dans le formulaire : nous ouvrirons l'accès anticipé dans l'ordre de la demande."],
+    ["FacturLien est-il une plateforme agréée ?", "Non. FacturLien prépare vos factures au format Factur-X et les transmet à la plateforme agréée de votre choix. C'est cette plateforme qui les achemine vers vos clients et l'administration."],
+    ["Et mes ventes aux particuliers ?", "Les ventes aux particuliers ne relèvent pas de la facture électronique mais de la transmission de données (e-reporting). La première version se concentre sur les factures entre professionnels."],
+    ["Quand l'extension sera-t-elle disponible ?", "Elle est en développement. Les inscrits à l'accès anticipé recevront la première version avant tout le monde, bien avant l'échéance de septembre 2027."],
+    ["Où sont traitées mes données ?", "Sur WooCommerce, la facture est générée dans votre WordPress. Sur Shopify, elle est générée par l'application. Dans les deux cas, la facture finale part vers votre plateforme agréée."],
+    ["Puis-je être remboursé ?", "Le paiement n'est pas encore ouvert. Quand il le sera, les conditions de remboursement seront affichées clairement avant tout paiement."]
+  ];
+  $("faq").innerHTML = faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+  // Lecture à voix haute
+  const readBtn = $("readBtn");
+  let reading = false;
+  readBtn.addEventListener("click", () => {
+    if (!("speechSynthesis" in window)) { readBtn.textContent = "Lecture non disponible"; return; }
+    if (reading) { speechSynthesis.cancel(); return; }
+    const parts = [...document.querySelectorAll("h1,.lead,#calendrier h2,#calendrier .row,section h2,.feat,.tag .amount,.tag li")].map(e => e.textContent.replace(/\s+/g, " ").trim());
+    const u = new SpeechSynthesisUtterance(parts.join(". "));
+    u.lang = "fr-FR";
+    const v = speechSynthesis.getVoices().find(x => x.lang && x.lang.startsWith("fr"));
+    if (v) u.voice = v;
+    u.onend = u.onerror = () => { reading = false; readBtn.textContent = "Écouter la page"; readBtn.setAttribute("aria-pressed", "false"); };
+    reading = true; readBtn.textContent = "Arrêter la lecture"; readBtn.setAttribute("aria-pressed", "true");
+    speechSynthesis.speak(u);
+  });
+
+  // Dictée au micro
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const micBtn = $("micBtn"), micHint = $("micHint");
+  if (!SR) { micBtn.disabled = true; micHint.textContent = "La dictée n'est pas disponible dans ce navigateur."; }
+  else {
+    let rec = null;
+    micBtn.addEventListener("click", () => {
+      if (rec) { rec.stop(); return; }
+      try {
+        rec = new SR(); rec.lang = "fr-FR"; rec.interimResults = false;
+        rec.onresult = e => { const t = [...e.results].map(r => r[0].transcript).join(" "); $("msg").value = ($("msg").value + " " + t).trim(); };
+        rec.onerror = () => { micHint.textContent = "Micro refusé ou indisponible ici. Vous pouvez écrire votre message."; };
+        rec.onend = () => { rec = null; micBtn.textContent = "Dicter mon message"; };
+        rec.start(); micBtn.textContent = "Arrêter la dictée"; micHint.textContent = "Parlez maintenant…";
+      } catch (err) { rec = null; micHint.textContent = "Micro indisponible ici. Vous pouvez écrire votre message."; }
+    });
+  }
+
+  // Formulaire : envoi vers Formspree si FORM_ENDPOINT est rempli, sinon e-mail préparé
+  let body = "";
+  const showMail = () => {
+    $("mailLink").href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Accès anticipé FacturLien") + "&body=" + encodeURIComponent(body);
+    $("done").classList.add("show");
+  };
+  $("waitForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    if ($("hp").value) return;
+    const email = $("email").value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("formErr").textContent = "Indiquez une adresse e-mail valide."; $("email").focus(); return; }
+    if (!$("platform").value) { $("formErr").textContent = "Choisissez votre plateforme."; $("platform").focus(); return; }
+    $("formErr").textContent = "";
+    const data = {
+      email,
+      plateforme: $("platform").value,
+      boutique: $("shop").value.trim(),
+      factures_b2b_par_mois: $("volume").value,
+      plateforme_agreee: $("pa").value.trim(),
+      besoin: $("msg").value.trim()
+    };
+    body = ["Inscription à l'accès anticipé FacturLien"].concat(Object.entries(data).map(([k, v]) => k + " : " + (v || "-"))).join("\n");
+    if (!FORM_ENDPOINT) { showMail(); return; }
+    const btn = $("sendBtn"); btn.disabled = true; btn.textContent = "Envoi…";
+    try {
+      const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) });
+      if (!r.ok) throw new Error(r.status);
+      $("ok").classList.add("show"); $("done").classList.remove("show"); e.target.reset();
+      e.target.querySelectorAll("label,select,input,textarea,.mic,#sendBtn").forEach(x => x.hidden = true);
+    } catch (err) {
+      $("formErr").textContent = "L'envoi n'a pas abouti. Vous pouvez envoyer votre demande par e-mail.";
+      showMail();
+    } finally { btn.disabled = false; btn.textContent = "M'inscrire à l'accès anticipé"; }
+  });
+  $("copyBtn").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(body); $("copyBtn").textContent = "Message copié"; }
+    catch (err) { $("copyBtn").textContent = "Copie impossible, sélectionnez le texte"; }
+  });
+
+  // Code QR
+  const here = location.href.split("#")[0];
+  const url = SITE_URL || (/^https?:/.test(here) ? here : "");
+  if (url && window.QRCode) new QRCode($("qrbox"), { text: url, width: 140, height: 140, correctLevel: QRCode.CorrectLevel.M });
+  else $("qrbox").textContent = "QR";
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
