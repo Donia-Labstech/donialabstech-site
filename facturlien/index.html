@@ -76,9 +76,11 @@ footer{padding:28px 0;font-size:14px;color:var(--soft);border-top:1px solid var(
 @media(max-width:480px){.qr{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<style>.dl-back{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:7px 16px;border-radius:999px;background:rgba(7,22,52,.9);color:#f7dc8a;border:1px solid rgba(233,185,73,.45);font:700 14px Tajawal,system-ui,sans-serif;text-decoration:none}.dl-back:hover{background:#e9b949;color:#071634}</style>
 </head>
 <body>
 <div class="wrap">
+  <a class="dl-back" href="/" onclick="if(document.referrer.indexOf(location.host)>-1&&history.length>1){history.back();return false}">← Retour · DONIA LABS TECH</a>
   <header>
     <div class="brand">FacturLien <small>nom provisoire</small></div>
     <button id="readBtn" type="button" aria-pressed="false">Écouter la page</button>
