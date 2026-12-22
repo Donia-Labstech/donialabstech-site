@@ -1,0 +1,125 @@
+{
+ "_readme": {
+  "ar": "مصدر واحد لتطبيقات Google Play. لإضافة تطبيق جديد: أضف كائناً واحداً هنا (وأيقونته في images/apps/) ثم شغّل scripts/build_apps.py أو انتظر GitHub Actions. يحدّث ذلك: بطاقة التطبيق في الصفحة الرئيسية، صفحة apps/<id>.html، صفحة apps/، قائمة التطبيقات في testers/، خريطة الموقع، ومقالات المدونة عن التطبيق.",
+  "status": "open = الاختبار المغلق مفتوح | review = ينتظر موافقة Google | live = منشور للجميع على Google Play | soon = قيد التطوير",
+  "product": "اختياري: slug المنتج المرتبط في products.json (تظهر صفحة المنتج مع زر التطبيق)"
+ },
+ "testers": {
+  "page": "https://donialabstech.online/testers/",
+  "group": "https://groups.google.com/g/donia-testers",
+  "groupEmail": "donia-testers@googlegroups.com"
+ },
+ "apps": [
+  {
+   "id": "teacher",
+   "package": "online.donialabstech.teacher",
+   "status": "open",
+   "name": {
+    "ar": "المعلم الذكي – DONIA",
+    "fr": "Smart Teacher – DONIA",
+    "en": "Smart Teacher – DONIA"
+   },
+   "desc": {
+    "ar": "مساعد الأستاذ الذكي: التحضير، الغيابات، التصحيح بالذكاء الاصطناعي.",
+    "fr": "L'assistant intelligent de l'enseignant : préparation, absences, correction par IA.",
+    "en": "The teacher's smart assistant: lesson prep, attendance, AI grading."
+   },
+   "bonus": {
+    "ar": "هدية: ترخيص مجاني للموسم 2026/2027 لمن يكمل 14 يوماً.",
+    "fr": "Cadeau : licence gratuite 2026/2027 pour qui termine les 14 jours.",
+    "en": "Gift: free 2026/2027 licence for testers who complete the 14 days."
+   },
+   "icon": "images/apps/teacher.webp",
+   "colors": [
+    "#2e8bff",
+    "#12306e"
+   ],
+   "product": "donia-smart-teacher",
+   "added": "2026-12-19",
+   "join": "https://play.google.com/apps/testing/online.donialabstech.teacher",
+   "store": "https://play.google.com/store/apps/details?id=online.donialabstech.teacher",
+   "category": "EducationalApplication",
+   "keywords": [
+    "المعلم الذكي",
+    "Smart Teacher",
+    "أستاذ"
+   ]
+  },
+  {
+   "id": "rafeeq",
+   "package": "online.donialabstech.rafeeq",
+   "status": "review",
+   "name": {
+    "ar": "رفيق ضيوف الرحمن",
+    "fr": "Rafeeq – Compagnon du pèlerin",
+    "en": "Rafeeq – Pilgrim Companion"
+   },
+   "desc": {
+    "ar": "رفيق المعتمر والحاج: عدّاد الطواف والسعي، الأدعية، وبطاقة الحاج. مجاني وبلا إعلانات.",
+    "fr": "Pour la Omra et le Hajj : compteur de tawaf et sa'i, invocations, carte du pèlerin. Gratuit, sans pub.",
+    "en": "For Umrah and Hajj: tawaf and sa'i counter, duas, pilgrim card. Free, no ads."
+   },
+   "bonus": null,
+   "icon": "images/apps/rafeeq.webp",
+   "colors": [
+    "#0f7a4a",
+    "#c9a227"
+   ],
+   "product": null,
+   "added": "2026-12-22",
+   "join": "https://play.google.com/apps/testing/online.donialabstech.rafeeq",
+   "store": "https://play.google.com/store/apps/details?id=online.donialabstech.rafeeq",
+   "category": "TravelApplication",
+   "audience": "المعتمرون والحجاج وزوار مكة المكرمة والمدينة المنورة",
+   "features": [
+    "عدّاد الطواف والسعي",
+    "الأدعية والأذكار",
+    "بطاقة الحاج مع رمز QR",
+    "وضع العمرة ووضع الحج",
+    "يعمل دون إنترنت",
+    "مجاني وبلا إعلانات"
+   ],
+   "keywords": [
+    "رفيق",
+    "Rafeeq",
+    "عمرة",
+    "حج",
+    "طواف",
+    "سعي",
+    "مكة",
+    "المدينة"
+   ]
+  },
+  {
+   "id": "donianova",
+   "package": "online.donialabstech.donianova",
+   "status": "review",
+   "name": {
+    "ar": "DoniaNova: عروض التقنية",
+    "fr": "DoniaNova : bons plans tech",
+    "en": "DoniaNova: Tech Deals"
+   },
+   "desc": {
+    "ar": "أفضل عروض التقنية ومقارنات وأدلة شراء بالعربية والفرنسية والإنجليزية.",
+    "fr": "Les meilleurs bons plans tech, comparatifs et guides d'achat.",
+    "en": "The best tech deals, comparisons and buying guides."
+   },
+   "bonus": null,
+   "icon": "images/apps/donianova.webp",
+   "colors": [
+    "#7c3aed",
+    "#1e1b4b"
+   ],
+   "product": "donianova",
+   "added": "2026-12-22",
+   "join": "https://play.google.com/apps/testing/online.donialabstech.donianova",
+   "store": "https://play.google.com/store/apps/details?id=online.donialabstech.donianova",
+   "category": "ShoppingApplication",
+   "keywords": [
+    "DoniaNova",
+    "عروض",
+    "مقارنات"
+   ]
+  }
+ ]
+}

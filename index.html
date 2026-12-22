@@ -222,19 +222,6 @@ section{padding:clamp(72px,10vw,120px) 0}
 
 
 /* packages */
-.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
-.pack{border:1px solid var(--line2);border-radius:24px;padding:32px 28px;display:flex;flex-direction:column;background:rgba(255,255,255,.02)}
-.pack.top{border-color:var(--gold);background:linear-gradient(180deg,rgba(233,185,73,.1),rgba(233,185,73,.02));position:relative}
-.pack .tag{position:absolute;top:-14px;inset-inline-start:24px;background:var(--gold);color:#1b1404;font-size:13px;font-weight:700;border-radius:999px;padding:3px 14px}
-.pack h3{font-size:24px}
-.pack .for{color:var(--mist);margin:6px 0 20px;font-size:15px}
-.pack ul{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px;flex:1}
-.pack li{display:flex;gap:10px;font-size:16px}
-.pack li svg.i{color:var(--gold);width:20px;height:20px;margin-top:5px}
-.guar{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px 40px;align-items:center;justify-content:space-between;border:1px dashed var(--line);border-radius:20px;padding:22px 26px}
-.guar b{font-family:var(--disp);font-size:19px;color:var(--gold2)}
-.guar p{color:var(--mist);font-size:15px}
-@media(max-width:900px){.packs{grid-template-columns:1fr}}
 
 /* blog */
 .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
@@ -385,6 +372,37 @@ footer a:hover{color:var(--gold2)}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--deep);color:var(--ice);border:1px solid var(--gold);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.35s;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){.qrc::after{animation:none}}
+
+/* announcement pill + apps on Google Play + testers strip */
+.ann{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;padding:6px 8px 6px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(233,185,73,.08);color:var(--ice);text-decoration:none;font-size:14px;font-weight:600}
+.ann b{background:var(--gold);color:#1b1404;border-radius:999px;padding:2px 10px;font-size:12px}
+.ann:hover{border-color:var(--gold)}
+.ann .ar{transition:transform .2s}.ann:hover .ar{transform:translateX(-4px)}
+[dir=ltr] .ann{padding:6px 16px 6px 8px}[dir=ltr] .ann:hover .ar{transform:translateX(4px)}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.appk{position:relative;display:flex;flex-direction:column;gap:14px;border:1px solid var(--line2);border-radius:24px;padding:24px;background:linear-gradient(165deg,rgba(18,48,110,.55),rgba(7,22,52,.4));transition:border-color .2s,transform .2s}
+.appk:hover{border-color:var(--gold);transform:translateY(-3px)}
+.appk .top{display:flex;gap:14px;align-items:center}
+.appk .top img{width:68px;height:68px;border-radius:18px;box-shadow:0 14px 30px -14px var(--c1,#2e8bff);flex:none}
+.appk h3{font-size:20px;margin-bottom:4px}
+.appk p{color:var(--mist);font-size:15px}
+.appk .bn{color:var(--gold2);font-size:14px}
+.appk .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.appk .btn{min-height:42px;padding:0 18px;font-size:14px}
+.ast{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--body);color:#7ee2a8}
+.ast::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.ast.review,.ast.soon{color:#f7dc8a}
+.aqr{display:none;background:#fff;border-radius:14px;padding:8px;width:136px;align-self:center}
+.aqr.on{display:block}
+.aqr img,.aqr canvas{width:120px!important;height:120px!important}
+.tstrip{margin-top:34px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:26px;align-items:center;border:1px solid var(--line);border-radius:26px;padding:22px 26px;background:linear-gradient(120deg,rgba(233,185,73,.1),rgba(46,139,255,.08))}
+.tstrip img{width:132px;height:132px;border-radius:18px}
+.tstrip h3{font-size:24px;margin-bottom:6px}
+.tstrip p{color:var(--mist)}
+.tstrip ol{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0 0;padding:0;list-style:none;font-size:15px}
+.tstrip ol li{counter-increment:t}.tstrip ol li::before{content:counter(t);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1b1404;font-weight:700;font-size:13px;margin-inline-end:6px}
+.tstrip ol{counter-reset:t}
+@media(max-width:760px){.tstrip{grid-template-columns:1fr;text-align:center}.tstrip img{margin:0 auto}.tstrip ol{justify-content:center}}
 </style>
 </head>
 <body>
@@ -422,9 +440,8 @@ footer a:hover{color:var(--gold2)}
   <nav class="links" id="nav" aria-label="القائمة">
    <a href="#services" data-i="nav.services">الخدمات</a>
    <a href="#products" data-i="nav.products">المنتجات</a>
-   <a href="#process" data-i="nav.process">طريقة العمل</a>
+   <a href="#apps" data-i="nav.apps">التطبيقات</a>
    <a href="#founder" data-i="nav.founder">المؤسس</a>
-   <a href="#packages" data-i="nav.packages">الباقات</a>
    <a href="#blog" data-i="nav.blog">المدونة</a>
    <a href="#contact" data-i="nav.contact">تواصل</a>
   </nav>
@@ -445,6 +462,7 @@ footer a:hover{color:var(--gold2)}
  <div class="wrap">
   <div>
    <div class="hi" id="hi" aria-live="polite"></div>
+   <a class="ann" href="testers/"><b data-i="ann.b">جديد</b><span data-i="ann.t">تطبيقاتنا على Google Play: كن مختبراً مجاناً</span><span class="ar" aria-hidden="true">←</span></a>
    <div class="lab" data-i="hero.lab">مختبر الأفكار الذكية والتكنولوجيا المتقدمة</div>
    <h1><span data-i="hero.h1a">أفكارك الذكية تستحق أن تصبح</span> <span class="rot" id="rot">منتجاً حيّاً</span></h1>
    <p class="lede" data-i="hero.lede">نبني منصات الذكاء الاصطناعي، والمواقع الاحترافية، وحلول التعليم الرقمي، من الفكرة الأولى حتى يوم الإطلاق. بعقول جزائرية، ومعايير عالمية، ولمسة إنسانية في كل سطر برمجي.</p>
@@ -454,8 +472,8 @@ footer a:hover{color:var(--gold2)}
    </div>
    <a class="mchip" href="mailto:contact@donialabstech.online"><svg class="i"><use href="#i-mail"/></svg><span dir="ltr">contact@donialabstech.online</span></a>
    <div class="proof">
-    <span><b data-n="10">10</b><span data-i="proof.1">منتجات رقمية تعمل الآن</span></span>
-    <span><b data-n="3">3</b><span data-i="proof.2">لغات: العربية والفرنسية والإنجليزية</span></span>
+    <span><b data-n="15" id="nProd">15</b><span data-i="proof.1">منتجات رقمية تعمل الآن</span></span>
+    <span><b data-n="3" id="nApps">3</b><span data-i="proof.2">تطبيقات على Google Play</span></span>
     <span><b data-n="100" data-s="%">100%</b><span data-i="proof.3">عن بُعد، أينما كنت</span></span>
    </div>
   </div>
@@ -486,6 +504,28 @@ footer a:hover{color:var(--gold2)}
   </div>
   <div class="shelf" id="prodList"></div>
   <div class="more"><a class="btn ghost" href="products/" data-i="allp">كل المنتجات</a></div>
+ </div>
+</section>
+
+<section id="apps">
+ <div class="wrap">
+  <div class="head" data-r>
+   <h2 data-i="apps.h">تطبيقاتنا على Google Play</h2>
+   <p data-i="apps.p">تطبيقات أندرويد جزائرية خرجت من المختبر. بعضها في الاختبار المغلق الآن: جرّبها قبل الجميع وساعدنا في إطلاقها.</p>
+  </div>
+  <div class="apps" id="appList"></div>
+  <div class="tstrip" data-r>
+   <img src="images/donia-testers-poster-540.webp" alt="" width="132" height="132" loading="lazy">
+   <div>
+    <h3 data-i="tst.h">كن مختبراً لتطبيقاتنا، مجاناً</h3>
+    <p data-i="tst.p">يشترط Google مختبرين يُبقون التطبيق 14 يوماً قبل نشره للجميع. انضمامك يأخذ دقيقتين.</p>
+    <ol><li data-i="tst.1">انضم إلى المجموعة</li><li data-i="tst.2">اضغط «أصبح مختبِراً»</li><li data-i="tst.3">أبقِ التطبيق أسبوعين</li></ol>
+   </div>
+   <div class="row" style="display:flex;flex-direction:column;gap:10px">
+    <a class="btn gold" href="testers/" data-i="tst.b">ابدأ الآن</a>
+    <a class="btn ghost" href="apps/" data-i="apps.all">كل التطبيقات</a>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -534,20 +574,6 @@ footer a:hover{color:var(--gold2)}
    <blockquote data-i="f.q">«أؤمن أن التكنولوجيا الحقيقية هي التي تخدم الناس في حياتهم اليومية: في المدرسة، والعيادة، والحقل، والمسجد.»</blockquote>
    <p style="color:var(--mist)" data-i="f.p">مربٍّ ورائد أعمال ومطوّر حلول برمجية وذكاء اصطناعي. يعرف المدرسة الجزائرية من الداخل، ولذلك وُلدت أغلب منتجات المختبر من حاجات حقيقية عاشها بنفسه.</p>
    <ul class="creds" id="credList"></ul>
-  </div>
- </div>
-</section>
-
-<section id="packages">
- <div class="wrap">
-  <div class="head" data-r>
-   <h2 data-i="pk.h">باقة لكل مرحلة من نمو مشروعك</h2>
-   <p data-i="pk.p">ابدأ بما يناسبك اليوم، وارتقِ متى كبر طموحك. كل عرض يُصمَّم حسب مشروعك، تواصل معنا لتحصل على عرضك.</p>
-  </div>
-  <div class="packs" id="packList" data-r></div>
-  <div class="guar" data-r>
-   <div><b data-i="pk.g">ضمان استرجاع الأموال 100% خلال 30 يوماً</b><p data-i="pk.g2">إن لم تكن راضياً عن الخدمة، نعيد لك أموالك كاملة.</p></div>
-   <p data-i="pk.pay">الدفع إلكترونياً: CCP، بريدي موب، PayPal، التحويل البنكي، وطرق أخرى نتفق عليها.</p>
   </div>
  </div>
 </section>
@@ -648,7 +674,9 @@ footer a:hover{color:var(--gold2)}
    <div><h4 data-i="ft.lab">المختبر</h4><ul>
     <li><a href="#services" data-i="nav.services">الخدمات</a></li>
     <li><a href="#process" data-i="nav.process">طريقة العمل</a></li>
-    <li><a href="#packages" data-i="nav.packages">الباقات</a></li>
+    <li><a href="apps/" data-i="nav.apps">التطبيقات</a></li>
+    <li><a href="testers/" data-i="ft.tst">كن مختبراً</a></li>
+    <li><a href="products/" data-i="allp">كل المنتجات</a></li>
     <li><a href="#blog" data-i="nav.blog">المدونة</a></li>
    </ul></div>
    <div><h4 data-i="ft.plat">منصاتنا</h4><ul>
@@ -700,6 +728,7 @@ const services=[
 ];
 
 /*PRODUCTS:START*/const products=[{"u":"https://donia-school-stock.vercel.app","pg":"products/donia-smart-stock.html","g":"box","c":["#f59e0b","#7c2d12"],"n":{"ar":"DONIA SMART STOCK — تسيير المخازن","fr":"DONIA SMART STOCK","en":"DONIA SMART STOCK"},"s":{"ar":"مخازن المؤسسات التربوية","fr":"Gestion de stock scolaire","en":"School stock management"},"d":{"ar":"تطبيق لتسيير مخزن المطعم المدرسي ومخزن اللوازم المكتبية: بطاقة مخزون آلية، وصولات طلب واستلام، فواتير، ورقة استهلاك يومي، وجرد، مع ماسح QR ومساعد صوتي يعمل دون إنترنت.","fr":"Gestion du magasin de la cantine et des fournitures : fiche de stock automatique, bons de commande et de livraison, factures, consommation journalière, inventaire, scanner QR et assistant vocal hors ligne.","en":"Manage the school canteen and office-supplies stores: automatic stock card, order and delivery slips, invoices, daily consumption sheet, inventory, QR scanner and an offline voice assistant."},"nw":true},{"u":"https://shield.donialabstech.online","pg":"products/donia-shield-agent.html","g":"shield","c":["#a78bfa","#1e1b4b"],"n":{"ar":"وكيل درع دنيا — مراقبة أمنية مستمرة","fr":"DONIA SHIELD AGENT","en":"DONIA SHIELD AGENT"},"s":{"ar":"مراقبة أمنية بالاشتراك","fr":"Surveillance par abonnement","en":"Subscription monitoring"},"d":{"ar":"وكيل يفحص موقعك بانتظام، يحفظ تاريخ درجات الأمان، وينبّهك عند ظهور مشكلة أو نزول الدرجة، مع إرشادات إصلاح بالعربية. يبدأ بخطة مجانية لموقع واحد بفحص أسبوعي.","fr":"Un agent qui scanne votre site régulièrement, garde l'historique des scores et vous alerte en cas de problème. Offre gratuite : un site, scan hebdomadaire.","en":"An agent that scans your site regularly, keeps a score history and alerts you when issues appear. Free plan: one site with a weekly scan."},"nw":true},{"u":"https://donia-shield.vercel.app","pg":"products/donia-shield.html","g":"shield","c":["#38bdf8","#0c2a5b"],"n":{"ar":"DONIA SHIELD — درع دنيا","fr":"DONIA SHIELD","en":"DONIA SHIELD"},"s":{"ar":"أمن المواقع","fr":"Sécurité web","en":"Web security"},"d":{"ar":"فاحص أمان سلبي للمواقع يفحص الترويسات وشهادة SSL والكوكيز والملفات الحساسة المكشوفة والمحتوى المختلط وإعدادات CORS، ويعطيك تقريراً بالعربية والإنجليزية مع خطوات الإصلاح.","fr":"Scanner de sécurité passif : en-têtes, SSL, cookies, fichiers sensibles exposés, contenu mixte et CORS, avec un rapport bilingue arabe/anglais et des correctifs.","en":"A passive website security scanner for headers, SSL, cookies, exposed files, mixed content and CORS, with a bilingual Arabic/English report and fixes."},"nw":true},{"u":"https://teacher.donialabstech.online","pg":"products/donia-smart-teacher.html","g":"mentor","c":["#22d3ee","#0b4f7a"],"n":{"ar":"DONIA SMART TEACHER — منصة المعلم الذكي","fr":"DONIA SMART TEACHER","en":"DONIA SMART TEACHER"},"s":{"ar":"منصة الأستاذ","fr":"Plateforme enseignant","en":"Teacher platform"},"d":{"ar":"منصة للأستاذ تجمع تسيير النقاط والغيابات، وتحضير الدروس وتصحيح الاختبارات بمساعدة الذكاء الاصطناعي، ومخبراً افتراضياً وسبورة رسم، مع بوابة خاصة لكل تلميذ.","fr":"Plateforme enseignant : notes et absences, préparation des cours et correction assistées par IA, labo virtuel, tableau de dessin et portail élève.","en":"A teacher platform for grades and attendance, AI-assisted lesson planning and exam correction, a virtual lab, a whiteboard and a private student portal."},"nw":true},{"u":"https://donianova.vercel.app/","pg":"products/donianova.html","g":"cart","c":["#fb7185","#7f1d1d"],"n":{"ar":"DoniaNova","fr":"DoniaNova","en":"DoniaNova"},"s":{"ar":"مراجعات ومقارنات","fr":"Avis et comparatifs","en":"Reviews & deals"},"d":{"ar":"موقع يختار المنتجات الأعلى تقييماً والأكثر مبيعاً في التقنية والصحة والسفر، أغلبها من AliExpress، مع مراجعات وأسعار محدّثة، بالعربية والفرنسية والإنجليزية.","fr":"Sélection des produits les mieux notés en tech, santé et voyage, surtout sur AliExpress, avec avis et prix à jour, en arabe, français et anglais.","en":"Top-rated, best-selling tech, health and travel picks, mostly from AliExpress, with reviews and live prices in Arabic, French and English."},"nw":true},{"u":"https://ecole-dss.org/","pg":"products/donia-smart-school.html","g":"school","c":["#3b9bff","#123a8a"],"n":{"ar":"DONIA SMART SCHOOL","fr":"DONIA SMART SCHOOL","en":"DONIA SMART SCHOOL"},"s":{"ar":"تسيير المدارس","fr":"Gestion scolaire","en":"School management"},"d":{"ar":"نظام ذكي لتسيير المؤسسات التربوية: الغيابات والنتائج وبوابة الأولياء وتتبع التلاميذ، مع مساعد ذكي للمدير.","fr":"Gestion intelligente des établissements : absences, résultats, portail parents, suivi des élèves et assistant IA pour le directeur.","en":"Smart school management: attendance, results, parent portal, student tracking and an AI assistant for the principal."}},{"u":"https://mentor.donialabstech.online/","pg":"products/digital-mentor.html","g":"mentor","c":["#f2c14e","#a86b0c"],"n":{"ar":"المدرب الرقمي","fr":"Le Coach Digital","en":"Digital Mentor"},"s":{"ar":"تدريب بالذكاء الاصطناعي","fr":"Coaching IA","en":"AI coaching"},"d":{"ar":"منصة تدريب مجانية للجميع في التكنولوجيا والتصميم والتسويق، يقودها مدرب يحمل 17 مهارة دولية.","fr":"Plateforme de formation gratuite en technologie, design et marketing, animée par un coach aux 17 compétences internationales.","en":"A free training platform in tech, design and marketing, led by a coach with 17 international skills."}},{"u":"https://intellicore.donialabstech.online/","pg":"products/intellicore.html","g":"core","c":["#a78bfa","#4c1d95"],"n":{"ar":"INTELLI CORE","fr":"INTELLI CORE","en":"INTELLI CORE"},"s":{"ar":"استشارات","fr":"Conseil","en":"Consulting"},"d":{"ar":"مجلس استشاري رقمي من 6 خبراء يطوّر فكرتك ويساعدك على إيجاد المساهمين، مع بصمة رقمية لكل فكرة.","fr":"Un conseil numérique de 6 experts qui développe votre idée et vous aide à trouver des associés.","en":"A digital board of 6 experts that develops your idea and helps you find partners, with a digital fingerprint for every idea."}},{"u":"https://masjid-hassan.vercel.app/?demo=1","pg":"products/quran-schools.html","g":"quran","c":["#2fbf85","#0b4f3a"],"n":{"ar":"مدارس القرآن الكريم","fr":"Écoles coraniques","en":"Quran schools"},"s":{"ar":"وقف لله تعالى","fr":"Projet waqf","en":"Waqf project"},"d":{"ar":"منصة وقفية لمدارس القرآن الكريم: متابعة الطلاب وإدارة الحلقات بتقنية التتبع الذكي.","fr":"Plateforme waqf pour les écoles coraniques : suivi des élèves et gestion des halaqat.","en":"A waqf platform for Quran schools: student follow-up and circle management."}},{"u":"https://ataa-platform-rv2y.vercel.app/ar/launch","pg":"products/ataa.html","g":"heart","c":["#f5b942","#9a5b06"],"n":{"ar":"عطاء ATAA","fr":"ATAA","en":"ATAA"},"s":{"ar":"عمل خيري","fr":"Solidarité","en":"Charity"},"d":{"ar":"منصة خيرية تنظّم حملات التبرع وتصل الجمعيات بالمستحقين، بالعربية والفرنسية.","fr":"Plateforme caritative qui organise les campagnes de dons et relie associations et bénéficiaires.","en":"A charity platform that runs donation campaigns and connects associations with people in need."},"img":"https://ataa-platform-rv2y.vercel.app/_next/image?url=%2Flogo.jpg&w=256&q=80"},{"u":"https://tabibak-chi.vercel.app/","pg":"products/tabibak.html","g":"heart","c":["#ff6b8b","#8a1538"],"n":{"ar":"طبيبك TABIBAK","fr":"TABIBAK","en":"TABIBAK"},"s":{"ar":"الصحة","fr":"Santé","en":"Health"},"d":{"ar":"منصة طبية مجانية للمرضى، والعيادات تشترك لإدارة المواعيد والحجوزات الذكية.","fr":"Plateforme médicale gratuite pour les patients ; les cliniques s’abonnent pour gérer leurs rendez-vous.","en":"A medical platform free for patients; clinics subscribe to manage appointments and bookings."}},{"u":"https://donia-labstech.github.io/QualTech/","pg":"products/qualtech.html","g":"leaf","c":["#8fd14f","#1f6b2e"],"n":{"ar":"QUALTECH","fr":"QUALTECH","en":"QUALTECH"},"s":{"ar":"الفلاحة الذكية","fr":"AgriTech","en":"AgriTech"},"d":{"ar":"تحليل التربة والري الآلي ومراقبة المحاصيل بالذكاء الاصطناعي لزيادة المردود.","fr":"Analyse du sol, irrigation automatique et suivi des cultures par IA.","en":"Soil analysis, automatic irrigation and AI crop monitoring for better yields."}},{"u":"https://donia-vote.vercel.app","pg":"products/donia-vote.html","g":"vote","c":["#4f7cff","#7a2bd1"],"n":{"ar":"DONIA VOTE","fr":"DONIA VOTE","en":"DONIA VOTE"},"s":{"ar":"الحملات الانتخابية","fr":"Campagnes électorales","en":"Election campaigns"},"d":{"ar":"منصة لإدارة الحملات الانتخابية المحلية APC وAPW: تحليل البيانات وأدوات التواصل مع الناخبين.","fr":"Gestion des campagnes locales APC et APW : analyse des données et outils de communication.","en":"Local election campaign management for APC and APW: data analysis and voter outreach tools."}},{"u":"https://donia-principal-agent.vercel.app","pg":"products/principal-agent.html","g":"agent","c":["#2dd4bf","#0b5a63"],"n":{"ar":"مساعد المدير الذكي","fr":"L'agent du directeur","en":"Principal AI Agent"},"s":{"ar":"وكيل ذكاء اصطناعي","fr":"Agent IA","en":"AI agent"},"d":{"ar":"وكيل ذكاء اصطناعي لمدير المدرسة يدير الجداول والتقارير والمراسلات الإدارية.","fr":"Un agent IA pour le directeur d'école : emplois du temps, rapports et correspondance.","en":"An AI agent for school principals that handles timetables, reports and admin letters."}},{"u":"https://payhip.com/builder/public","pg":"products/calcter-pro.html","g":"calc","c":["#ffa94d","#b3410e"],"n":{"ar":"CALCTER PRO","fr":"CALCTER PRO","en":"CALCTER PRO"},"s":{"ar":"منتج رقمي","fr":"Produit digital","en":"Digital product"},"d":{"ar":"آلة حاسبة احترافية بنسختين، عربية RTL وأوروبية LTR، متاحة على متجر Payhip بـ29 دولاراً.","fr":"Calculatrice professionnelle en version arabe RTL et européenne LTR, 29 $ sur Payhip.","en":"A professional calculator in Arabic RTL and European LTR editions, $29 on Payhip."},"sale":true},{"u":"","pg":"products/donia-smart-finance.html","g":"calc","c":["#34d399","#064e3b"],"n":{"ar":"DONIA SMART FINANCE — التسيير المالي","fr":"DONIA SMART FINANCE","en":"DONIA SMART FINANCE"},"s":{"ar":"التسيير المالي للمؤسسات التربوية","fr":"Gestion financière scolaire","en":"School finance"},"d":{"ar":"نظام للتسيير المالي في المؤسسات التربوية الجزائرية، ويكون تطبيق المخازن DONIA SMART STOCK جزءاً منه. قيد التطوير.","fr":"Système de gestion financière pour les établissements scolaires algériens, intégrant DONIA SMART STOCK. En développement.","en":"A financial-management system for Algerian schools, with DONIA SMART STOCK as one module. In development."},"soon":true},{"u":"","pg":"products/con-classe.html","g":"school","c":["#60a5fa","#1e3a8a"],"n":{"ar":"CON CLASSE — تحليل مجالس الأقسام","fr":"CON CLASSE","en":"CON CLASSE"},"s":{"ar":"مجالس الأقسام","fr":"Conseils de classe","en":"Class councils"},"d":{"ar":"منصة لتحليل نتائج مجالس الأقسام. قيد التطوير.","fr":"Plateforme d'analyse des résultats des conseils de classe. En développement.","en":"A platform for analysing class-council results. In development."},"soon":true},{"u":"","pg":"products/donia-agent.html","g":"agent","c":["#2dd4bf","#134e4a"],"n":{"ar":"DONIA AGENT — وكيل العمل","fr":"DONIA AGENT","en":"DONIA AGENT"},"s":{"ar":"وكيل ذكاء اصطناعي","fr":"Agent IA","en":"AI agent"},"d":{"ar":"وكيل عمل حقيقي، لا مجرد محادثة، يعمل مع وكلاء مساعدين لإنجاز المهام. قيد التطوير.","fr":"Un véritable agent de travail, avec des sous-agents qui accomplissent les tâches. En développement.","en":"A real work agent, not a chatbot, with helper sub-agents that get tasks done. In development."},"soon":true}];/*PRODUCTS:END*/
+/*APPS:START*/const apps=[{"id":"teacher","st":"open","ic":"images/apps/teacher.webp","c":["#2e8bff","#12306e"],"n":{"ar":"المعلم الذكي – DONIA","fr":"Smart Teacher – DONIA","en":"Smart Teacher – DONIA"},"d":{"ar":"مساعد الأستاذ الذكي: التحضير، الغيابات، التصحيح بالذكاء الاصطناعي.","fr":"L'assistant intelligent de l'enseignant : préparation, absences, correction par IA.","en":"The teacher's smart assistant: lesson prep, attendance, AI grading."},"b":{"ar":"هدية: ترخيص مجاني للموسم 2026/2027 لمن يكمل 14 يوماً.","fr":"Cadeau : licence gratuite 2026/2027 pour qui termine les 14 jours.","en":"Gift: free 2026/2027 licence for testers who complete the 14 days."},"j":"https://play.google.com/apps/testing/online.donialabstech.teacher","s":"https://play.google.com/store/apps/details?id=online.donialabstech.teacher"},{"id":"rafeeq","st":"review","ic":"images/apps/rafeeq.webp","c":["#0f7a4a","#c9a227"],"n":{"ar":"رفيق ضيوف الرحمن","fr":"Rafeeq – Compagnon du pèlerin","en":"Rafeeq – Pilgrim Companion"},"d":{"ar":"رفيق المعتمر والحاج: عدّاد الطواف والسعي، الأدعية، وبطاقة الحاج. مجاني وبلا إعلانات.","fr":"Pour la Omra et le Hajj : compteur de tawaf et sa'i, invocations, carte du pèlerin. Gratuit, sans pub.","en":"For Umrah and Hajj: tawaf and sa'i counter, duas, pilgrim card. Free, no ads."},"b":null,"j":"https://play.google.com/apps/testing/online.donialabstech.rafeeq","s":"https://play.google.com/store/apps/details?id=online.donialabstech.rafeeq"},{"id":"donianova","st":"review","ic":"images/apps/donianova.webp","c":["#7c3aed","#1e1b4b"],"n":{"ar":"DoniaNova: عروض التقنية","fr":"DoniaNova : bons plans tech","en":"DoniaNova: Tech Deals"},"d":{"ar":"أفضل عروض التقنية ومقارنات وأدلة شراء بالعربية والفرنسية والإنجليزية.","fr":"Les meilleurs bons plans tech, comparatifs et guides d'achat.","en":"The best tech deals, comparisons and buying guides."},"b":null,"j":"https://play.google.com/apps/testing/online.donialabstech.donianova","s":"https://play.google.com/store/apps/details?id=online.donialabstech.donianova"}];/*APPS:END*/
 
 const GL={"box": "<path d=\"M8 16l16-8 16 8v16l-16 8-16-8z\"/><path d=\"M8 16l16 8 16-8M24 24v16\"/><path class=\"g\" d=\"M16 12l16 8\"/>", "shield": "<path d=\"M24 6l15 5v11c0 9.5-6.5 16.5-15 20-8.5-3.5-15-10.5-15-20V11z\"/><path class=\"g\" d=\"M17 24l5 5 9-10\"/>", "cart": "<path d=\"M6 9h5l4 20h20l4-14H13\"/><circle class=\"g\" cx=\"18\" cy=\"36\" r=\"2.5\"/><circle class=\"g\" cx=\"32\" cy=\"36\" r=\"2.5\"/>", "school": "<path d=\"M7 19l17-8 17 8-17 8z\"/><path d=\"M13 22v8c5.5 4.5 16.5 4.5 22 0v-8\"/><path class=\"g\" d=\"M41 19v10\"/>", "mentor": "<path d=\"M10 11h28a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H23l-8 6v-6h-5a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3z\"/><path class=\"g\" d=\"M24 14.5l1.7 4.6 4.6 1.7-4.6 1.7L24 27.1l-1.7-4.6-4.6-1.7 4.6-1.7z\"/>", "core": "<circle class=\"g\" cx=\"24\" cy=\"24\" r=\"4\"/><circle cx=\"24\" cy=\"10\" r=\"3\"/><circle cx=\"36\" cy=\"17\" r=\"3\"/><circle cx=\"36\" cy=\"31\" r=\"3\"/><circle cx=\"24\" cy=\"38\" r=\"3\"/><circle cx=\"12\" cy=\"31\" r=\"3\"/><circle cx=\"12\" cy=\"17\" r=\"3\"/><path d=\"M24 13v7M33.4 18.5l-6 3.5M33.4 29.5l-6-3.5M24 35v-7M14.6 29.5l6-3.5M14.6 18.5l6 3.5\"/>", "quran": "<path d=\"M24 21c-4.5-3.2-10.5-3.4-16-2.2v19c5.5-1.2 11.5-1 16 2.2 4.5-3.2 10.5-3.4 16-2.2v-19c-5.5-1.2-11.5-1-16 2.2z\"/><path d=\"M24 21v19\"/><path class=\"g\" d=\"M26.5 6.5a5.2 5.2 0 1 0 2.8 9.3 4.2 4.2 0 0 1-2.8-9.3z\"/>", "heart": "<path d=\"M24 39s-15-8.5-15-19a7.5 7.5 0 0 1 15-3 7.5 7.5 0 0 1 15 3c0 10.5-15 19-15 19z\"/><path class=\"g\" d=\"M12 25h7l2.5-5 4 10 2.5-5H36\"/>", "leaf": "<path d=\"M11 37c0-15 10.5-23.5 27-25-1 16-10 25.5-24 25.5\"/><path class=\"g\" d=\"M9 39l20-20M19 29h7M23 25v-6\"/>", "vote": "<rect x=\"9\" y=\"23\" width=\"30\" height=\"16\" rx=\"2.5\"/><path d=\"M9 29h30\"/><path d=\"M17 23V9h14v14\"/><path class=\"g\" d=\"M20.5 16l2.8 2.8L28 13.5\"/>", "agent": "<rect x=\"11\" y=\"10\" width=\"26\" height=\"30\" rx=\"3.5\"/><path d=\"M18.5 10V7h11v3\"/><path d=\"M17 21h9M17 27h6M17 33h8\"/><path class=\"g\" d=\"M31.5 23l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z\"/>", "calc": "<rect x=\"12\" y=\"7\" width=\"24\" height=\"34\" rx=\"3.5\"/><rect class=\"g\" x=\"16.5\" y=\"11.5\" width=\"15\" height=\"7.5\" rx=\"1.5\"/><path stroke-width=\"3.4\" d=\"M18 25.5h.01M24 25.5h.01M30 25.5h.01M18 31h.01M24 31h.01M30 31h.01M18 36.5h.01M24 36.5h.01\"/><path stroke-width=\"3.4\" class=\"g\" d=\"M30 31v5.5\"/>"};
 const pIcon=p=>{const sv=`<svg viewBox="0 0 48 48" aria-hidden="true">${GL[p.g]||''}</svg>`;
@@ -718,11 +747,6 @@ const creds={
  en:['17 international skills and certifications','Certified developer with Google Chrome and Google Play','First place in marketing, Al-Qudsi Business, Malaysia','Training in entrepreneurship, affiliate marketing and design tools']
 };
 
-const packs={
- ar:[['الباقة الأساسية','للمشاريع الناشئة والأفراد',['تصميم موقع ويب احترافي','مونتاج فيديو محدود','إدارة حسابات التواصل الاجتماعي','تقارير شهرية','دعم فني عبر واتساب']],['الباقة الاحترافية','للمؤسسات الصغيرة والمتوسطة',['كل مزايا الباقة الأساسية','موقع متكامل مع لوحة تحكم','حملات إعلانية مدفوعة','حلول الذكاء الاصطناعي','عضوية مجتمع رواد الأعمال','دعم ذو أولوية']],['الباقة المؤسسية','للمؤسسات الكبيرة والشركات',['كل مزايا الباقة الاحترافية','منصة رقمية متكاملة مخصصة','مونتاج فيديو غير محدود','فريق دعم متكامل 24/7','تقارير وتحليلات متقدمة','أولوية قصوى في التنفيذ']]],
- fr:[['Essentiel','Pour les projets naissants et les indépendants',['Site web professionnel','Montage vidéo limité','Gestion des réseaux sociaux','Rapports mensuels','Support WhatsApp']],['Professionnel','Pour les PME',["Tout l'Essentiel",'Site complet avec tableau de bord','Campagnes publicitaires','Solutions IA','Accès à la communauté','Support prioritaire']],['Entreprise','Pour les grandes structures',['Tout le Professionnel','Plateforme sur mesure','Montage vidéo illimité','Équipe support 24/7','Analyses avancées','Priorité maximale']]],
- en:[['Starter','For new projects and individuals',['Professional website','Limited video editing','Social media management','Monthly reports','WhatsApp support']],['Professional','For small and medium businesses',['Everything in Starter','Full website with dashboard','Paid ad campaigns','AI solutions','Founders community membership','Priority support']],['Enterprise','For large organisations',['Everything in Professional','Custom digital platform','Unlimited video editing','24/7 support team','Advanced reports and analytics','Top delivery priority']]]
-};
 
 const community={
  ar:['شبكة تواصل مع رواد أعمال ناجحين','جلسات استشارية شهرية مع خبراء','ورش عمل تدريبية حصرية','فرص تعاون وشراكات','خصومات حصرية على خدماتنا','دعوات لحضور الفعاليات'],
@@ -731,34 +755,34 @@ const community={
 };
 
 const T={
- fr:{'brand.sub':'Laboratoire des idées intelligentes','nav.services':'Services','nav.products':'Produits','nav.process':'Méthode','nav.founder':'Fondateur','nav.packages':'Offres','nav.blog':'Blog','nav.contact':'Contact','nav.cta':'Lancer mon projet',
- 'hero.lab':'Laboratoire des idées intelligentes et des technologies avancées','hero.h1':'Vos idées intelligentes méritent de devenir de vrais produits','hero.lede':"Nous créons des plateformes d'IA, des sites professionnels et des solutions EdTech, de la première idée jusqu'au lancement. Des talents algériens, des standards internationaux et une touche humaine dans chaque ligne de code.",'hero.cta1':'Consultation gratuite','hero.cta2':'Voir nos produits en ligne','proof.1':'produits numériques en ligne','proof.2':'langues : arabe, français, anglais','proof.3':'à distance, où que vous soyez',
+ fr:{'nav.apps':'Applications','ann.b':'Nouveau','ann.t':'Nos apps sur Google Play : devenez testeur gratuitement','apps.h':'Nos applications sur Google Play','apps.p':'Des applications Android algériennes nées au laboratoire. Certaines sont en test fermé : essayez-les avant tout le monde et aidez-nous à les lancer.','apps.all':'Toutes les applications','tst.h':'Devenez testeur de nos apps, gratuitement','tst.p':'Google exige des testeurs qui gardent l’app 14 jours avant sa publication. Rejoindre prend deux minutes.','tst.1':'Rejoignez le groupe','tst.2':'Appuyez sur « Devenir testeur »','tst.3':'Gardez l’app deux semaines','tst.b':'Commencer','ft.tst':'Devenir testeur','a.open':'Test ouvert','a.review':'En attente de Google','a.live':'Disponible sur Google Play','a.get':'Télécharger sur Google Play','a.join':'Devenir testeur','a.more':'Détails','brand.sub':'Laboratoire des idées intelligentes','nav.services':'Services','nav.products':'Produits','nav.process':'Méthode','nav.founder':'Fondateur','nav.blog':'Blog','nav.contact':'Contact','nav.cta':'Lancer mon projet',
+ 'hero.lab':'Laboratoire des idées intelligentes et des technologies avancées','hero.h1':'Vos idées intelligentes méritent de devenir de vrais produits','hero.lede':"Nous créons des plateformes d'IA, des sites professionnels et des solutions EdTech, de la première idée jusqu'au lancement. Des talents algériens, des standards internationaux et une touche humaine dans chaque ligne de code.",'hero.cta1':'Consultation gratuite','hero.cta2':'Voir nos produits en ligne','proof.1':'produits numériques en ligne','proof.2':'applications sur Google Play','proof.3':'à distance, où que vous soyez',
  'svc.h':'Ce que nous créons pour vous','svc.p':'Quatre métiers sous un même toit, pour faire passer votre projet de l’idée à une présence digitale qui attire et sert vos clients.',
  'prod.h':'Des produits sortis du laboratoire, déjà en ligne','prod.p':"Pas des maquettes : nos plateformes tournent déjà dans l'éducation, la cybersécurité, la santé, l'agriculture et la solidarité, et d'autres arrivent bientôt. Ouvrez-en une pour la découvrir.",
  'step.h':"De l'idée au lancement en quatre étapes",'step.p':'Un chemin clair, sans surprise. À chaque étape, vous savez où en est votre projet.',
  'f.who':'Daoud Touina, fondateur et responsable technique','f.q':'« La vraie technologie est celle qui sert les gens au quotidien : à l’école, à la clinique, aux champs et à la mosquée. »','f.p':"Éducateur, entrepreneur et développeur de solutions logicielles et d'IA. Il connaît l'école algérienne de l'intérieur, et la plupart des produits du laboratoire sont nés de besoins réels.",
- 'pk.h':'Une offre pour chaque étape de votre croissance','pk.p':'Commencez avec ce qui vous convient aujourd’hui. Chaque offre est adaptée à votre projet : contactez-nous pour la vôtre.','pk.g':'Satisfait ou remboursé à 100 % sous 30 jours','pk.g2':"Si vous n'êtes pas satisfait, nous vous remboursons intégralement.",'pk.pay':'Paiement électronique : CCP, BaridiMob, PayPal, virement bancaire et autres moyens convenus.','pk.top':'Le plus demandé','pk.btn':'Demander une offre',
+ 
  'blog.h':'Des idées que nous écrivons chaque semaine','blog.p':"Des articles pratiques sur l'IA, comment en vivre et l'entrepreneuriat digital. Publiés chaque lundi et jeudi.",'blog.more':"Voir d'autres articles",'blog.read':'Lire',
  'yt.h':'Apprenez avec nous sur YouTube','yt.p':"Les projets IA du laboratoire, des tutoriels techniques et les dernières plateformes que nous développons.",'yt.b':'Voir la chaîne','tg.b':'Canal Telegram','cm.h':'La communauté des entrepreneurs et créateurs','cm.p':"Vous n'êtes pas seul. Rejoignez une communauté qui partage expérience et opportunités.",'cm.b':'Rejoindre sur Telegram',
  'ct.h':"Lançons votre projet aujourd'hui",'ct.p':'Décrivez votre idée en une minute, nous revenons vers vous avec une vision claire et un plan. La première consultation est gratuite.','ct.wa':'WhatsApp, la réponse la plus rapide','ct.mail':'E-mail','ct.tel':'Téléphone',
  'fm.name':'Nom','fm.contact':'Téléphone ou e-mail','fm.svc':'Service souhaité','fm.msg':'Parlez-nous de votre idée','fm.send':'Envoyer via WhatsApp','fm.note':'WhatsApp s’ouvre avec votre message prêt, il ne reste qu’à appuyer sur Envoyer.',
  'cl.h':"Les grandes idées n'attendent pas",'cl.p':'Chaque plateforme du laboratoire a commencé par une phrase de son porteur. Écrivez-nous la vôtre, on s’occupe du reste.','cl.b':'Discuter sur WhatsApp',
  'ft.p':"Un laboratoire tech arabe qui crée des plateformes d'IA, d'éducation numérique et des sites professionnels. 100 % en ligne, sans local physique.",'ft.lab':'Le laboratoire','ft.plat':'Nos plateformes','ft.ct':'Contact','ft.bot':'Le coach IA sur Telegram','ft.rights':'Tous droits réservés.','ft.priv':'Politique de confidentialité','ft.terms':"Conditions d'utilisation",
- 'ai.t':'Assistant DONIA','ai.s':'En ligne','ai.hi':"Bonjour ! Je suis l'assistant de DONIA LABS TECH. Posez-moi vos questions sur nos services, nos produits ou nos offres.",'ai.err':"Je n'arrive pas à répondre pour le moment. Écrivez-nous sur WhatsApp : ",'p.mentor.n':'Le Coach Digital','go':'Visiter','soon':'Bientôt','new':'Nouveau','allp':'Tous les produits','live':'En ligne','sale':'En vente','sent':'WhatsApp s’ouvre. S’il ne s’ouvre pas, ','sent.l':'cliquez ici','err':'Merci de remplir le nom, le contact et votre idée.'},
- en:{'brand.sub':'The Smart Ideas Lab','nav.services':'Services','nav.products':'Products','nav.process':'How we work','nav.founder':'Founder','nav.packages':'Packages','nav.blog':'Blog','nav.contact':'Contact','nav.cta':'Start your project',
- 'hero.lab':'The Smart Ideas and Advanced Technology Lab','hero.h1':'Your smart ideas deserve to become living products','hero.lede':'We build AI platforms, professional websites and digital education tools, from the first idea to launch day. Algerian talent, world-class standards and a human touch in every line of code.','hero.cta1':'Get a free consultation','hero.cta2':'See our live products','proof.1':'digital products live now','proof.2':'languages: Arabic, French, English','proof.3':'remote, wherever you are',
+ 'ai.t':'Assistant DONIA','ai.s':'En ligne','ai.hi':"Bonjour ! Je suis l'assistant de DONIA LABS TECH. Posez-moi vos questions sur nos services, nos produits ou nos applications.",'ai.err':"Je n'arrive pas à répondre pour le moment. Écrivez-nous sur WhatsApp : ",'p.mentor.n':'Le Coach Digital','go':'Visiter','soon':'Bientôt','new':'Nouveau','allp':'Tous les produits','live':'En ligne','sale':'En vente','sent':'WhatsApp s’ouvre. S’il ne s’ouvre pas, ','sent.l':'cliquez ici','err':'Merci de remplir le nom, le contact et votre idée.'},
+ en:{'nav.apps':'Apps','ann.b':'New','ann.t':'Our apps on Google Play: become a free tester','apps.h':'Our apps on Google Play','apps.p':'Algerian Android apps built in the lab. Some are in closed testing now: try them before everyone else and help us launch them.','apps.all':'All apps','tst.h':'Become a tester for our apps, free','tst.p':'Google requires testers who keep the app for 14 days before it goes public. Joining takes two minutes.','tst.1':'Join the group','tst.2':'Tap “Become a tester”','tst.3':'Keep the app two weeks','tst.b':'Get started','ft.tst':'Become a tester','a.open':'Test open','a.review':'Waiting for Google','a.live':'On Google Play','a.get':'Get it on Google Play','a.join':'Become a tester','a.more':'Details','brand.sub':'The Smart Ideas Lab','nav.services':'Services','nav.products':'Products','nav.process':'How we work','nav.founder':'Founder','nav.blog':'Blog','nav.contact':'Contact','nav.cta':'Start your project',
+ 'hero.lab':'The Smart Ideas and Advanced Technology Lab','hero.h1':'Your smart ideas deserve to become living products','hero.lede':'We build AI platforms, professional websites and digital education tools, from the first idea to launch day. Algerian talent, world-class standards and a human touch in every line of code.','hero.cta1':'Get a free consultation','hero.cta2':'See our live products','proof.1':'digital products live now','proof.2':'apps on Google Play','proof.3':'remote, wherever you are',
  'svc.h':'What we make for you in the lab','svc.p':'Four crafts under one roof, working together to take your project from an idea to a digital presence that wins and serves customers.',
  'prod.h':'Products that left the lab and run today','prod.p':'Not mock-ups. Our platforms already run in education, web security, health, farming and charity, with more coming soon. Open any of them to learn more.',
  'step.h':'From idea to launch in four steps','step.p':'A clear path with no surprises. At every stage you know where your project stands.',
  'f.who':'Daoud Touina, founder and technical lead','f.q':'“Real technology is the kind that serves people every day: at school, at the clinic, in the field and at the mosque.”','f.p':'Educator, entrepreneur and developer of software and AI solutions. He knows the Algerian school from the inside, which is why most of the lab’s products were born from real needs.',
- 'pk.h':'A package for every stage of your growth','pk.p':'Start with what fits you today and grow when you are ready. Every offer is tailored, so contact us for yours.','pk.g':'100% money-back guarantee within 30 days','pk.g2':"If you're not happy with the service, we refund you in full.",'pk.pay':'Electronic payment: CCP, BaridiMob, PayPal, bank transfer and other agreed methods.','pk.top':'Most requested','pk.btn':'Request an offer',
+ 
  'blog.h':'Ideas we write for you every week','blog.p':'Practical articles on AI, how to earn with it and digital entrepreneurship. Published every Monday and Thursday.','blog.more':'Show more articles','blog.read':'Read',
  'yt.h':'Learn with us on YouTube','yt.p':'The lab’s AI projects, technical tutorials and walkthroughs of the newest platforms we build.','yt.b':'Visit the channel','tg.b':'Telegram channel','cm.h':'A community of founders and creators','cm.p':"You're not alone on this road. Join a community that shares experience and opportunities.",'cm.b':'Join on Telegram',
  'ct.h':"Let's start your project today",'ct.p':'Tell us your idea in a minute and we come back with a clear vision and plan. The first consultation is free.','ct.wa':'WhatsApp, fastest reply','ct.mail':'Email','ct.tel':'Phone',
  'fm.name':'Name','fm.contact':'Phone or email','fm.svc':'Service you need','fm.msg':'Tell us about your idea','fm.send':'Send via WhatsApp','fm.note':'WhatsApp opens with your message ready; just press send.',
  'cl.h':"Great ideas don't wait",'cl.p':'Every platform in this lab started with one sentence from its owner. Write us your first sentence and we’ll take care of the rest.','cl.b':'Chat on WhatsApp',
  'ft.p':'An Arab tech lab building AI platforms, digital education tools and professional websites. Fully online, with no physical office.','ft.lab':'The lab','ft.plat':'Our platforms','ft.ct':'Contact','ft.bot':'The AI coach on Telegram','ft.rights':'All rights reserved.','ft.priv':'Privacy policy','ft.terms':'Terms of use',
- 'ai.t':'DONIA AI assistant','ai.s':'Online','ai.hi':"Hi! I'm the DONIA LABS TECH assistant. Ask me about our services, products or packages.",'ai.err':"I can't answer right now. Message us on WhatsApp: ",'p.mentor.n':'Digital Mentor','go':'Visit','soon':'Coming soon','new':'New','allp':'All products','live':'Live','sale':'On sale','sent':'WhatsApp is opening. If it does not, ','sent.l':'tap here','err':'Please fill in your name, contact and idea.'}
+ 'ai.t':'DONIA AI assistant','ai.s':'Online','ai.hi':"Hi! I'm the DONIA LABS TECH assistant. Ask me about our services, products or apps.",'ai.err':"I can't answer right now. Message us on WhatsApp: ",'p.mentor.n':'Digital Mentor','go':'Visit','soon':'Coming soon','new':'New','allp':'All products','live':'Live','sale':'On sale','sent':'WhatsApp is opening. If it does not, ','sent.l':'tap here','err':'Please fill in your name, contact and idea.'}
 };
 Object.assign(T.fr,{'f.slogan':'Ensemble vers le sommet','f.role':'Entrepreneur','ct.copy':"Copier l'e-mail",'qr.h':'Scannez et ouvrez le laboratoire sur votre téléphone','qr.p':'Ou partagez le lien avec quelqu’un qui a besoin d’une idée intelligente.','qr.share':'Partager le site','qr.dl':'Télécharger le QR','hero.h1a':'Vos idées intelligentes méritent de devenir','tg.tip':'Parlez à Donia sur Telegram 🤖','nova.s':'Les meilleurs produits jusqu’à vous','nova.go':'Visiter la boutique →','ai.say':'Écouter','ai.stop':'Arrêter','ai.listen':'Je vous écoute…'});
 Object.assign(T.en,{'f.slogan':'Together, to the top','f.role':'Entrepreneur','ct.copy':'Copy email','qr.h':'Scan to open the lab on your phone','qr.p':'Or share the link with someone who needs a smart idea.','qr.share':'Share the site','qr.dl':'Download QR','hero.h1a':'Your smart ideas deserve to become','tg.tip':'Chat with Donia on Telegram 🤖','nova.s':'We bring you the best products','nova.go':'Visit the store →','ai.say':'Listen','ai.stop':'Stop','ai.listen':'Listening…'});
@@ -770,7 +794,7 @@ const RIB={
  ar:['الذكاء الاصطناعي','وكلاء أذكياء','منصات تعليمية','مواقع احترافية','تسويق رقمي','مونتاج إبداعي','تحول رقمي','بعقول جزائرية ومعايير عالمية'],
  fr:['Intelligence artificielle','Agents IA','Plateformes éducatives','Sites professionnels','Marketing digital','Montage créatif','Transformation numérique','Talents algériens, standards mondiaux'],
  en:['Artificial intelligence','AI agents','Education platforms','Professional websites','Digital marketing','Creative video','Digital transformation','Algerian talent, world-class standards']};
-const AR={'soon':'قريباً','new':'جديد','allp':'كل المنتجات','ai.say':'استمع','ai.stop':'إيقاف','ai.listen':'أستمع إليك…','pk.top':'الأكثر طلباً','pk.btn':'اطلب عرضك','blog.read':'اقرأ','ai.hi':'مرحباً! أنا مساعد DONIA LABS TECH. اسألني عن خدماتنا أو منتجاتنا أو الباقات.','ai.err':'تعذّر الرد الآن. راسلنا على واتساب: ','go':'زيارة','live':'يعمل','sale':'للبيع','sent':'يُفتح واتساب الآن. إن لم يُفتح، ','sent.l':'اضغط هنا','err':'املأ الاسم ووسيلة التواصل وفكرتك من فضلك.'};
+const AR={'a.open':'الاختبار مفتوح','a.review':'ينتظر موافقة Google','a.live':'متاح على Google Play','a.get':'نزّله من Google Play','a.join':'كن مختبراً','a.more':'التفاصيل','soon':'قريباً','new':'جديد','allp':'كل المنتجات','ai.say':'استمع','ai.stop':'إيقاف','ai.listen':'أستمع إليك…','blog.read':'اقرأ','ai.hi':'مرحباً! أنا مساعد DONIA LABS TECH. اسألني عن خدماتنا أو منتجاتنا أو تطبيقاتنا.','ai.err':'تعذّر الرد الآن. راسلنا على واتساب: ','go':'زيارة','live':'يعمل','sale':'للبيع','sent':'يُفتح واتساب الآن. إن لم يُفتح، ','sent.l':'اضغط هنا','err':'املأ الاسم ووسيلة التواصل وفكرتك من فضلك.'};
 document.querySelectorAll('[data-i]').forEach(e=>{AR[e.dataset.i]??=e.textContent.trim()});
 T.ar=AR;
 
@@ -782,9 +806,12 @@ const L=v=>typeof v==='string'?v:(v[lang]||v.ar);
 const render=()=>{
  document.getElementById('svcList').innerHTML=services.map(s=>`<div>${ic(s.i)}<h3>${esc(s[lang][0])}</h3><p>${esc(s[lang][1])}</p></div>`).join('');
  document.getElementById('prodList').innerHTML=products.map(p=>`<a class="prod" href="${p.pg||p.u}" data-r>${pIcon(p)}<div><span class="sec">${esc(L(p.s))}</span><h3>${esc(L(p.n))}<span class="live${p.soon?' soon':''}">${esc(p.soon?t('soon'):p.sale?t('sale'):t('live'))}</span>${p.nw?`<span class="nw">${esc(t('new'))}</span>`:''}</h3><p>${esc(L(p.d))}</p></div><span class="go">${esc(t('go'))}<svg class="i arrow"><use href="#i-arrow"/></svg></span></a>`).join('');
+ const AST={open:t('a.open'),review:t('a.review'),live:t('a.live'),soon:t('soon')};
+ document.getElementById('appList').innerHTML=apps.map(a=>{const main=a.st==='live'?a.s:a.j;
+  const b1=a.st==='live'?`<a class="btn gold" href="${a.s}" target="_blank" rel="noopener">${esc(t('a.get'))}</a>`:a.st==='soon'?'':`<a class="btn gold" href="testers/">${esc(t('a.join'))}</a>`;
+  return `<article class="appk" style="--c1:${a.c[0]}" data-r><div class="top"><img src="${a.ic}" alt="" width="68" height="68" loading="lazy"><div><h3>${esc(L(a.n))}</h3><span class="ast ${a.st}">${esc(AST[a.st]||'')}</span></div></div><p>${esc(L(a.d))}</p>${a.b?`<p class="bn">🎁 ${esc(L(a.b))}</p>`:''}<div class="aqr" id="aq-${a.id}" data-u="${main||''}"></div><div class="row">${b1}<a class="btn ghost" href="apps/${a.id}.html">${esc(t('a.more'))}</a>${main?`<button class="btn ghost" type="button" data-aq="${a.id}" aria-expanded="false">QR</button>`:''}</div></article>`}).join('');
  document.getElementById('stepList').innerHTML=steps[lang].map(s=>`<li><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></li>`).join('');
  document.getElementById('credList').innerHTML=creds[lang].map(c=>`<li>${ic('check')}<span>${esc(c)}</span></li>`).join('');
- document.getElementById('packList').innerHTML=packs[lang].map((p,i)=>`<div class="pack${i===1?' top':''}">${i===1?`<span class="tag">${esc(t('pk.top'))}</span>`:''}<h3>${esc(p[0])}</h3><p class="for">${esc(p[1])}</p><ul>${p[2].map(x=>`<li>${ic('check')}<span>${esc(x)}</span></li>`).join('')}</ul><a class="btn ${i===1?'gold':'ghost'}" href="#contact" data-pack="${esc(p[0])}">${esc(t('pk.btn'))}</a></div>`).join('');
  document.getElementById('cmList').innerHTML=community[lang].map(c=>`<li>${esc(c)}</li>`).join('');
  const sel=document.getElementById('fSvc'),cur=sel.selectedIndex;
  sel.innerHTML=services.map(s=>`<option>${esc(s[lang][0])}</option>`).join('')+`<option>${esc(lang==='ar'?'منتج من منتجات المختبر':lang==='fr'?'Un produit du laboratoire':'One of the lab products')}</option>`;
@@ -807,6 +834,11 @@ const setLang=l=>{
 };
 document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 
+
+/* QR per app card (lazy: draws on first tap) */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-aq]');if(!b)return;const box=document.getElementById('aq-'+b.dataset.aq);const on=box.classList.toggle('on');b.setAttribute('aria-expanded',on);
+ if(on&&!box.firstChild){const draw=()=>{try{new QRCode(box,{text:box.dataset.u,width:120,height:120,colorDark:'#071634',colorLight:'#ffffff'})}catch(x){box.textContent=box.dataset.u}};
+  if(window.QRCode)draw();else{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=draw;sc.onerror=()=>{box.textContent=box.dataset.u};document.head.appendChild(sc)}}});
 /* greeting, counters, copy, share */
 const HI={ar:['صباح الخير، أهلاً بك في مختبر الأفكار الذكية ☀️','مساء الخير، أهلاً بك في مختبر الأفكار الذكية 🌙'],fr:['Bonjour et bienvenue au laboratoire des idées intelligentes ☀️','Bonsoir et bienvenue au laboratoire des idées intelligentes 🌙'],en:['Good morning, welcome to the smart ideas lab ☀️','Good evening, welcome to the smart ideas lab 🌙']};
 const MSG={ar:{copied:'تم النسخ ✓',link:'تم نسخ رابط الموقع ✓'},fr:{copied:'Copié ✓',link:'Lien du site copié ✓'},en:{copied:'Copied ✓',link:'Site link copied ✓'}};
@@ -865,7 +897,6 @@ form.addEventListener('submit',e=>{
  sent.innerHTML=esc(t('sent'))+`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(t('sent.l'))}</a>`;
  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
 });
-document.addEventListener('click',e=>{const b=e.target.closest('[data-pack]');if(b){const m=document.getElementById('fMsg');if(!m.value)m.value=(lang==='ar'?'أرغب في ':lang==='fr'?'Je suis intéressé par : ':"I'm interested in: ")+b.dataset.pack}});
 
 /* rotating words */
 const rotEl=document.getElementById('rot');let rotT,rotRun=0;
@@ -909,7 +940,8 @@ const hist=[];
 const SYS=`أنت المساعد الذكي الرسمي لـ DONIA LABS TECH (مختبر الأفكار الذكية)، مختبر رقمي يعمل عن بُعد بالكامل دون مقر فيزيائي، أسسه داود طوينة. أجب بإيجاز وبلغة الزائر (العربية أو الفرنسية أو الإنجليزية).
 الخدمات: تطوير المواقع والمنصات، حلول ووكلاء الذكاء الاصطناعي، التسويق الرقمي وإدارة حسابات التواصل، المونتاج الاحترافي.
 المنتجات الحية: ${products.map(p=>L(p.n)+': '+p.d.ar+' ('+p.u+')').join(' | ')}
-الباقات: الأساسية، الاحترافية (الأكثر طلباً)، المؤسسية. الأسعار حسب المشروع بعد التواصل. ضمان استرجاع 100% خلال 30 يوماً. الدفع: CCP، بريدي موب، PayPal، تحويل بنكي.
+لا نعمل بباقات جاهزة: كل عرض يُصمَّم حسب المشروع بعد استشارة أولى مجانية. الدفع: CCP، بريدي موب، PayPal، تحويل بنكي.
+تطبيقاتنا على Google Play: ${apps.map(a=>L(a.n)+' ('+({open:'الاختبار مفتوح',review:'ينتظر موافقة Google',live:'متاح',soon:'قريباً'}[a.st]||'')+')').join(' | ')}. للانضمام إلى الاختبار مجاناً: donialabstech.online/testers/
 التواصل: واتساب +213674661737، البريد contact@donialabstech.online. الاستشارة الأولى مجانية.
 متجر DONIANOVA على donianova.vercel.app: نوصلك لأفضل المنتجات. بوت دونيا على تيليغرام: t.me/donialabstech_bot.
 قد تُقرأ ردودك بصوت عالٍ، فاكتب جملاً قصيرة واضحة دون رموز تنسيق أو جداول.
