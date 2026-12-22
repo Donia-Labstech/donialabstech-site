@@ -120,6 +120,38 @@
     "عروض",
     "مقارنات"
    ]
+  },
+  {
+   "id": "shield",
+   "package": "online.donialabstech.shield",
+   "status": "review",
+   "name": {
+    "ar": "درع دنيا – DONIA SHIELD",
+    "fr": "DONIA SHIELD – Sécurité web",
+    "en": "DONIA SHIELD – Website Security"
+   },
+   "desc": {
+    "ar": "وكيل يراقب أمان مواقعكم دورياً ويرسل تنبيهاً عند أي خلل، مع تقارير وحلول بالعربية.",
+    "fr": "Un agent qui surveille la sécurité de votre site et vous alerte en cas de problème, avec rapports et solutions.",
+    "en": "An agent that monitors your website's security and alerts you to any problem, with reports and fixes."
+   },
+   "bonus": null,
+   "icon": "images/apps/shield.webp",
+   "colors": [
+    "#a78bfa",
+    "#1e1b4b"
+   ],
+   "product": "donia-shield-agent",
+   "added": "2026-12-22",
+   "join": "https://play.google.com/apps/testing/online.donialabstech.shield",
+   "store": "https://play.google.com/store/apps/details?id=online.donialabstech.shield",
+   "category": "SecurityApplication",
+   "keywords": [
+    "درع دنيا",
+    "DONIA SHIELD",
+    "أمن المواقع",
+    "فحص أمان"
+   ]
   }
  ]
 }
