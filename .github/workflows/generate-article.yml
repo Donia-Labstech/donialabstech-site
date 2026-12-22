@@ -1,9 +1,9 @@
-name: نشر مقال الذكاء يربح — الاثنين والخميس
+name: نشر مقال — الاثنين (الذكاء يربح) والخميس (منتجات DONIA)
 
 on:
   schedule:
     - cron: '0 7 * * 1'   # الاثنين  07:00 UTC = 08:00 توقيت الجزائر
-    - cron: '0 7 * * 4'   # الخميس   07:00 UTC = 08:00 توقيت الجزائر
+    - cron: '0 7 * * 4'   # الخميس   07:00 UTC = 08:00 توقيت الجزائر — مقال عن منتج DONIA (الجديد أولاً)
   workflow_dispatch:
     inputs:
       forced_topic:
@@ -43,6 +43,8 @@ jobs:
       - name: Rebuild manifest + sitemap + RSS
         run: |
           python scripts/build_blog_manifest.py
+          python scripts/build_product_pages.py
+          python scripts/build_apps.py
           python scripts/build_sitemap.py
           python scripts/build_rss_feed.py
 
@@ -50,7 +52,7 @@ jobs:
         run: |
           git config user.name "DONIA Blog Bot"
           git config user.email "bot@donialabstech.online"
-          git add blog/ sitemap.xml feed.xml
+          git add blog/ products/ apps/ testers/ index.html sitemap.xml feed.xml
           git diff --quiet --cached || git commit -m "📝 ${{ steps.gen.outputs.article_title }} [${{ steps.gen.outputs.article_area }}]"
           for i in 1 2 3 4 5; do
             git push && break

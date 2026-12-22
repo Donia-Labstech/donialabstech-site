@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - 'blog/*.html'
+      - 'products.json'
+      - 'apps.json'
   schedule:
     - cron: '30 18 * * *'
   workflow_dispatch: {}
@@ -23,6 +25,11 @@ jobs:
       - name: Build manifest (with dedup + SEO injection)
         run: python scripts/build_blog_manifest.py
 
+      - name: Build product pages (products.json → products/ + index.html)
+        run: |
+          python scripts/build_product_pages.py
+          python scripts/build_apps.py
+
       - name: Build sitemap.xml
         run: python scripts/build_sitemap.py
 
@@ -33,7 +40,7 @@ jobs:
         run: |
           git config user.name "DONIA Blog Bot"
           git config user.email "bot@donialabstech.online"
-          git add blog/ sitemap.xml feed.xml
+          git add blog/ products/ apps/ testers/ index.html sitemap.xml feed.xml
           git diff --quiet --cached || git commit -m "🔄 تحديث فهرس المدونة + Sitemap + RSS"
           for i in 1 2 3 4 5; do
             git push && break
