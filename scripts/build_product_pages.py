@@ -54,68 +54,30 @@ def update_index(products):
     print(f"index.html: {len(products)} منتجاً")
 
 # ── 2/3) الصفحات ─────────────────────────────────────────────────────────────
-CSS = """*{margin:0;padding:0;box-sizing:border-box}
-:root{--night:#071634;--deep:#0b2150;--lapis:#12306e;--gold:#e9b949;--gold2:#f7dc8a;--blue:#2e8bff;--cyan:#22d3ee;--ice:#e9eefb;--mist:#a7b6d8;--line:rgba(233,185,73,.22);--line2:rgba(167,182,216,.16)}
-body{font:17px/1.8 "IBM Plex Sans Arabic","Alexandria",system-ui,sans-serif;background:var(--night);color:var(--ice);direction:rtl}
-a{color:inherit}
-.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line2)}
-.top a{text-decoration:none;font-weight:700}.top .b{color:var(--gold2)}
-.crumb{font-size:14px;color:var(--mist);margin:22px 0 0}.crumb a{text-decoration:none;color:var(--mist)}
-.hero{padding:36px 0 30px;display:grid;grid-template-columns:96px 1fr;gap:24px;align-items:center}
-.ico{width:96px;height:96px;border-radius:28px;display:grid;place-items:center;font:800 34px "Alexandria",sans-serif;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 20px 40px -16px rgba(46,139,255,.6)}
-.cat{color:var(--gold2);font-weight:600;font-size:15px}
-h1{font:800 clamp(28px,5vw,44px)/1.2 "Alexandria",sans-serif;margin:4px 0 10px}
-.lead{color:var(--mist);font-size:18px;max-width:65ch}
-.badge{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:700;border:1px solid var(--line2);border-radius:999px;padding:3px 12px;margin-inline-start:6px;vertical-align:middle}
-.badge.live{color:#7ee2a8}.badge.soon{color:var(--gold2)}.badge.new{background:linear-gradient(90deg,var(--gold),var(--gold2));color:var(--night);border:0}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--line2)}
-.btn.gold{background:linear-gradient(90deg,var(--gold),var(--gold2));color:var(--night);border:0}
-section{padding:26px 0;border-top:1px solid var(--line2)}
-h2{font:800 24px "Alexandria",sans-serif;margin-bottom:14px;color:var(--gold2)}
-ul.f{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-ul.f li{background:rgba(18,48,110,.45);border:1px solid var(--line2);border-radius:16px;padding:14px 16px}
-ul.f li::before{content:"✓ ";color:var(--cyan);font-weight:800}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.card{display:block;text-decoration:none;background:linear-gradient(160deg,rgba(18,48,110,.6),rgba(11,33,80,.6));border:1px solid var(--line2);border-radius:20px;padding:18px;transition:border-color .2s,transform .2s}
-.card:hover{border-color:var(--gold);transform:translateY(-2px)}
-.card h3{font:700 19px "Alexandria",sans-serif;margin:4px 0 6px}.card p{color:var(--mist);font-size:15px}
-.posts a{display:block;padding:10px 0;border-bottom:1px dashed var(--line2);text-decoration:none}.posts a:hover{color:var(--gold2)}
-footer{text-align:center;color:var(--mist);font-size:14px;padding:30px 0;border-top:1px solid var(--line)}
-@media(max-width:600px){.hero{grid-template-columns:1fr}.ico{width:72px;height:72px;font-size:26px;border-radius:22px}}"""
+# الرأس والتذييل والتنسيق والقراءة الصوتية و QR في site_shell.py (مشتركة مع صفحات التطبيقات)
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from site_shell import shell, qr_block
 
-def shell(title, desc, canonical, body, jsonld):
-    return f"""<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)}</title>
-<meta name="description" content="{esc(desc[:160])}">
-<link rel="canonical" href="{canonical}">
-<meta property="og:type" content="website">
-<meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{esc(desc[:160])}">
-<meta property="og:image" content="{OG_IMG}">
-<meta property="og:url" content="{canonical}">
-<meta property="og:site_name" content="DONIA LABS TECH">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/images/favicon-32.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
-<style>{CSS}</style>
-</head>
-<body>
-<div class="wrap">
-<div class="top"><a class="b" href="/">DONIA LABS TECH</a><a href="/products/">كل المنتجات</a></div>
-{body}
-</div>
-<footer>© DONIA LABS TECH — <a href="/">donialabstech.online</a> · <a href="{WA}" target="_blank" rel="noopener">واتساب</a></footer>
-</body>
-</html>
-"""
+APP_STATUS = {"open": "الاختبار مفتوح", "review": "ينتظر موافقة Google", "live": "متاح على Google Play", "soon": "قيد التطوير"}
+
+def linked_app(p, apps):
+    return next((a for a in apps if a.get("product") == p["slug"]), None)
+
+def app_box(a):
+    if not a: return ""
+    st = a.get("status")
+    if st == "live":
+        btn = f'<a class="btn gold" href="{esc(a["store"])}" target="_blank" rel="noopener">نزّله من Google Play</a>'
+        txt, url = "التطبيق متاح للجميع على Google Play.", a["store"]
+    else:
+        btn = f'<a class="btn gold" href="/testers/">كن مختبراً مجاناً</a> <a class="btn" href="/apps/{esc(a["id"])}.html">صفحة التطبيق</a>'
+        txt = "تطبيق أندرويد في مرحلة الاختبار المغلق على Google Play. انضم إلى مجموعة المختبرين وجرّبه قبل الجميع."
+        url = a["join"]
+    return (f'<section><div class="box"><div><span class="cat">تطبيق Google Play</span>'
+            f'<h2 style="margin:4px 0 8px">{esc(a["name"]["ar"])} <span class="badge {esc(st)}">{APP_STATUS.get(st, "")}</span></h2>'
+            f'<p>{esc(txt)}</p><div class="cta">{btn}</div></div>'
+            f'{qr_block(url, "امسح الرمز بهاتفك")}</div></section>')
 
 def initials(p):
     n = p["name"]["en"] if isinstance(p["name"], dict) else p["name"]
@@ -135,7 +97,7 @@ def related_posts(p, articles, limit=6):
     hits = [a for a in articles if any(k in (a.get("title", "") + " " + " ".join(a.get("tags", []))).lower() for k in keys)]
     return hits[:limit]
 
-def product_page(p, products, articles):
+def product_page(p, products, articles, apps=()):
     name, cat, desc = p["name"]["ar"], p["cat"]["ar"], p["desc"]["ar"]
     canonical = f"{SITE_URL}/{page_url(p)}"
     c1, c2 = p.get("colors", ["#2e8bff", "#12306e"])
@@ -157,7 +119,8 @@ def product_page(p, products, articles):
 <div class="hero"><div class="ico" style="background:linear-gradient(145deg,{c1},{c2})">{esc(initials(p))}</div>
 <div><span class="cat">{esc(cat)}</span><h1>{esc(name)} {badges(p)}</h1><p class="lead">{esc(desc)}</p>
 <div class="cta">{''.join(btns)}</div></div></div>
-{feat_sec}{aud}{post_sec}
+{app_box(linked_app(p, apps))}{feat_sec}{aud}{post_sec}
+<section><div class="box"><div><h2>شارك {esc(name)}</h2><p>امسح الرمز لفتح هذه الصفحة على هاتفك، أو أرسلها لمن يحتاجها.</p></div>{qr_block(canonical, "رابط صفحة المنتج")}</div></section>
 <section><h2>منتجات أخرى من DONIA LABS TECH</h2><div class="grid">{oth}</div></section>"""
     app = {"@type": "SoftwareApplication", "name": p["name"]["en"].split("—")[0].strip(),
            "alternateName": name, "description": desc, "applicationCategory": "BusinessApplication",
@@ -168,7 +131,7 @@ def product_page(p, products, articles):
         {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": SITE_URL + "/"},
         {"@type": "ListItem", "position": 2, "name": "المنتجات", "item": SITE_URL + "/products/"},
         {"@type": "ListItem", "position": 3, "name": name, "item": canonical}]}]}
-    return shell(f"{name} | DONIA LABS TECH", f"{cat} — {desc}", canonical, body, ld)
+    return shell(f"{name} | DONIA LABS TECH", f"{cat} — {desc}", canonical, body, ld, active="/products/", qr=True)
 
 def card(p):
     return (f'<a class="card" href="/{page_url(p)}"><span class="cat">{esc(p["cat"]["ar"])}</span>'
@@ -180,7 +143,7 @@ def index_page(products):
     soon = [p for p in products if p.get("status") == "soon"]
     body = f"""<p class="crumb"><a href="/">الرئيسية</a> › المنتجات</p>
 <div style="padding:30px 0 10px"><span class="cat">مختبر الأفكار الذكية</span><h1>منتجات DONIA LABS TECH</h1>
-<p class="lead">منصات وتطبيقات جزائرية في التعليم والأمن الرقمي والصحة والفلاحة والعمل الخيري. اختر منتجاً لتعرف تفاصيله.</p></div>
+<p class="lead">منصات وتطبيقات جزائرية في التعليم والأمن الرقمي والصحة والفلاحة والعمل الخيري. اختر منتجاً لتعرف تفاصيله.</p>\n<div class="cta"><a class="btn gold" href="/apps/">تطبيقاتنا على Google Play</a><a class="btn" href="/#contact">اطلب حلاً لمشروعك</a></div></div>
 <section><h2>متاحة الآن</h2><div class="grid">{''.join(card(p) for p in live)}</div></section>
 {f'<section><h2>قريباً</h2><div class="grid">{"".join(card(p) for p in soon)}</div></section>' if soon else ''}"""
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "منتجات DONIA LABS TECH",
@@ -188,15 +151,16 @@ def index_page(products):
                                "name": p["name"]["ar"]} for i, p in enumerate(products)]}
     return shell("منتجات DONIA LABS TECH | مختبر الأفكار الذكية",
                  "كل منتجات DONIA LABS TECH: DONIA SMART SCHOOL، DONIA SMART TEACHER، DONIA SMART STOCK، DONIA SHIELD وغيرها.",
-                 canonical, body, ld)
+                 canonical, body, ld, active="/products/")
 
 def main():
     products = load("products.json", {"products": []})["products"]
     articles = load("blog/index.json", {"articles": []}).get("articles", [])
+    apps = load("apps.json", {"apps": []}).get("apps", [])
     os.makedirs(os.path.join(ROOT, "products"), exist_ok=True)
     for p in products:
         with open(os.path.join(ROOT, page_url(p)), "w", encoding="utf-8") as f:
-            f.write(product_page(p, products, articles))
+            f.write(product_page(p, products, articles, apps))
     with open(os.path.join(ROOT, "products", "index.html"), "w", encoding="utf-8") as f:
         f.write(index_page(products))
     update_index(products)

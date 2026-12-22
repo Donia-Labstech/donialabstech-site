@@ -17,6 +17,8 @@ SITE_URL    = "https://donialabstech.online"
 STATIC_PAGES = [
     ("",                     "1.0",  "weekly"),
     ("products/",            "0.9",  "weekly"),
+    ("apps/",                "0.9",  "weekly"),
+    ("testers/",             "0.8",  "weekly"),
     ("privacy-policy.html",  "0.4",  "yearly"),
     ("terms-of-service.html","0.4",  "yearly"),
 ]
@@ -56,6 +58,20 @@ def main():
     <priority>{'0.9' if pr.get('isNew') else '0.8'}</priority>
   </url>""")
 
+    # App pages (from apps.json)
+    try:
+        with open(os.path.join(REPO_ROOT, "apps.json"), encoding="utf-8") as f:
+            apps = [a for a in json.load(f).get("apps", []) if a.get("status") != "hidden"]
+    except FileNotFoundError:
+        apps = []
+    for ap in apps:
+        urls.append(f"""  <url>
+    <loc>{SITE_URL}/apps/{ap['id']}.html</loc>
+    <lastmod>{now}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>""")
+
     # Blog articles
     for a in articles:
         loc     = f"{SITE_URL}/{a['url']}"
@@ -84,7 +100,7 @@ def main():
 """
     with open(SITEMAP, "w", encoding="utf-8") as f:
         f.write(sitemap)
-    print(f"sitemap.xml: {len(articles)} articles + {len(products)} products + {len(STATIC_PAGES)} static pages")
+    print(f"sitemap.xml: {len(articles)} articles + {len(products)} products + {len(apps)} apps + {len(STATIC_PAGES)} static pages")
 
 if __name__ == "__main__":
     main()

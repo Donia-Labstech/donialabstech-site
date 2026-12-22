@@ -309,7 +309,48 @@ def short_name(p):
     return p["name"]["en"].split("—")[0].strip()
 
 def product_page(p):
+    if p.get("kind") == "app":
+        return f"{SITE_URL}/apps/{p['app_id']}.html"
     return f"{SITE_URL}/products/{p['slug']}.html"
+
+# ─── تطبيقات Google Play من apps.json ────────────────────────────────────────
+# تطبيق مرتبط بمنتج (حقل product) يضيف رابط الاختبار/المتجر إلى ذلك المنتج.
+# تطبيق غير مرتبط يدخل دورة المقالات كمنتج مستقل صفحته apps/<id>.html.
+# التطبيق الجديد (أُضيف خلال 30 يوماً) يأخذ أولوية «الجديد أولاً» مثل المنتجات.
+APPS_DATA = _load_json("apps.json", {"apps": []})
+TESTERS_PAGE = APPS_DATA.get("testers", {}).get("page", f"{SITE_URL}/testers/")
+APP_STATUS_AR = {"open": "في الاختبار المغلق على Google Play (الانضمام مفتوح ومجاني)",
+                 "review": "في الاختبار المغلق، ينتظر موافقة Google (يمكن الانضمام إلى مجموعة المختبرين الآن)",
+                 "live": "منشور للجميع على Google Play", "soon": "قيد التطوير"}
+
+def _recent(date_str, days=30):
+    try:
+        return (datetime.now(timezone.utc) - datetime.fromisoformat(date_str).replace(tzinfo=timezone.utc)).days <= days
+    except (TypeError, ValueError):
+        return False
+
+def _app_fields(a):
+    st = a.get("status")
+    return {"app_status": APP_STATUS_AR.get(st, ""), "app_store": a.get("store") if st == "live" else None,
+            "app_join": a.get("join") if st in ("open", "review") else None,
+            "app_page": f"{SITE_URL}/apps/{a['id']}.html"}
+
+for _a in APPS_DATA.get("apps", []):
+    if _a.get("status") in ("hidden", "soon"):
+        continue
+    _p = next((p for p in PRODUCTS if p.get("slug") == _a.get("product")), None)
+    if _p:
+        _p.update(_app_fields(_a))
+        if _recent(_a.get("added")) and not _p.get("isNew"):
+            _p["isNew"], _p["added"] = True, _a.get("added")
+    else:
+        PRODUCTS.append({"slug": "app-" + _a["id"], "kind": "app", "app_id": _a["id"],
+            "name": {"ar": _a["name"]["ar"], "en": _a["name"]["en"].replace("–", "—")},
+            "cat": {"ar": "تطبيق أندرويد على Google Play"}, "desc": _a["desc"],
+            "url": _a.get("store") if _a.get("status") == "live" else None,
+            "status": "live", "isNew": _recent(_a.get("added")), "added": _a.get("added", ""),
+            "features": _a.get("features", []), "audience": _a.get("audience", ""),
+            "keywords": _a.get("keywords", []), **_app_fields(_a)})
 
 LIVE_PRODUCTS = [p for p in PRODUCTS if p.get("status") != "soon"]
 
@@ -440,6 +481,18 @@ def build_prompt(topic, area, date_str, product=None):
 {feats}
   • صفحة المنتج على موقعنا: {product_page(product)}
   • رابط المنتج نفسه: {product.get('url') or 'غير متاح بعد'}"""
+            if product.get("app_page"):
+                facts += f"""
+  • تطبيق أندرويد على Google Play: {product['app_status']}
+  • صفحة التطبيق على موقعنا: {product['app_page']}"""
+                if product.get("app_join"):
+                    facts += f"""
+  • رابط الانضمام إلى الاختبار على Google Play: {product['app_join']}
+  • صفحة «كن مختبراً» (الخطوات الثلاث: انضم إلى المجموعة، اضغط «أصبح مختبِراً»، أبقِ التطبيق 14 يوماً): {TESTERS_PAGE}
+  • قاعدة: ادعُ القارئ في الخاتمة إلى أن يصبح مختبِراً مجاناً عبر صفحة «كن مختبراً»، واذكر أن التجربة مجانية"""
+                if product.get("app_store"):
+                    facts += f"""
+  • رابط التطبيق في متجر Google Play: {product['app_store']}"""
             name_rule = f"اسم المنتج {short_name(product)} يجب أن يظهر في العنوان"
         else:
             facts = "روابط منتجات DONIA LABS TECH:\n" + "\n".join(f"  • {n}: {u}" for n, u in PRODUCT_LINKS.items())
