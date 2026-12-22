@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كن مختبراً لتطبيقات DONIA LABS TECH</title>
+<meta name="claude:search" content="صفحة دعوة للمختبرين لتطبيقات أندرويد على Google Play: خطوات الانضمام الثلاث، بطاقة لكل تطبيق مع رابط الاختبار ورمز QR، قراءة صوتية وأوامر بالميكروفون. Become a tester landing page, dark navy with cyan and gold.">
+<meta name="description" content="انضم إلى مختبري تطبيقات DONIA LABS TECH على Google Play: رفيق ضيوف الرحمن، المعلم الذكي، DoniaNova. ثلاث خطوات بسيطة ومجانية.">
+<meta property="og:title" content="كن مختبراً لتطبيقات DONIA LABS TECH">
+<meta property="og:description" content="ساعدنا في إطلاق تطبيقاتنا على Google Play: انضم، جرّب، وأبقِ التطبيق 14 يوماً.">
+<meta property="og:image" content="https://donialabstech.online/images/donia-logo-720.webp">
+<meta property="og:url" content="https://donialabstech.online/testers/">
+<meta name="theme-color" content="#071226">
+<link rel="icon" href="../images/donia-logo-360.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050d1e;--bg2:#0a1830;--card:rgba(16,34,66,.72);--line:rgba(92,214,255,.18);
+  --cyan:#3fd6ff;--cyan2:#00a8e8;--gold:#f2c14e;--gold2:#d99a1e;--txt:#eaf3ff;--muted:#9fb3cf;
+  --ok:#3ddc97;--warn:#ffb84d;--r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Tajawal,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--txt);line-height:1.7;
+  background:radial-gradient(1200px 600px at 85% -10%,rgba(63,214,255,.16),transparent 60%),
+             radial-gradient(900px 500px at -10% 20%,rgba(242,193,78,.10),transparent 60%),
+             linear-gradient(180deg,var(--bg),var(--bg2) 60%,var(--bg));min-height:100vh}
+body[dir=ltr]{font-family:"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--cyan)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(5,13,30,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--txt);font-weight:800;letter-spacing:.5px}
+.brand img{width:42px;height:42px;border-radius:50%;box-shadow:0 0 18px rgba(63,214,255,.45)}
+.brand small{display:block;font-weight:500;font-size:.72rem;color:var(--gold)}
+.tools{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);padding:6px 11px;font:inherit;font-size:.85rem;cursor:pointer}
+.lang button.on{background:linear-gradient(135deg,var(--cyan2),var(--cyan));color:#02101f;font-weight:700}
+.ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(63,214,255,.07);color:var(--txt);
+  display:grid;place-items:center;cursor:pointer;font-size:1.1rem;transition:.2s}
+.ib:hover{border-color:var(--cyan);box-shadow:0 0 14px rgba(63,214,255,.4)}
+.ib.live{background:var(--gold);color:#1b1200;border-color:var(--gold);animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,193,78,.7)}100%{box-shadow:0 0 0 14px rgba(242,193,78,0)}}
+/* hero */
+.hero{padding:56px 0 30px;display:grid;grid-template-columns:1.4fr .8fr;gap:30px;align-items:center}
+.kicker{display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid rgba(242,193,78,.45);color:var(--gold);font-size:.85rem}
+h1{font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.25;margin:14px 0 10px}
+h1 span{background:linear-gradient(90deg,var(--cyan),#9be9ff 45%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:1.08rem;max-width:56ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:14px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;border:0;transition:.2s}
+.btn.main{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1b1200;box-shadow:0 8px 26px rgba(242,193,78,.28)}
+.btn.main:hover{transform:translateY(-2px)}
+.btn.ghost{background:rgba(63,214,255,.08);color:var(--txt);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--cyan)}
+.btn.sm{padding:9px 14px;font-size:.92rem;border-radius:12px}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.qrbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;text-align:center}
+.qr{background:#fff;border-radius:12px;padding:8px;width:180px;height:180px;margin:0 auto}
+.qr img,.qr canvas{width:100%!important;height:100%!important;display:block}
+.qrbox p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.stat{padding:10px 14px;border-radius:14px;background:rgba(63,214,255,.06);border:1px solid var(--line)}
+.stat b{color:var(--gold);font-size:1.2rem;display:block}
+.stat span{color:var(--muted);font-size:.85rem}
+/* sections */
+section{padding:26px 0}
+h2{font-size:1.55rem;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 18px 18px;transition:.25s}
+.step.done{border-color:rgba(61,220,151,.55);box-shadow:0 0 0 1px rgba(61,220,151,.25) inset}
+.num{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:1.2rem;
+  background:linear-gradient(135deg,var(--cyan2),var(--cyan));color:#02101f;box-shadow:0 0 16px rgba(63,214,255,.45)}
+.step h3{margin:12px 0 6px;font-size:1.12rem}
+.step p{margin:0 0 12px;color:var(--muted);font-size:.96rem}
+.tip{font-size:.86rem;color:#cfe6ff;background:rgba(242,193,78,.08);border-inline-start:3px solid var(--gold);padding:8px 10px;border-radius:8px;margin:0 0 12px}
+.check{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted);cursor:pointer;user-select:none}
+.check input{width:18px;height:18px;accent-color:var(--ok)}
+.progress{height:8px;background:rgba(255,255,255,.07);border-radius:9px;overflow:hidden;margin:6px 0 20px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--ok));transition:width .4s}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:90px;transition:.25s}
+.app.flash{box-shadow:0 0 0 2px var(--gold),0 0 30px rgba(242,193,78,.35)}
+.apphead{display:flex;gap:12px;align-items:center}
+.apphead img{width:58px;height:58px;border-radius:14px;background:#fff;object-fit:cover}
+.apphead h3{margin:0;font-size:1.05rem;line-height:1.35}
+.badge{display:inline-block;font-size:.76rem;padding:2px 9px;border-radius:999px;margin-top:4px}
+.badge.open{background:rgba(61,220,151,.14);color:var(--ok);border:1px solid rgba(61,220,151,.4)}
+.badge.review{background:rgba(255,184,77,.12);color:var(--warn);border:1px solid rgba(255,184,77,.4)}
+.app p{margin:0;color:var(--muted);font-size:.93rem}
+.bonus{font-size:.85rem;color:var(--gold)}
+.appbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.miniqr{display:none;background:#fff;border-radius:10px;padding:6px;width:150px;height:150px;margin:4px auto 0}
+.miniqr.show{display:block}
+.miniqr img,.miniqr canvas{width:100%!important;height:100%!important;display:block}
+.note{font-size:.84rem;color:var(--warn)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"＋";color:var(--cyan);margin-inline-end:8px}
+details[open] summary::before{content:"－"}
+details p,details li{color:var(--muted);font-size:.95rem}
+.voicebar{position:fixed;inset-inline:0;bottom:16px;margin:auto;width:min(560px,92vw);z-index:30;background:rgba(10,24,48,.95);
+  border:1px solid var(--cyan);border-radius:16px;padding:12px 16px;display:none;gap:10px;align-items:center;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.voicebar.show{display:flex}
+.voicebar .t{flex:1;font-size:.93rem}
+.voicebar small{display:block;color:var(--muted);font-size:.78rem}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 40px;color:var(--muted);font-size:.88rem;text-align:center}
+footer a{color:var(--gold);text-decoration:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:34px}.steps,.apps{grid-template-columns:1fr}.qrbox{max-width:260px}}
+@media (max-width:420px){.brand span{display:none}.lang button{padding:6px 8px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../" aria-label="DONIA LABS TECH">
+      <img src="../images/donia-logo-360.webp" alt="DONIA LABS TECH">
+      <span>DONIA LABS TECH<small data-i="lab"></small></span>
+    </a>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-l="ar">ع</button><button data-l="fr">FR</button><button data-l="en">EN</button>
+      </div>
+      <button class="ib" id="speakBtn" data-it="readTitle" aria-label="">🔊</button>
+      <button class="ib" id="micBtn" data-it="micTitle" aria-label="">🎤</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <span class="kicker" data-i="kicker"></span>
+      <h1 data-i="h1" data-html="1"></h1>
+      <p class="lead" data-i="lead"></p>
+      <div class="cta">
+        <a class="btn main js-group" target="_blank" rel="noopener"><span data-i="joinGroup"></span> ↗</a>
+        <a class="btn ghost" href="#steps" data-i="howBtn"></a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>3</b><span data-i="st1"></span></div>
+        <div class="stat"><b>14</b><span data-i="st2"></span></div>
+        <div class="stat"><b>0 DA</b><span data-i="st3"></span></div>
+      </div>
+    </div>
+    <div class="qrbox">
+      <div class="qr" id="qrPage"></div>
+      <p data-i="qrPage"></p>
+      <button class="btn ghost sm" id="shareBtn" style="margin-top:10px" data-i="share"></button>
+    </div>
+  </div>
+
+  <section id="steps">
+    <h2 data-i="stepsH"></h2>
+    <p class="sub" data-i="stepsSub"></p>
+    <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+    <div class="steps">
+      <article class="step" id="s1">
+        <div class="num">1</div>
+        <h3 data-i="s1h"></h3>
+        <p data-i="s1p"></p>
+        <p class="tip" data-i="s1tip"></p>
+        <div class="appbtns" style="margin-bottom:12px">
+          <a class="btn main sm js-group" target="_blank" rel="noopener"><span data-i="joinGroup"></span> ↗</a>
+          <button class="btn ghost sm" data-qr="g" data-i="showQr"></button>
+        </div>
+        <div class="miniqr" id="qr-g"></div>
+        <label class="check"><input type="checkbox" data-step="1"><span data-i="did1"></span></label>
+      </article>
+      <article class="step" id="s2">
+        <div class="num">2</div>
+        <h3 data-i="s2h"></h3>
+        <p data-i="s2p"></p>
+        <p class="tip" data-i="s2tip"></p>
+        <a class="btn ghost sm" href="#apps" data-i="toApps" style="margin-bottom:12px"></a>
+        <label class="check"><input type="checkbox" data-step="2"><span data-i="did2"></span></label>
+      </article>
+      <article class="step" id="s3">
+        <div class="num">3</div>
+        <h3 data-i="s3h"></h3>
+        <p data-i="s3p"></p>
+        <p class="tip" data-i="s3tip"></p>
+        <label class="check"><input type="checkbox" data-step="3"><span data-i="did3"></span></label>
+      </article>
+    </div>
+  </section>
+
+  <section id="apps">
+    <h2 data-i="appsH"></h2>
+    <p class="sub" data-i="appsSub"></p>
+    <div class="apps" id="appList"></div>
+  </section>
+
+  <section id="faq">
+    <h2 data-i="faqH"></h2>
+    <div id="faqList"></div>
+  </section>
+
+  <section id="contact">
+    <h2 data-i="contactH"></h2>
+    <p class="sub" data-i="contactP"></p>
+    <a class="btn ghost js-mail" data-i="mailBtn"></a>
+  </section>
+</main>
+
+<div class="voicebar" id="voicebar" role="status" aria-live="polite">
+  <span>🎤</span><div class="t"><span id="vText"></span><small id="vHint"></small></div>
+  <button class="ib" id="vClose" aria-label="close">✕</button>
+</div>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> <a href="../">DONIA LABS TECH</a> · <span data-i="foot"></span></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const CFG = {"pageUrl": "https://donialabstech.online/testers/", "groupUrl": "https://groups.google.com/g/donia-testers", "groupEmail": "donia-testers@googlegroups.com", "contactEmail": "contact@donialabstech.online", "apps": [{"id": "teacher", "status": "open", "icon": "data:image/webp;base64,UklGRkQFAABXRUJQVlA4IDgFAACQGgCdASpQAFAAPm0ukkakIqyrK5jqgZANiWwArDM9vqSJ64/kv6Z+luSuRFDU8RzqAeYD9dP2q93n+zfrN7k/QA/rH+H6x70D/2A9M/9qvgr/bv9zvZ4//B3qaYOaJ5MPqr0W985OYj/p4VR0lFhq0++iqHzK+8z1cwKZHoeR2Y6315matZDaUuNOBYzIepEeHNGprFz2gtznI7pTB+cS9QXwpBoL6f5r+rYysHDIaM0ZIXIKenp2isL3ieZRqqolhG+UFQtdMdXwvXSzRf4J+bmReqa0FybV2GX7gAD+/reaIA/f679qXuTkU+ogiIQuys85T6/6d9JZEnTAbs/Zghhkanweb7ZDrnFTY3CDY2SG2/f/0Nb6m810Y4q9PtO9RlHxOZWBOWSbDKqzl16sewHyCmH9QLPBgFtSZB7mZS323lF/tD0wTSh7EM3FlICLC+rULBoQ9XQ+QUYSN0CHAMaowzNFvh5jKHYznqjZo+BX12m6vutNxz5gNzVkaItMVvI5hLBl49bKcspv/INff5+KX8aD1+uCCYv/Q6mt11xL+eGnvwhWU9KqT6ecoFlz/CYRD6UM2G+1xv9xbA+0k6p9jV0oun7Otw4ws6b6mBbQl2gcngoQmuDyShq1eqHoh5b8CrMgveEW1bxXywEcI1w9AoebKuYeODNbflH1ET8/5WKcsJuTt1fMc+pKtxM+x+kz/HI34H0Vdx9sSNENQVAbfw7f+Lfeq39+45BiG0xzjSbmrzcMBNKtD/QjGFx+bVM2AvBK+6aGHrN9rBw+kTllkXRt6gz4TaBet8562Q/h63HBgrqA2kj6u3rkmCofY5cP+nbPPhDa9ot6n7ImdNr73/9K+3bq5xgn3CR/0+qjWIUac2X+17sH6Qpq7Uv8Ep0FH/zGaVv0HPdWQ0qZvsi1+B19U57JqjIhWC1p5qi1t7cvEczpsUbRXvQ9TnE9qnCGdBWrXktCJVeSCRexbP7CZMCROQFNxZv4YaFbTV+/7+WIaS2sJovHMRDfASu86eN0nRf8uA9mniStJqel5uU1dQxH+KSnYY90IaLQA3MFeqUCHvIpNqjMRARsd1ngka/uBh38+hWzFq8KD07rJsDon+Z97EF8ts7aqcZ4ws7p6JY2YlLQyeZsetYNW5CUHNkKt8Ek0eTEjt8xFRfCS+q8g4XH7FT41yVabLSaNhGDzSdVH6KWoz2fjd90705489mgyftcTQYGx/o72EC2DsBf+q/73GpZjJW2TySh3U2hN67d9jm61P3L4irbE8M5BRZeKwQ3SQFdQcSzHpyd7H4uCNq16G/ZKWDpAWDkDMq2bV6jX0NAfjM+cE7GWhIoqraf6J5itAaabas3zz5/bb5IHyLNnQBjZItd+ai4m69FAZQerhn/ByOwfgteH0/N7JgCzm0al6SLTmaBpIyW1pC/hh3jW+RF+oxij/cSLu5CxKtWRWJ8oM7IUjZ+dHi9/xp//6XJfCd5IRYEFupWVwSTmjx8EnPmyVyClNoNM6mfGCGYMKrHnWmP6xWLjpGRj6mDXlnPQM8PYCYI5wMOLNsabCpVZBe0v3llUZntuUqy+Wyp3zI3XzMSiw7qVQGM1XQ7/weJjdY98UI8oAB9H+1n/x8oe99e2uQGlJMzEMHxXKEjfJ6NdZaqbXz9hqa1dUFaM4NewweLwF+1PY6r+D6oe8nSrCWfltSRlPSGPzk4c5yFC1Ud++9ZMToYYMlVzWy+pUcXBmrD+LzOeQsWHJhDxocCzRs3E13GsvNV5HISKpJd9PAA", "pkg": "online.donialabstech.teacher", "name": {"ar": "المعلم الذكي – DONIA", "fr": "Smart Teacher – DONIA", "en": "Smart Teacher – DONIA"}, "desc": {"ar": "مساعد الأستاذ الذكي: التحضير، الغيابات، التصحيح بالذكاء الاصطناعي.", "fr": "L'assistant intelligent de l'enseignant : préparation, absences, correction par IA.", "en": "The teacher's smart assistant: lesson prep, attendance, AI grading."}, "bonus": {"ar": "هدية: ترخيص مجاني للموسم 2026/2027 لمن يكمل 14 يوماً.", "fr": "Cadeau : licence gratuite 2026/2027 pour qui termine les 14 jours.", "en": "Gift: free 2026/2027 licence for testers who complete the 14 days."}, "join": "https://play.google.com/apps/testing/online.donialabstech.teacher", "store": "https://play.google.com/store/apps/details?id=online.donialabstech.teacher"}, {"id": "rafeeq", "status": "review", "icon": "data:image/webp;base64,UklGRiYFAABXRUJQVlA4IBoFAABQFwCdASpQAFAAPm0wkkakIyGhKlgMsIANiWgAvyfX8CXpSTW+UcN9Rn593iPmI/Zv1kvST/s/Sz6h70AOlS/cj01buhre/lsgr/VeVfeDtbf2HeROK/0T/SerfMUVgTNfHR9WewT+sfW4acK6bllPvF1HcUMx26LN6xpNVPPmND8JsEpHuvI2sKlyhKlXmdMRrRWT2iAGnBIxdjxQI3gU9JtbFdwWYD4b/TPt9P/j67KR8z8B2e8rUGsBfuI50x1E2AAA/v3YehzJXzB/FRj+zTJhxJztMCC+fvsfS6rKheHu04zDldP+Fz4ApJtV2WEO28SsnmX6Ol89RYVH75r2eb+A3tPXBJkyQ3RufqrlEO1vZxzKbvGajYX8fa59mQHQijuK8s+hS9LYPojYKZgKYVVWfDcvJrZDGLGK7XMe6VpbpTyG7dCOiyACG35szkAIGXi+/0+h/idsh932HJd4rcXxdmoN6mMOd3yNlE6ESRdnbdYxwvqtytwCuUflWgAXt87+X82DK/Fp2GKO7XGGiOt/Ccngf8zrw1A3kb/t5Dl7ZCqkue+75TSiv4MQ3Z4QMP1UKbQwwtuJpWHX5haRGWIkj7RW14yzbz2cWNPDy0k1+6mu8N+AcBzqjwB013ZfAJO3hATt2mAZz676zpr/qEbkhLBOpcynTZliBgMUEr/wqOJ0iys4TNjGB5nJOOSR4EUWLgfXAQF/DwxpSDbbXEwJcuJPtl9oq060s6sD0R5vM5cZs33zMU05w0s1T2a2tuta4SlkFyciyosjZJtbM+lnE24g9UO2sFVfk86VLk0TcBNu3UZWYTzah327W33so3M1eA+tjWcmD5FK0dT3/DZxhXnBiw6UVUoMzGd3RXAJMICNeEMBssk5NTpuxl4jUhAigZPmECE6PsrpQP9K2+pxvX34j4q7qE7/K51CCpzZI0sUkcgxSxg6RUidguXi6uQf+WVerCfVwx4poTrrWmcD4vPhgGWQkuTQVD61rVz9BIKl9wmo9HqUNNfdqPFQIybCnTGazz7pg7n1Ol/yTwP9jh3+S3Mnzrjl+je7v23X1eqxaWHTjPRBJfeysrRKgv9RRzfhc7wdxXwHuhA/b4Ma7y6bWbVcLFn3X5SrAtC6HsgRsTVcJYj+DJ5BB30adJV7yLqMh4ScTt9mT9dKMJkZ87wc1/HXBsyztzsK9uptyrTKP9ixFX7FqJnO1hZ2GDLmr6eEXpXUSf/I24dac+0ZTPpKM1rgg1gGWI3v63+8dIvxI7E2XwlF4krHYNEUK4S8VvC1OxocqdAFl7BkzoMvzil+hI4czgjO1nEXZUAZtbD6llULaqeTNHW+rRFxLzc9JATjRBwawPHCOI/ga8+oRQ+xUUIwMxpQWfdrKP9hNQu5A9Wyu9vCdyWi03sYdvGOdjxdhhxGPtBXP+ghLtuUab4zwjzuqzUkoQNNtYuziJwcm7HipFnrZXsZN4tq0Vcvg13bLmtRomh+3yTptEc3NTpn5p0xpYuABKxumoR8KRDs4xpeS1uCJybp1+ZuJHHHKCirc2efGQxBp3hJl77/WChkfwRil9KS1SqXUer8W6FALW1QdlIEP+evjTCtMzM5azbqvkJkREPiavTaUYwmbLJHiy3CyG1ZbjaBfwxCHp5sWz5pLW7zdonhibqto6MuXO92jXdyfwoTvyfxq1bn9qicRQ6UWcAqyTHrYgRsjnlyWaISlaUMiQjCBFh3khzDGCXg/wAA", "pkg": "online.donialabstech.rafeeq", "name": {"ar": "رفيق ضيوف الرحمن", "fr": "Rafeeq – Compagnon du pèlerin", "en": "Rafeeq – Pilgrim Companion"}, "desc": {"ar": "رفيق المعتمر والحاج: عدّاد الطواف والسعي، الأدعية، وبطاقة الحاج. مجاني وبلا إعلانات.", "fr": "Pour la Omra et le Hajj : compteur de tawaf et sa'i, invocations, carte du pèlerin. Gratuit, sans pub.", "en": "For Umrah and Hajj: tawaf and sa'i counter, duas, pilgrim card. Free, no ads."}, "bonus": null, "join": "https://play.google.com/apps/testing/online.donialabstech.rafeeq", "store": "https://play.google.com/store/apps/details?id=online.donialabstech.rafeeq"}, {"id": "donianova", "status": "review", "icon": "data:image/webp;base64,UklGRqYDAABXRUJQVlA4IJoDAAAwFwCdASpQAFAAPm0skkakIiGhK5qqgIANiWMAuY92GRgmPu7eTnlfPA3wD+Kb8p/xJfVkAv5r3LvGFzSDhwklwayP9Uy145Cvc+0y8Q9yaWISTwz6FCTLT1tk5byCOV2HO78AnWueq9S8kJkr/aFV1Av56R5cjyNQicDiXsxTLjqeDdA1gbkUVWI/S7mpmOh2FAnvvzhBI8AaQS4886TfIXi9e1rZGfK2bfvUsiYJEj/0pHTPr/++Iew9qRc8Ihv/gAD+/s1LqUi67gphYfI5opEZvxqsaRMfYN9uFOR/POYgtQgeWnUUV/Ur05N9NsGWwwl2RJJgyvjixV6WL9krM7DaBKl3knP+6/+x7JQmzkfM9XuHqQP5WRLi1zPTNCf7CsA2hZw91MIPk8WGRep2Ptye4p/IpVpaLRVxKY9kCnVUM9T8Wevrif5Gn9a3uXGL4bahuHeeIlpuQ2qlr/5QUTpy18vhei2rwW/NwlPSzvvpuyCWHwwPdncISY1Ad5l8Sjx/WfbC3/7pCYwGzn2KnyI+e/5EdQAGXm53LAf6GD4wsHWt66Y7MX0YfA+qQldzIRs0DpcDu5drnXTnh/hGb/B3fKITqRvZ7uDevDSphH4125c6IsBQdW+IL4ws6PDrx2PWw+87C5j16AcYb5G7+c4UequxiPMDUtiMdgbYaGo6Yw9dxvkwZemN27DKqQGhxM2OPSAs3d2a2+IVmxOx+Ze2rkPeiOUYnP44rZ7LStCEl566QLnAzk+1FW7zO898/B0NG/3fPxSaUxmehOnWVAd/PW9r8M91Tr5uiW2fsR3cs3trf+qYM9tkdOUPHrrcOWHse8YGEk3o16ToGtF9XjsBaarjMTTAK9YEAjP7EdH/Nsz0W9djHexo5ilptCka73Rd0Yn5PLjzPhO+BXwqFtFHCyfArmNGKNiDz0Yu/vAjanRAsef3ycfy4Sl4oxk9cjYzgBRrvdtkcGjFtNeRZ/Tk+FTcEwRDgsJ7BD8gPVIy1cqHgjYsW7JsbLjhrt7UW+ntBvdlAHfQnqMo/ht6Vw9Hz/Sol0kEOvxYHLAMTnWdBvgQy5PmN22qksdbRDlDDPAKtDkoqfR86spi3IJACFwZ0mXGCZpFT36nvRjy/PZTa0fzQaG9tGTN2CGcT7RP3pgqoPeN+QH/WZ1HNhkJTFE1EYqJK+aQEs2qNw2qqy4bLMi3WXDAa7dIeLb6yJqyYI6GlSkQAAAA", "pkg": "online.donialabstech.donianova", "name": {"ar": "DoniaNova: عروض التقنية", "fr": "DoniaNova : bons plans tech", "en": "DoniaNova: Tech Deals"}, "desc": {"ar": "أفضل عروض التقنية ومقارنات وأدلة شراء بالعربية والفرنسية والإنجليزية.", "fr": "Les meilleurs bons plans tech, comparatifs et guides d'achat.", "en": "The best tech deals, comparisons and buying guides."}, "bonus": null, "join": "https://play.google.com/apps/testing/online.donialabstech.donianova", "store": "https://play.google.com/store/apps/details?id=online.donialabstech.donianova"}]};
+function qr(el,text,size){el.innerHTML="";try{new QRCode(el,{text:text,width:size,height:size,colorDark:"#050d1e",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M})}catch(e){el.innerHTML='<a href="'+text+'" style="font-size:12px;word-break:break-all;color:#050d1e">'+text+'</a>'}}
+
+const T = {
+ar:{lab:"مختبر الأفكار الذكية",kicker:"دعوة مفتوحة للمختبرين",
+ h1:"كن مختبراً<br><span>لتطبيقات DONIA</span>",
+ lead:"نحتاج مساعدتك لإطلاق تطبيقاتنا الجزائرية على Google Play. Google يشترط 12 مختبراً على الأقل يُبقون التطبيق 14 يوماً. انضمامك مجاني ويأخذ دقيقتين.",
+ joinGroup:"انضم إلى مجموعة المختبرين",howBtn:"كيف أشارك؟",st1:"خطوات بسيطة",st2:"يوماً من التجربة",st3:"مجاني تماماً",
+ qrPage:"امسح الرمز لفتح الصفحة على هاتفك",share:"مشاركة الصفحة",
+ stepsH:"ثلاث خطوات فقط",stepsSub:"علّم كل خطوة بعد إنهائها، ونحفظ تقدمك على جهازك.",
+ s1h:"انضم إلى مجموعة DONIA Testers",
+ s1p:"افتح صفحة المجموعة واضغط «الانضمام إلى المجموعة». بهذا تصبح ضمن قائمة المختبرين تلقائياً.",
+ s1tip:"مهم: انضم بنفس حساب Gmail المفتوح في متجر Play على هاتفك. لتعرفه: افتح متجر Play واضغط صورتك أعلى الشاشة.",
+ s2h:"اضغط «أصبح مختبِراً»",
+ s2p:"افتح رابط الاختبار لكل تطبيق تريد تجربته، ثم اضغط زر «أصبح مختبِراً» (Become a tester).",
+ s2tip:"إن ظهر لك «التطبيق غير متاح» فتأكد من الحساب، أو انتظر بضع دقائق بعد الانضمام للمجموعة.",
+ s3h:"ثبّت التطبيق وأبقِه 14 يوماً",
+ s3p:"نزّل التطبيق من متجر Play، وافتحه من حين لآخر، ولا تحذفه قبل 14 يوماً.",
+ s3tip:"ملاحظاتك تهمنا: اكتب لنا ما أعجبك وما يحتاج تحسيناً.",
+ did1:"انضممت إلى المجموعة",did2:"ضغطت «أصبح مختبِراً»",did3:"ثبّتت التطبيق",
+ showQr:"رمز QR",hideQr:"إخفاء الرمز",toApps:"إلى روابط التطبيقات ↓",
+ appsH:"التطبيقات المفتوحة للاختبار",appsSub:"من الحاسوب؟ اضغط «رمز QR» وامسحه بهاتفك.",
+ open:"الاختبار مفتوح",review:"قريباً: ينتظر موافقة Google",
+ joinLink:"1. رابط الاختبار",install:"2. التنزيل من Play",
+ reviewNote:"الرابط يعمل بعد موافقة Google على الاختبار. انضم للمجموعة الآن لتكون جاهزاً.",
+ faqH:"مشاكل شائعة وحلولها",contactH:"تحتاج مساعدة؟",
+ contactP:"راسلنا ونرد عليك في أقرب وقت. اذكر اسم التطبيق وبريد Gmail الذي انضممت به.",
+ mailBtn:"راسلنا عبر البريد",foot:"حلول رقمية جزائرية مبتكرة",
+ readTitle:"اقرأ الخطوات بصوت عالٍ",micTitle:"تحدث مع الصفحة",
+ vListen:"أستمع… قل مثلاً: «انضم»، «رفيق»، «المعلم»، «نوفا»، «اقرأ»، «مساعدة»",
+ vNoMic:"المتصفح لا يدعم الميكروفون. جرّب Chrome على الهاتف أو الحاسوب.",
+ vNoVoice:"لا يوجد صوت عربي في هذا الجهاز. جرّب Chrome أو Edge، أو غيّر اللغة.",
+ vUnknown:"لم أفهم. قل: انضم، رفيق، المعلم، نوفا، اقرأ، أو مساعدة.",
+ shareText:"ساعدنا في إطلاق تطبيقات DONIA على Google Play: كن مختبراً مجاناً",copied:"نُسخ الرابط",
+ read:["كن مختبراً لتطبيقات DONIA.","الخطوة الأولى: انضم إلى مجموعة DONIA Testers بنفس حساب جيميل المفتوح في متجر بلاي على هاتفك.","الخطوة الثانية: افتح رابط الاختبار لكل تطبيق، واضغط زر أصبح مختبراً.","الخطوة الثالثة: نزّل التطبيق من متجر بلاي، وأبقه مثبتاً أربعة عشر يوماً.","شكراً لمساعدتك."],
+ faq:[["يظهر لي «التطبيق غير متاح» أو لا أجد زر الاختبار","غالباً حساب Gmail في متجر Play مختلف عن الحساب الذي انضممت به للمجموعة. بدّل الحساب في متجر Play، أو انضم للمجموعة بالحساب الموجود على الهاتف. وإن كان التطبيق مكتوباً عليه «قريباً» فالرابط يعمل بعد موافقة Google."],
+      ["انضممت للمجموعة لكن الرابط لا يعمل","انتظر 10 إلى 30 دقيقة ثم أعد فتح الرابط. وتأكد أنك ضغطت «أصبح مختبِراً» ثم ثبّت التطبيق من زر متجر Play."],
+      ["هل يجب أن أدفع شيئاً؟","لا. الاختبار مجاني تماماً، ولا نطلب منك أي بيانات بنكية."],
+      ["من يرى بريدي الإلكتروني؟","قائمة أعضاء المجموعة لا يراها إلا مدير المختبر. لا تصلك رسائل مزعجة، والمجموعة لا يُنشر فيها إلا المدير."],
+      ["كيف أخرج من الاختبار؟","من نفس رابط الاختبار اضغط «مغادرة البرنامج»، أو غادر المجموعة. نرجو البقاء 14 يوماً لأن Google يحسبها."]]},
+fr:{lab:"Laboratoire des idées intelligentes",kicker:"Appel aux testeurs",
+ h1:"Devenez testeur<br><span>des apps DONIA</span>",
+ lead:"Aidez-nous à lancer nos applications algériennes sur Google Play. Google exige au moins 12 testeurs qui gardent l'app 14 jours. C'est gratuit et ça prend deux minutes.",
+ joinGroup:"Rejoindre le groupe des testeurs",howBtn:"Comment participer ?",st1:"étapes simples",st2:"jours de test",st3:"totalement gratuit",
+ qrPage:"Scannez pour ouvrir la page sur votre téléphone",share:"Partager la page",
+ stepsH:"Seulement trois étapes",stepsSub:"Cochez chaque étape terminée ; votre progression reste sur votre appareil.",
+ s1h:"Rejoignez le groupe DONIA Testers",
+ s1p:"Ouvrez la page du groupe et appuyez sur « Rejoindre le groupe ». Vous êtes alors automatiquement sur la liste des testeurs.",
+ s1tip:"Important : utilisez le même compte Gmail que celui du Play Store sur votre téléphone (appuyez sur votre photo en haut du Play Store pour le voir).",
+ s2h:"Appuyez sur « Devenir testeur »",
+ s2p:"Ouvrez le lien de test de chaque application, puis appuyez sur « Devenir testeur ».",
+ s2tip:"Si « application non disponible » s'affiche, vérifiez le compte ou attendez quelques minutes après avoir rejoint le groupe.",
+ s3h:"Installez et gardez l'app 14 jours",
+ s3p:"Téléchargez l'app depuis le Play Store, ouvrez-la de temps en temps et ne la supprimez pas avant 14 jours.",
+ s3tip:"Vos remarques comptent : dites-nous ce qui vous plaît et ce qu'il faut améliorer.",
+ did1:"J'ai rejoint le groupe",did2:"J'ai appuyé sur « Devenir testeur »",did3:"J'ai installé l'app",
+ showQr:"Code QR",hideQr:"Masquer le code",toApps:"Vers les liens des apps ↓",
+ appsH:"Applications ouvertes au test",appsSub:"Sur ordinateur ? Appuyez sur « Code QR » et scannez avec votre téléphone.",
+ open:"Test ouvert",review:"Bientôt : en attente de Google",
+ joinLink:"1. Lien de test",install:"2. Télécharger sur Play",
+ reviewNote:"Le lien fonctionne après l'approbation de Google. Rejoignez le groupe dès maintenant.",
+ faqH:"Problèmes fréquents",contactH:"Besoin d'aide ?",
+ contactP:"Écrivez-nous en indiquant le nom de l'app et le Gmail utilisé.",
+ mailBtn:"Nous écrire",foot:"Solutions numériques algériennes innovantes",
+ readTitle:"Lire les étapes à voix haute",micTitle:"Parler à la page",
+ vListen:"J'écoute… dites : « rejoindre », « Rafeeq », « enseignant », « Nova », « lire », « aide »",
+ vNoMic:"Ce navigateur ne gère pas le micro. Essayez Chrome.",
+ vNoVoice:"Aucune voix française sur cet appareil. Essayez Chrome ou Edge.",
+ vUnknown:"Je n'ai pas compris. Dites : rejoindre, Rafeeq, enseignant, Nova, lire ou aide.",
+ shareText:"Aidez à lancer les apps DONIA sur Google Play : devenez testeur gratuitement",copied:"Lien copié",
+ read:["Devenez testeur des applications DONIA.","Étape un : rejoignez le groupe DONIA Testers avec le même compte Gmail que votre Play Store.","Étape deux : ouvrez le lien de test de chaque application et appuyez sur Devenir testeur.","Étape trois : installez l'application et gardez-la quatorze jours.","Merci pour votre aide."],
+ faq:[["« Application non disponible » ou pas de bouton de test","Le compte du Play Store est souvent différent de celui du groupe. Changez de compte dans le Play Store ou rejoignez le groupe avec le compte du téléphone. Si l'app indique « Bientôt », le lien fonctionnera après l'approbation de Google."],
+      ["J'ai rejoint le groupe mais le lien ne marche pas","Attendez 10 à 30 minutes puis rouvrez le lien. Vérifiez que vous avez appuyé sur « Devenir testeur »."],
+      ["Dois-je payer ?","Non. Le test est entièrement gratuit, aucune donnée bancaire n'est demandée."],
+      ["Qui voit mon e-mail ?","Seul l'administrateur voit la liste des membres. Pas de spam : seul l'administrateur peut publier."],
+      ["Comment quitter le test ?","Depuis le lien de test, appuyez sur « Quitter le programme », ou quittez le groupe. Merci de rester 14 jours."]]},
+en:{lab:"Smart Ideas Lab",kicker:"Open call for testers",
+ h1:"Become a tester<br><span>for DONIA apps</span>",
+ lead:"Help us launch our Algerian apps on Google Play. Google requires at least 12 testers who keep the app for 14 days. It's free and takes two minutes.",
+ joinGroup:"Join the testers group",howBtn:"How do I take part?",st1:"simple steps",st2:"days of testing",st3:"completely free",
+ qrPage:"Scan to open this page on your phone",share:"Share this page",
+ stepsH:"Just three steps",stepsSub:"Tick each step when done; your progress stays on your device.",
+ s1h:"Join the DONIA Testers group",
+ s1p:"Open the group page and tap “Join group”. That puts you on the testers list automatically.",
+ s1tip:"Important: use the same Gmail account that is signed in to the Play Store on your phone (tap your photo at the top of the Play Store to check).",
+ s2h:"Tap “Become a tester”",
+ s2p:"Open the test link for each app you want to try, then tap “Become a tester”.",
+ s2tip:"If you see “app not available”, check the account, or wait a few minutes after joining the group.",
+ s3h:"Install and keep it 14 days",
+ s3p:"Download the app from the Play Store, open it now and then, and don't uninstall it before 14 days.",
+ s3tip:"Your feedback matters: tell us what you like and what needs work.",
+ did1:"I joined the group",did2:"I tapped “Become a tester”",did3:"I installed the app",
+ showQr:"QR code",hideQr:"Hide code",toApps:"Go to app links ↓",
+ appsH:"Apps open for testing",appsSub:"On a computer? Tap “QR code” and scan it with your phone.",
+ open:"Test open",review:"Soon: waiting for Google",
+ joinLink:"1. Test link",install:"2. Get it on Play",
+ reviewNote:"The link works once Google approves the test. Join the group now to be ready.",
+ faqH:"Common problems",contactH:"Need help?",
+ contactP:"Email us with the app name and the Gmail you joined with.",
+ mailBtn:"Email us",foot:"Innovative Algerian digital solutions",
+ readTitle:"Read the steps aloud",micTitle:"Talk to the page",
+ vListen:"Listening… say: “join”, “Rafeeq”, “teacher”, “Nova”, “read”, “help”",
+ vNoMic:"This browser doesn't support the microphone. Try Chrome.",
+ vNoVoice:"No English voice on this device. Try Chrome or Edge.",
+ vUnknown:"Sorry, I didn't get that. Say: join, Rafeeq, teacher, Nova, read or help.",
+ shareText:"Help launch DONIA apps on Google Play: become a free tester",copied:"Link copied",
+ read:["Become a tester for DONIA apps.","Step one: join the DONIA Testers group with the same Gmail account as your Play Store.","Step two: open each app's test link and tap Become a tester.","Step three: install the app and keep it for fourteen days.","Thank you for your help."],
+ faq:[["“App not available” or no test button","Usually the Play Store account differs from the one you joined the group with. Switch account in the Play Store, or join the group with the phone's account. If the app says “Soon”, the link works after Google approves it."],
+      ["I joined the group but the link doesn't work","Wait 10 to 30 minutes and reopen the link. Make sure you tapped “Become a tester”."],
+      ["Do I have to pay?","No. Testing is completely free and we never ask for bank details."],
+      ["Who sees my email?","Only the lab admin sees the member list. No spam: only the admin can post."],
+      ["How do I leave the test?","From the test link tap “Leave the program”, or leave the group. Please stay 14 days, Google counts them."]]}
+};
+const LOCALE={ar:"ar-SA",fr:"fr-FR",en:"en-US"};
+let L=localStorage.getItem("dt_lang")||(navigator.language||"ar").slice(0,2);
+if(!T[L])L="ar";
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+function renderApps(){
+  const t=T[L];
+  $("#appList").innerHTML=CFG.apps.map(a=>`
+   <article class="app" id="app-${a.id}">
+     <div class="apphead"><img src="${a.icon}" alt="" loading="lazy">
+       <div><h3>${a.name[L]}</h3><span class="badge ${a.status}">${t[a.status]}</span></div></div>
+     <p>${a.desc[L]}</p>
+     ${a.bonus?`<div class="bonus">🎁 ${a.bonus[L]}</div>`:""}
+     ${a.status==="review"?`<div class="note">${t.reviewNote}</div>`:""}
+     <div class="appbtns">
+       <a class="btn main sm" href="${a.join}" target="_blank" rel="noopener">${t.joinLink} ↗</a>
+       <a class="btn ghost sm" href="${a.store}" target="_blank" rel="noopener">${t.install}</a>
+       <button class="btn ghost sm" data-qr="${a.id}">${t.showQr}</button>
+     </div>
+     <div class="miniqr" id="qr-${a.id}"></div>
+   </article>`).join("");
+  CFG.apps.forEach(a=>qr($("#qr-"+a.id),a.join,138));
+}
+function renderFaq(){
+  $("#faqList").innerHTML=T[L].faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+}
+function applyLang(){
+  const t=T[L];
+  document.documentElement.lang=L;
+  document.documentElement.dir=document.body.dir=(L==="ar"?"rtl":"ltr");
+  $$("[data-i]").forEach(el=>{const v=t[el.dataset.i];if(v===undefined)return;el.dataset.html?el.innerHTML=v:el.textContent=v});
+  $$("[data-it]").forEach(el=>{el.title=t[el.dataset.it];el.setAttribute("aria-label",t[el.dataset.it])});
+  $$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
+  document.title=t.h1.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim()+" | DONIA LABS TECH";
+  renderApps();renderFaq();
+  localStorage.setItem("dt_lang",L);
+}
+function setLang(l){if(T[l]){L=l;stopSpeak();applyLang()}}
+
+// static links + QR
+$$(".js-group").forEach(a=>a.href=CFG.groupUrl);
+$$(".js-mail").forEach(a=>a.href="mailto:"+CFG.contactEmail+"?subject="+encodeURIComponent("DONIA Testers"));
+qr($("#qrPage"),CFG.pageUrl,164);qr($("#qr-g"),CFG.groupUrl,138);
+$("#yr").textContent=new Date().getFullYear();
+
+// QR toggles (delegated)
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-qr]");if(!b)return;
+  const box=$("#qr-"+b.dataset.qr),on=!box.classList.contains("show");
+  box.classList.toggle("show",on);b.textContent=on?T[L].hideQr:T[L].showQr;
+});
+$$(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+// progress
+function loadProg(){
+  const st=JSON.parse(localStorage.getItem("dt_steps")||"{}");let n=0;
+  $$("[data-step]").forEach(c=>{c.checked=!!st[c.dataset.step];$("#s"+c.dataset.step).classList.toggle("done",c.checked);if(c.checked)n++});
+  $("#prog").style.width=(n/3*100)+"%";
+}
+$$("[data-step]").forEach(c=>c.onchange=()=>{
+  const st=JSON.parse(localStorage.getItem("dt_steps")||"{}");st[c.dataset.step]=c.checked;
+  localStorage.setItem("dt_steps",JSON.stringify(st));loadProg();
+});
+
+// share
+$("#shareBtn").onclick=async()=>{
+  const d={title:"DONIA Testers",text:T[L].shareText,url:CFG.pageUrl};
+  try{if(navigator.share){await navigator.share(d);return}}catch(e){return}
+  try{await navigator.clipboard.writeText(CFG.pageUrl);showBar(T[L].copied,"",2000)}catch(e){prompt("",CFG.pageUrl)}
+};
+
+// ---- voice: read aloud ----
+const synth=window.speechSynthesis;let speaking=false;
+function pickVoice(){
+  if(!synth)return null;const vs=synth.getVoices(),loc=LOCALE[L];
+  return vs.find(v=>v.lang===loc)||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(L))||null;
+}
+function stopSpeak(){if(synth)synth.cancel();speaking=false;$("#speakBtn").classList.remove("live")}
+function speak(lines){
+  if(!synth){showBar(T[L].vNoVoice,"",4000);return}
+  stopSpeak();const v=pickVoice();
+  if(!v&&synth.getVoices().length){showBar(T[L].vNoVoice,"",4500)}
+  speaking=true;$("#speakBtn").classList.add("live");
+  lines.forEach((txt,i)=>{const u=new SpeechSynthesisUtterance(txt);u.lang=LOCALE[L];if(v)u.voice=v;u.rate=.95;
+    if(i===lines.length-1)u.onend=()=>{speaking=false;$("#speakBtn").classList.remove("live")};synth.speak(u)});
+}
+if(synth)synth.onvoiceschanged=()=>{};
+$("#speakBtn").onclick=()=>speaking?stopSpeak():speak(T[L].read);
+
+// ---- voice: microphone commands ----
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false;
+function showBar(text,hint,ms){$("#vText").textContent=text;$("#vHint").textContent=hint||"";$("#voicebar").classList.add("show");
+  clearTimeout(showBar.t);if(ms)showBar.t=setTimeout(()=>$("#voicebar").classList.remove("show"),ms)}
+$("#vClose").onclick=()=>{$("#voicebar").classList.remove("show");if(rec&&listening)rec.stop()};
+function flash(id){const el=$("#"+id);if(!el)return;el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),2200)}
+function handle(said){
+  const s=said.toLowerCase();const has=(...w)=>w.some(x=>s.includes(x));
+  if(has("عربي","arabe","arabic"))return setLang("ar");
+  if(has("فرنس","français","francais","french"))return setLang("fr");
+  if(has("انجليز","إنجليز","anglais","english"))return setLang("en");
+  if(has("رفيق","rafeeq","rafik","rafiq","حج","عمر","pèlerin","pilgrim"))return flash("app-rafeeq");
+  if(has("معلم","أستاذ","استاذ","teacher","enseignant","prof"))return flash("app-teacher");
+  if(has("نوفا","nova","عروض","deal"))return flash("app-donianova");
+  if(has("اقرأ","اقرا","إقرأ","lire","lis","read"))return speak(T[L].read);
+  if(has("مساعد","مشكل","help","aide","problème","probleme"))return flash("faq");
+  if(has("خطو","étape","etape","step"))return flash("steps");
+  if(has("انضم","مجموع","rejoindre","groupe","join","group")){flash("s1");window.open(CFG.groupUrl,"_blank","noopener");return}
+  showBar(T[L].vUnknown,"«"+said+"»",4500);
+}
+$("#micBtn").onclick=()=>{
+  if(!SR){showBar(T[L].vNoMic,"",4500);return}
+  if(listening){rec.stop();return}
+  stopSpeak();rec=new SR();rec.lang=LOCALE[L];rec.interimResults=true;rec.maxAlternatives=1;
+  rec.onstart=()=>{listening=true;$("#micBtn").classList.add("live");showBar(T[L].vListen,"")};
+  rec.onresult=e=>{const r=e.results[e.results.length-1];$("#vHint").textContent="«"+r[0].transcript+"»";
+    if(r.isFinal){showBar("«"+r[0].transcript+"»","",2500);handle(r[0].transcript)}};
+  rec.onerror=e=>{showBar(e.error==="not-allowed"?T[L].vNoMic:T[L].vUnknown,"",4000)};
+  rec.onend=()=>{listening=false;$("#micBtn").classList.remove("live")};
+  try{rec.start()}catch(e){}
+};
+
+applyLang();loadProg();
+</script>
+</body>
+</html>
