@@ -980,7 +980,7 @@ let sayBtn=null,viaVoice=false,rec=null;
 const pickVoice=code=>{const vs=synth?synth.getVoices():[];return vs.find(v=>v.lang.toLowerCase().replace('_','-')===LOC[code].toLowerCase())||vs.find(v=>v.lang.toLowerCase().startsWith(code))};
 const stopSay=()=>{if(synth)synth.cancel();if(sayBtn){sayBtn.classList.remove('on');sayBtn.lastChild.textContent=t('ai.say')}sayBtn=null};
 /* read-aloud: speak words only (no emojis, links or symbols), in the reply's own language */
-const sayText=t=>String(t).replace(/https?:\/\/\S+/g,' ').replace(/\b(?:www\.)?[\w-]+(?:\.[\w-]+)*\.(?:com|online|org|net|app|dev|io|me|site)\b\S*/gi,' ').replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u{FE0F}\u{FE0E}\u{200D}\u{20E3}]/gu,'').replace(/[*_#`>|~•▪●◦«»“”]/g,' ').replace(/^\s*[-–—]\s+/gm,'').replace(/[ \t]+/g,' ').replace(/\s*\n\s*/g,'\n').trim();
+const sayText=t=>String(t).replace(/https?:\/\/\S+/g,' ').replace(/\b(?:www\.)?[\w-]+(?:\.[\w-]+)*\.(?:com|online|org|net|app|dev|io|me|site)\b\S*/gi,' ').replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u{FE0F}\u{FE0E}\u{200D}\u{20E3}]/gu,'').replace(/[*_#`>|~•▪●◦«»“”\u2190-\u21FF\u2300-\u23FF\u25A0-\u25FF\u2700-\u27BF\u00B7\u2039\u203A\u2023\u2026]/g,' ').replace(/^\s*[-–—]\s+/gm,'').replace(/[ \t]+/g,' ').replace(/\s*\n\s*/g,'\n').trim();
 const sayLang=t=>{const a=(t.match(/[\u0600-\u06FF]/g)||[]).length,l=(t.replace(/https?:\/\/\S+/g,'').match(/[A-Za-zÀ-ÿ]/g)||[]).length;if(a&&a>=l*0.5)return 'ar';return /[àâçéèêëîïôûùüÿœ]|\b(vous|nous|est|les|des|une|pour|avec|votre|vos|dans|rejoignez|bonjour)\b/i.test(t)?'fr':'en'};
 const speak=(text,btn)=>{
  if(!synth)return;
