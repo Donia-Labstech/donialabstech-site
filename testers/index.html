@@ -425,12 +425,14 @@ function pickVoice(){
   return vs.find(v=>v.lang===loc)||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(L))||null;
 }
 function stopSpeak(){if(synth)synth.cancel();speaking=false;$("#speakBtn").classList.remove("live")}
+/* read-aloud: words only, no emojis, links or symbols */
+const sayClean=t=>{let e;try{e=new RegExp('[\\p{Extended_Pictographic}\\u{1F1E6}-\\u{1F1FF}\\u{1F3FB}-\\u{1F3FF}\\u{FE0F}\\u{FE0E}\\u{200D}\\u{20E3}]','gu')}catch(_){e=/[\uD83C-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF\uFE0F\uFE0E\u200D\u20E3]/g}return String(t).replace(/https?:\/\/\S+/g,' ').replace(/\b(?:www\.)?[\w-]+(?:\.[\w-]+)*\.(?:com|online|org|net|app|dev|io|me|site)\b\S*/gi,' ').replace(e,'').replace(/[*_#`>|~•▪●◦«»“”]/g,' ').replace(/\s+/g,' ').trim()};
 function speak(lines){
   if(!synth){showBar(T[L].vNoVoice,"",4000);return}
   stopSpeak();const v=pickVoice();
   if(!v&&synth.getVoices().length){showBar(T[L].vNoVoice,"",4500)}
   speaking=true;$("#speakBtn").classList.add("live");
-  lines.forEach((txt,i)=>{const u=new SpeechSynthesisUtterance(txt);u.lang=LOCALE[L];if(v)u.voice=v;u.rate=.95;
+  lines.forEach((txt,i)=>{const u=new SpeechSynthesisUtterance(sayClean(txt));u.lang=LOCALE[L];if(v)u.voice=v;u.rate=.95;
     if(i===lines.length-1)u.onend=()=>{speaking=false;$("#speakBtn").classList.remove("live")};synth.speak(u)});
 }
 if(synth)synth.onvoiceschanged=()=>{};
