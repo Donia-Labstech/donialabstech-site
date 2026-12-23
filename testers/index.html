@@ -426,7 +426,7 @@ function pickVoice(){
 }
 function stopSpeak(){if(synth)synth.cancel();speaking=false;$("#speakBtn").classList.remove("live")}
 /* read-aloud: words only, no emojis, links or symbols */
-const sayClean=t=>{let e;try{e=new RegExp('[\\p{Extended_Pictographic}\\u{1F1E6}-\\u{1F1FF}\\u{1F3FB}-\\u{1F3FF}\\u{FE0F}\\u{FE0E}\\u{200D}\\u{20E3}]','gu')}catch(_){e=/[\uD83C-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF\uFE0F\uFE0E\u200D\u20E3]/g}return String(t).replace(/https?:\/\/\S+/g,' ').replace(/\b(?:www\.)?[\w-]+(?:\.[\w-]+)*\.(?:com|online|org|net|app|dev|io|me|site)\b\S*/gi,' ').replace(e,'').replace(/[*_#`>|~•▪●◦«»“”]/g,' ').replace(/\s+/g,' ').trim()};
+const sayClean=t=>{let e;try{e=new RegExp('[\\p{Extended_Pictographic}\\u{1F1E6}-\\u{1F1FF}\\u{1F3FB}-\\u{1F3FF}\\u{FE0F}\\u{FE0E}\\u{200D}\\u{20E3}]','gu')}catch(_){e=/[\uD83C-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF\uFE0F\uFE0E\u200D\u20E3]/g}return String(t).replace(/https?:\/\/\S+/g,' ').replace(/\b(?:www\.)?[\w-]+(?:\.[\w-]+)*\.(?:com|online|org|net|app|dev|io|me|site)\b\S*/gi,' ').replace(e,'').replace(/[*_#`>|~•▪●◦«»“”\u2190-\u21FF\u2300-\u23FF\u25A0-\u25FF\u2700-\u27BF\u00B7\u2039\u203A\u2023\u2026]/g,' ').replace(/\s+/g,' ').trim()};
 function speak(lines){
   if(!synth){showBar(T[L].vNoVoice,"",4000);return}
   stopSpeak();const v=pickVoice();
