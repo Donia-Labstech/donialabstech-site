@@ -948,6 +948,8 @@ const GROUP='https://groups.google.com/g/donia-testers',TESTERS='https://doniala
 const appsBlock=lg=>{const x=ATXT[lg];return [x.h,'',apps.filter(a=>a.st==='open'||a.st==='live').map(a=>`${AEMO[a.id]||'📱'} ${a.n[lg]||a.n.ar}: ${a.d[lg]||a.d.ar}${a.b&&a.b[lg]?' '+a.b[lg]:''}\n${a.st==='live'&&a.s?a.s:a.j}`).join('\n\n'),'',x.s,`1. ${x.s1}\n${GROUP}`,`2. ${x.s2}`,`3. ${x.s3}`,'',x.sp,`${x.m} ${TESTERS}`].join('\n')};
 const qLang=q=>/[\u0600-\u06FF]/.test(q)?'ar':(/[àâçéèêëîïôûùüÿœ]|\b(je|vous|est|les|des|une|pour|comment|quels?|bonjour|merci|application|rejoindre)\b/i.test(q)?'fr':'en');
 const LN={ar:'Arabic',fr:'French',en:'English'};
+/* questions about our Play apps / testing get the exact answer, never a model guess */
+const appsQ=q=>/google\s*play|play\s*store|متجر|بلاي|قوقل|جوجل|غوغل|اختبار|مختبرا|مختبِر|كن مختبر|أصبح مختبر|testeur|tester|testing|beta|\btests?\b|تطبيقاتكم|تطبيقاتك|تطبيقاتكم|vos applications|vos applis|your apps|your app|votre appli|télécharger l'appli|download the app/i.test(q);
 const sysFor=lg=>`You are the official assistant of DONIA LABS TECH (مختبر الأفكار الذكية), shown on donialabstech.online. Be precise, professional and warm, like a senior customer advisor at a global tech company.
 
 LANGUAGE: The visitor wrote in ${LN[lg]}. Reply ONLY in ${LN[lg]}. Keep product and app names exactly as written below.
@@ -1013,6 +1015,7 @@ document.getElementById('aiForm').addEventListener('submit',async e=>{
  const inp=document.getElementById('aiIn'),q=inp.value.trim();if(!q)return;
  inp.value='';add('me',q);hist.push({role:'user',content:q});const voiced=viaVoice;viaVoice=false;
  const w=add('bot','…');
+ if(appsQ(q)){const a=appsBlock(qLang(q));rich(w,a);hist.push({role:'assistant',content:a});const sb=addSay(w,a);if(voiced&&sb)speak(a,sb);msgs.scrollTop=msgs.scrollHeight;return}
  try{
   const r=await fetch(CHAT_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({max_tokens:900,system:sysFor(qLang(q)),messages:hist.slice(-10)}),signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined});
   if(!r.ok)throw 0;
