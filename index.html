@@ -332,7 +332,8 @@ footer a:hover{color:var(--gold2)}
 .m{max-width:85%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.6;white-space:pre-wrap}
 .m.bot{background:rgba(255,255,255,.06);justify-self:start}
 .m.me{background:var(--blue);color:#fff;justify-self:end}
-.m a{color:var(--gold2)}
+.m a{color:var(--gold2);word-break:break-all;text-decoration:underline}
+.m.bot{white-space:normal;text-align:start}.m.bot>div{min-height:1em}.m.bot>div.gap{height:.5em}.m.bot>.say{margin-top:6px}
 .chat form{border:0;border-top:1px solid var(--line2);border-radius:0;padding:12px;display:flex;gap:8px;background:none}
 .chat form input{min-height:46px}
 .chat form button{width:46px;height:46px;flex:none;border-radius:12px;border:0;background:var(--gold);color:#1b1404;cursor:pointer;display:grid;place-items:center}
@@ -937,17 +938,39 @@ setTimeout(novaShow,3500);
 /* AI chat */
 const chat=document.getElementById('chat'),aiBtn=document.getElementById('aiBtn'),msgs=document.getElementById('msgs');
 const hist=[];
-const SYS=`أنت المساعد الذكي الرسمي لـ DONIA LABS TECH (مختبر الأفكار الذكية)، مختبر رقمي يعمل عن بُعد بالكامل دون مقر فيزيائي، أسسه داود طوينة. أجب بإيجاز وبلغة الزائر (العربية أو الفرنسية أو الإنجليزية).
-الخدمات: تطوير المواقع والمنصات، حلول ووكلاء الذكاء الاصطناعي، التسويق الرقمي وإدارة حسابات التواصل، المونتاج الاحترافي.
-المنتجات الحية: ${products.map(p=>L(p.n)+': '+p.d.ar+' ('+p.u+')').join(' | ')}
-لا نعمل بباقات جاهزة: كل عرض يُصمَّم حسب المشروع بعد استشارة أولى مجانية. الدفع: CCP، بريدي موب، PayPal، تحويل بنكي.
-تطبيقاتنا على Google Play: ${apps.map(a=>L(a.n)+' ('+({open:'الاختبار مفتوح',review:'ينتظر موافقة Google',live:'متاح',soon:'قريباً'}[a.st]||'')+')').join(' | ')}. للانضمام إلى الاختبار مجاناً: donialabstech.online/testers/
-طريقة الانضمام للاختبار: 1) انضم إلى مجموعة DONIA Testers على Google Groups: https://groups.google.com/g/donia-testers بنفس حساب Gmail المفتوح في متجر Play على الهاتف. 2) افتح رابط اختبار التطبيق واضغط «أصبح مختبِراً» (Become a tester). 3) ثبّت التطبيق من متجر Play وأبقِه 14 يوماً. روابط الاختبار: ${apps.map(a=>L(a.n)+': '+a.j).join(' | ')}. إن لم يجد الزائر رسالة دعوة المجموعة فليبحث عنها في الرسائل غير المرغوب فيها (Spam). وإن ظهر له «التطبيق غير متاح» فليتأكد أن حساب متجر Play هو نفس حساب المجموعة، أو ينتظر بضع دقائق بعد الانضمام.
-التواصل: واتساب +213674661737، البريد contact@donialabstech.online. الاستشارة الأولى مجانية.
-متجر DONIANOVA على donianova.vercel.app: نوصلك لأفضل المنتجات. بوت دونيا على تيليغرام: t.me/donialabstech_bot.
-قد تُقرأ ردودك بصوت عالٍ، فاكتب جملاً قصيرة واضحة دون رموز تنسيق أو جداول.
-لا تخترع أسعاراً أو عملاء أو أرقاماً غير مذكورة هنا، وعند الشك وجّه الزائر إلى واتساب.`;
+/* site assistant knowledge: built from products/apps so it never goes stale */
+const AEMO={teacher:'🎓',rafeeq:'🕋',donianova:'🛍️',shield:'🛡️'};
+const ATXT={
+ ar:{h:'📱 تطبيقاتنا في اختبار مغلق مجاني على Google Play:',s:'طريقة الانضمام:',s1:'انضم إلى مجموعة DONIA Testers بنفس حساب Gmail المستعمل في متجر Play:',s2:'افتح رابط التطبيق ثم اضغط «أصبح مختبِراً».',s3:'ثبّت التطبيق من متجر Play واتركه مثبّتاً 14 يوماً.',sp:'إن لم تجد دعوة المجموعة فابحث في الرسائل غير المرغوب فيها (Spam).',m:'كل التفاصيل:'},
+ fr:{h:'📱 Nos applications en test fermé gratuit sur Google Play :',s:'Pour rejoindre le test :',s1:'Rejoignez le groupe DONIA Testers avec le même compte Gmail que sur le Play Store :',s2:"Ouvrez le lien de l'application puis appuyez sur « Devenir testeur ».",s3:"Installez l'application depuis le Play Store et gardez-la 14 jours.",sp:"Si vous ne trouvez pas l'invitation du groupe, regardez dans les spams.",m:'Tous les détails :'},
+ en:{h:'📱 Our apps in free closed testing on Google Play:',s:'How to join:',s1:'Join the DONIA Testers group with the same Gmail account you use on the Play Store:',s2:'Open the app link and tap “Become a tester”.',s3:'Install the app from the Play Store and keep it for 14 days.',sp:"Can't find the group invitation? Check your spam folder.",m:'All details:'}};
+const GROUP='https://groups.google.com/g/donia-testers',TESTERS='https://donialabstech.online/testers/';
+const appsBlock=lg=>{const x=ATXT[lg];return [x.h,'',apps.filter(a=>a.st==='open'||a.st==='live').map(a=>`${AEMO[a.id]||'📱'} ${a.n[lg]||a.n.ar}: ${a.d[lg]||a.d.ar}${a.b&&a.b[lg]?' '+a.b[lg]:''}\n${a.st==='live'&&a.s?a.s:a.j}`).join('\n\n'),'',x.s,`1. ${x.s1}\n${GROUP}`,`2. ${x.s2}`,`3. ${x.s3}`,'',x.sp,`${x.m} ${TESTERS}`].join('\n')};
+const qLang=q=>/[\u0600-\u06FF]/.test(q)?'ar':(/[àâçéèêëîïôûùüÿœ]|\b(je|vous|est|les|des|une|pour|comment|quels?|bonjour|merci|application|rejoindre)\b/i.test(q)?'fr':'en');
+const LN={ar:'Arabic',fr:'French',en:'English'};
+const sysFor=lg=>`You are the official assistant of DONIA LABS TECH (مختبر الأفكار الذكية), shown on donialabstech.online. Be precise, professional and warm, like a senior customer advisor at a global tech company.
+
+LANGUAGE: The visitor wrote in ${LN[lg]}. Reply ONLY in ${LN[lg]}. Keep product and app names exactly as written below.
+
+STYLE: Short and clear (about 80 words at most, except the apps answer). Plain text only: no markdown, no ** or #, no tables. Use line breaks; use a numbered list when giving steps. Write every link as a full URL starting with https://. One emoji at most per line.
+
+FACTS ONLY: Use only the facts below. Never invent apps, products, features, prices, clients, dates or numbers. If the answer is not below, say you don't have that detail and offer WhatsApp +213674661737 or contact@donialabstech.online.
+
+OFF-TOPIC: If the question is not about DONIA LABS TECH, its services, products or apps, answer in one polite sentence that you can only help with DONIA LABS TECH, then suggest one thing you can help with.
+
+APPS / GOOGLE PLAY / TESTING / DOWNLOAD QUESTIONS: Reply with exactly this text, unchanged, nothing before it and at most one short closing line after it:
+<<<
+${appsBlock(lg)}
+>>>
+If the visitor says "the app is not available" after joining: tell them to make sure the Play Store account is the same Gmail account that joined the group, or to wait a few minutes after joining.
+
+ABOUT: DONIA LABS TECH is a fully remote digital product lab (no physical office) founded by Daoud Touina in Algeria. It builds AI platforms and agents, professional websites and platforms, EdTech solutions, digital marketing and social media management, and professional video editing.
+PRICING: No fixed packages. Every offer is tailored to the project after a free first consultation. Payment: CCP, BaridiMob, PayPal, bank transfer.
+LIVE PRODUCTS: ${products.filter(p=>p.u&&!p.soon).map(p=>(p.n[lg]||p.n.ar)+' — '+(p.s[lg]||p.s.ar)+': '+(p.d[lg]||p.d.ar)+' '+p.u).join('\n')}
+IN DEVELOPMENT: ${products.filter(p=>p.soon).map(p=>p.n[lg]||p.n.ar).join(', ')}
+OTHER: Telegram bot https://t.me/donialabstech_bot. Contact: WhatsApp +213674661737, contact@donialabstech.online. Free first consultation.`;
 const add=(who,text,html)=>{const d=document.createElement('div');d.className='m '+who;if(html)d.innerHTML=html;else d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
+const rich=(d,text)=>{d.textContent='';d.dir='auto';String(text).replace(/\*\*|__|^#+\s*/gm,'').split('\n').forEach(line=>{const row=document.createElement('div');row.dir='auto';if(!line.trim()){row.className='gap'}String(line).split(/(https?:\/\/[^\s<>"'«»]+)/g).forEach((part,i)=>{if(i%2){const u=part.replace(/[.,،؛;:!?)\]]+$/,'');const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.dir='ltr';a.textContent=u.replace(/^https:\/\//,'');row.appendChild(a);if(u.length<part.length)row.appendChild(document.createTextNode(part.slice(u.length)))}else if(part)row.appendChild(document.createTextNode(part))});d.appendChild(row)});msgs.scrollTop=msgs.scrollHeight};
 /* voice: listen (speech recognition) + speak (speech synthesis), all in the browser */
 const LOC={ar:'ar-DZ',fr:'fr-FR',en:'en-US'};
 const synth=window.speechSynthesis,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -991,10 +1014,10 @@ document.getElementById('aiForm').addEventListener('submit',async e=>{
  inp.value='';add('me',q);hist.push({role:'user',content:q});const voiced=viaVoice;viaVoice=false;
  const w=add('bot','…');
  try{
-  const r=await fetch(CHAT_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:600,system:SYS,messages:hist.slice(-10)}),signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined});
+  const r=await fetch(CHAT_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({max_tokens:900,system:sysFor(qLang(q)),messages:hist.slice(-10)}),signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined});
   if(!r.ok)throw 0;
   const d=await r.json();const a=d.content?.[0]?.text;if(!a)throw 0;
-  w.textContent=a;hist.push({role:'assistant',content:a});
+  rich(w,a);hist.push({role:'assistant',content:a});
   const sb=addSay(w,a);if(voiced&&sb)speak(a,sb);
  }catch(err){hist.pop();w.innerHTML=esc(t('ai.err'))+`<a href="${WA}" target="_blank" rel="noopener">+213 674 66 17 37</a>`}
  msgs.scrollTop=msgs.scrollHeight;
