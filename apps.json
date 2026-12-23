@@ -48,7 +48,7 @@
   {
    "id": "rafeeq",
    "package": "online.donialabstech.rafeeq",
-   "status": "review",
+   "status": "open",
    "name": {
     "ar": "رفيق ضيوف الرحمن",
     "fr": "Rafeeq – Compagnon du pèlerin",
@@ -93,7 +93,7 @@
   {
    "id": "donianova",
    "package": "online.donialabstech.donianova",
-   "status": "review",
+   "status": "open",
    "name": {
     "ar": "DoniaNova: عروض التقنية",
     "fr": "DoniaNova : bons plans tech",
@@ -124,7 +124,7 @@
   {
    "id": "shield",
    "package": "online.donialabstech.shield",
-   "status": "review",
+   "status": "open",
    "name": {
     "ar": "درع دنيا – DONIA SHIELD",
     "fr": "DONIA SHIELD – Sécurité web",
