@@ -356,7 +356,7 @@ LIVE_PRODUCTS = [p for p in PRODUCTS if p.get("status") != "soon"]
 
 # روابط المنتجات — تُضمَّن في prompt قسم products و ai_earn
 PRODUCT_LINKS = {short_name(p): (p.get("url") or product_page(p)) for p in LIVE_PRODUCTS}
-PRODUCT_LINKS.setdefault("CALCTER PRO", "https://payhip.com/builder/public")
+PRODUCT_LINKS.setdefault("CALCTER PRO", "https://payhip.com/DONIALABSTECH")
 
 PAYHIP_STORE = "https://payhip.com/DONIALABSTECH"
 
@@ -698,6 +698,8 @@ def build_html_page(p, area, now, image, product=None):
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://donia-site-chat.daoud1touina.workers.dev https://formspree.io https://cloudflareinsights.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>{esc(p['title'])} | DONIA LABS TECH</title>
 <meta name="description" content="{esc(p['excerpt'][:160])}">
