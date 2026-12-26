@@ -316,10 +316,10 @@ apply(lang);
 <script>
 window.HERO3D={mount:'.hero',scene:'crescent',
  anchor:function(W,H,r){var rtl=document.documentElement.dir==='rtl';
-  if(W<900){return [rtl?W*0.2:W*0.8, 62, 92];}
+  if(W<900){return [W*0.5, 60, 78];}
   var s=document.querySelector('.shot').getBoundingClientRect();
   return [rtl? s.left-r.left+s.width*0.18 : s.right-r.left-s.width*0.18, s.top-r.top-58, 104];},
- lanterns:[[function(W){return W*0.07},function(W,H){return 52},64],[function(W){return W*0.93},function(W,H){return 70},54],[function(W){return W<900?W*0.5:W*0.5},function(){return 40},44]]
+ lanterns:[[function(W){return W<900?W*0.08:W*0.07},function(W,H){return 52},64],[function(W){return W*0.93},function(W,H){return 70},54],[function(W){return W<900?W*0.27:W*0.5},function(){return 40},44]]
 };
 </script>
 <script>
@@ -376,7 +376,7 @@ if (CFG.scene === 'crescent'){
   geo.center();
   const mat = new THREE.MeshStandardMaterial({color:C.gold, metalness:.75, roughness:.28, emissive:C.gold, emissiveIntensity:.18});
   const moon = new THREE.Mesh(geo, mat); moon.rotation.z = .5; hero.add(moon);
-  const halo = new THREE.Mesh(new THREE.CircleGeometry(1.5, 32), new THREE.MeshBasicMaterial({color:C.gold2, transparent:true, opacity:.07, depthWrite:false}));
+  const halo = new THREE.Mesh(new THREE.CircleGeometry(1.5, 32), new THREE.MeshBasicMaterial({color:C.gold2, transparent:true, opacity:.03, depthWrite:false}));
   halo.position.z = -.4; hero.add(halo);
   stars(small()?110:220, [16,9,4], 2.6, C.gold2);
   stars(small()?50:90, [16,9,4], 1.8, C.ice);
@@ -393,7 +393,7 @@ if (CFG.scene === 'crescent'){
   }
   CFG.lanterns = CFG.lanterns || [];
   CFG.lanterns.forEach((l,i)=>{ const g=lantern(); g.userData={px:l[0], py:l[1], ph:i*1.7, s:l[2]||1}; scene.add(g); extras.push(g); });
-  tick = (t)=>{ moon.rotation.y = Math.sin(t*.4)*.5; halo.material.opacity = .06 + Math.sin(t*1.3)*.02; };
+  tick = (t)=>{ moon.rotation.y = Math.sin(t*.4)*.5; halo.material.opacity = .03 + Math.sin(t*1.3)*.012; };
 }
 
 /* ---------- scene: company (AI network around a gold core) ---------- */
