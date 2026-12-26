@@ -1076,7 +1076,7 @@ setLang(lang);
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 window.HERO3D={mount:'.hero',scene:'network',colors:{lapis:0x12306e},
- anchor:function(W,H,r){var o=document.querySelector('.hero .orb');var b=o.getBoundingClientRect();return [b.left-r.left+b.width/2, b.top-r.top+b.height/2, Math.min(b.width,b.height)*0.78];}};
+ anchor:function(W,H,r){var o=document.querySelector('.hero .orb');var b=o.getBoundingClientRect();return [b.left-r.left+b.width/2, b.top-r.top+b.height/2, Math.min(b.width,b.height)*(W<700?0.6:0.78)];}};
 </script>
 <script>
 /* DONIA LABS TECH · 3D hero (trial). Three.js r160, low poly, paused off-screen, static fallback. */
