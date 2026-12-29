@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0A1A3F;--deep:#050D24;--card:#0f2350;--line:rgba(255,255,255,.1);--gold:#E6B035;--yellow:#FFDE59;--blue:#1E6BFF;--txt:#eef2fb;--mut:#9fb0d3}
-*{box-sizing:border-box}html,body{margin:0;background:var(--deep);color:var(--txt);font-family:Cairo,Tajawal,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}*{box-sizing:border-box}html,body{margin:0;background:var(--deep);color:var(--txt);font-family:Cairo,Tajawal,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:radial-gradient(1200px 600px at 85% -10%,rgba(30,107,255,.25),transparent),radial-gradient(900px 500px at -10% 30%,rgba(230,176,53,.12),transparent),var(--deep);min-height:100vh}
 header{display:flex;align-items:center;gap:12px;padding:14px 16px;max-width:1200px;margin:auto}
 header img{width:46px;height:46px;border-radius:50%;background:#fff}
@@ -82,7 +82,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:16px}
 <div class="wrap">
   <section class="stage">
     <div class="cvbox"><canvas id="cv" width="720" height="1280"></canvas><div id="countdown" hidden>3</div></div>
-    <div class="ctrl"><button id="play" class="btn gold sm">تشغيل</button><input id="seek" type="range" min="0" max="1000" value="0"><span id="time">0:00</span></div>
+    <div class="ctrl"><button id="play" class="btn gold sm">تشغيل</button><input id="seek" dir="ltr" type="range" min="0" max="1000" value="0"><span id="time" dir="ltr">0:00</span></div>
     <div class="fmts">
       <button class="fmt on" data-f="9:16">9:16<small>ريلز وتيك توك</small></button>
       <button class="fmt" data-f="16:9">16:9<small>يوتيوب</small></button>
