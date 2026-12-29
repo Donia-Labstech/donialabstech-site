@@ -71,6 +71,14 @@ ol.steps{padding-inline-start:22px;line-height:1.9;margin:6px 0}ol.steps li{marg
 #studioQR canvas{width:150px;height:150px;border-radius:12px;display:block}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--gold);color:var(--navy);font-weight:800;padding:10px 18px;border-radius:999px;transition:.3s;z-index:9;max-width:92vw;text-align:center}#toast.on{transform:translateX(-50%) translateY(0)}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:16px}
+#cv.laser{touch-action:none;cursor:crosshair;outline:3px solid #ff3b4e;outline-offset:-3px}
+#ed{position:fixed;inset:0;z-index:8;background:rgba(2,6,17,.96);display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;overflow:auto}
+#edCv{touch-action:none;border-radius:10px;background:#000;cursor:crosshair;max-width:100%}
+.edbar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:1100px}
+.edbar button{border:1px solid var(--line);background:#081633;color:var(--txt);border-radius:12px;padding:8px 12px;font:800 14px Cairo;cursor:pointer;min-height:40px}
+.edbar button.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.edbar .sw{width:36px;height:36px;padding:0;border-radius:50%;border:3px solid transparent}.edbar .sw.on{border-color:#fff}
+#edTextRow{width:min(100%,520px)}#edCount{color:var(--mut);font-size:13px}
 </style>
 </head>
 <body>
@@ -130,7 +138,8 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:16px}
       <h2>المشاهد</h2>
       <p class="muted">اضغط على أي مشهد لتراه في المعاينة. أضف لقطات شاشة أو مقاطع من هاتفك لمشاهد الميزات والعرض.</p>
       <div id="scenes"></div>
-      <div class="row" style="margin-top:12px"><select id="addType"><option value="feature">ميزة</option><option value="demo">عرض / لقطة شاشة</option><option value="hook">سؤال المشكلة</option><option value="list">قائمة فوائد</option><option value="title">اسم المنتج</option><option value="cta">دعوة + رمز QR</option><option value="intro">افتتاحية الشعار</option><option value="outro">خاتمة</option></select><button id="addScene" class="btn blue sm" style="white-space:nowrap">إضافة مشهد</button></div>
+      <label class="btn blue" style="width:100%">أضف صوراً من هاتفك (مشهد لكل صورة)<input type="file" id="bulkImg" accept="image/*" multiple hidden></label>
+      <div class="row" style="margin-top:12px"><select id="addType"><option value="image">صورة مع شرح</option><option value="feature">ميزة</option><option value="demo">عرض / لقطة شاشة</option><option value="hook">سؤال المشكلة</option><option value="list">قائمة فوائد</option><option value="title">اسم المنتج</option><option value="cta">دعوة + رمز QR</option><option value="intro">افتتاحية الشعار</option><option value="outro">خاتمة</option></select><button id="addScene" class="btn blue sm" style="white-space:nowrap">إضافة مشهد</button></div>
     </div>
 
     <div class="panel" id="pVoice" hidden>
@@ -145,6 +154,10 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:16px}
       <label class="check"><input type="checkbox" id="showPrompter" checked> أظهر الملقّن عند التشغيل العادي أيضاً</label>
       <button id="recBtn" class="btn gold" style="width:100%">ابدأ التسجيل مع المعاينة</button>
       <div id="voiceOut"><p class="muted">لا يوجد تسجيل بعد.</p></div>
+      <h3>القلم الليزري</h3>
+      <p class="muted">أثناء التسجيل مع المعاينة، حرّك إصبعك على المعاينة فيظهر قلم ليزري أحمر يشير إلى ما تشرحه، ويبقى في الفيديو. ويمكنك تسجيل حركة القلم وحدها فوق صوتك المسجّل.</p>
+      <div class="row"><button id="laserRec" class="btn sm">سجّل حركة القلم الليزري</button><button id="laserClear" class="btn ghost sm">حذف حركة القلم</button></div>
+      <p class="muted" id="laserInfo"></p>
       <label>أو أضف ملف صوت جاهزاً<input type="file" id="voiceFile" accept="audio/*,video/*"></label>
       <h3>الموسيقى</h3>
       <label>موسيقى الخلفية<select id="music"><option value="ambient">موسيقى DONIA الهادئة (مجانية، تُصنع في المتصفح)</option><option value="none">بدون موسيقى</option><option value="file">ملف موسيقى من هاتفي</option></select></label>
@@ -182,6 +195,8 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:16px}
         </ol>
         <h3>نصائح لفيديو أقوى</h3>
         <ol class="steps">
+          <li>لشرح صورة: في تبويب المشاهد اضغط «أضف صوراً من هاتفك»، ثم «ارسم الشرح على الصورة». ارسم أسهماً ومربعات إبراز ونصوصاً، واستعمل «تكبير» لتقترب الكاميرا من جزء مهم. تظهر العلامات في الفيديو واحدة بعد الأخرى بالترتيب الذي رسمتها به.</li>
+          <li>القلم الليزري: أثناء «التسجيل مع المعاينة» حرّك إصبعك على المعاينة لتشير إلى ما تشرحه، فيظهر في الفيديو. أو سجّل حركة القلم وحدها من تبويب الصوت.</li>
           <li>لتصوير منتجك وهو يعمل على الهاتف: استعمل مسجّل الشاشة المدمج في أندرويد، ثم أضف المقطع إلى مشهد «عرض».</li>
           <li>الثواني الثلاث الأولى هي الأهم: ابدأ بسؤال المشكلة.</li>
           <li>اصنع من نفس المشروع ثلاث نسخ: غيّر المقاس فقط وصدّر من جديد.</li>
@@ -190,6 +205,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:16px}
         </ol>
         <h3>ما الجديد</h3>
         <ol class="steps">
+          <li>جديد: مشهد «صورة مع شرح» تضيف فيه صورك وترسم عليها أسهماً ومربعات إبراز ونصوصاً وتكبيراً متحركاً، مع قلم ليزري يظهر في الفيديو، وإضافة عدة صور دفعة واحدة.</li>
           <li>الإصدار الأول من DONIA STUDIO: سيناريو تلقائي بثلاث لغات، ثمانية قوالب مشاهد بألوان DONIA، ترجمة على الفيديو، تسجيل الصوت والوجه مع الملقّن، موسيقى مجانية، رمز QR، وثلاثة مقاسات للنشر.</li>
         </ol>
       </div>
@@ -217,6 +233,16 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:16px}
       </ol>
     </div>
   </section>
+</div>
+<div id="ed" hidden>
+  <div class="edbar">
+    <button data-tool="pen">✎ قلم</button><button data-tool="arrow" class="on">➜ سهم</button><button data-tool="box">▢ إبراز</button><button data-tool="text">نص</button><button data-tool="zoom">⌕ تكبير</button>
+    <button class="sw on" data-col="#E6B035" title="ذهبي"></button><button class="sw" data-col="#ff3b4e" title="أحمر"></button><button class="sw" data-col="#1E6BFF" title="أزرق"></button><button class="sw" data-col="#22c55e" title="أخضر"></button><button class="sw" data-col="#ffffff" title="أبيض"></button>
+  </div>
+  <div id="edTextRow" class="row" hidden><input id="edText" placeholder="اكتب النص ثم اضغط على مكانه في الصورة"><button class="mic" id="edDict" title="إملاء">🎤</button></div>
+  <canvas id="edCv"></canvas>
+  <div id="edCount"></div>
+  <div class="edbar"><button id="edUndo">تراجع</button><button id="edClear">مسح الكل</button><button id="edCancel">إلغاء</button><button id="edDone" class="on">حفظ الشرح</button></div>
 </div>
 <footer>DONIA LABS TECH · مختبر الأفكار الذكية · donialabstech.online</footer>
 <div id="toast"></div>
@@ -2749,6 +2775,61 @@ var qrcode = function() {
     ctx.restore();
   }
 
+  /* ---------- explanation marks (pen, arrow, box, text, zoom) ---------- */
+  function markTimes(s) {
+    var n = (s.marks || []).length, span = Math.max(0.5, s.dur - 1.3);
+    return (s.marks || []).map(function (m, i) { return 0.45 + i * span / Math.max(1, n); });
+  }
+  function drawMark(ctx, m, w, h, U, k, p, editing) {
+    if (p <= 0) return;
+    var col = m.c || BRAND.gold, lw = (m.k === 'pen' ? U * 0.85 : U * 0.75) / k;
+    ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw;
+    ctx.shadowColor = hexA(col, 0.6); ctx.shadowBlur = U * 1.2 / k;
+    if (m.k === 'pen' && m.pts && m.pts.length > 1) {
+      var last = Math.max(2, Math.ceil(m.pts.length * clamp(p / 0.85)));
+      ctx.beginPath(); ctx.moveTo(m.pts[0][0] * w, m.pts[0][1] * h);
+      for (var i = 1; i < last; i++) ctx.lineTo(m.pts[i][0] * w, m.pts[i][1] * h);
+      ctx.stroke();
+    } else if (m.k === 'arrow') {
+      var q = ease.out(p / 0.7), ax = m.a[0] * w, ay = m.a[1] * h, bx = ax + (m.b[0] * w - ax) * q, by = ay + (m.b[1] * h - ay) * q;
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+      if (q > 0.5) { var ang = Math.atan2(by - ay, bx - ax), hl = U * 3.2 / k;
+        ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx - hl * Math.cos(ang - 0.45), by - hl * Math.sin(ang - 0.45)); ctx.lineTo(bx - hl * Math.cos(ang + 0.45), by - hl * Math.sin(ang + 0.45)); ctx.closePath(); ctx.fill(); }
+    } else if (m.k === 'box' || (m.k === 'zoom' && editing)) {
+      var r = m.r, sc = m.k === 'zoom' ? 1 : 0.6 + 0.4 * ease.back(p / 0.6), cx = (r[0] + r[2] / 2) * w, cy = (r[1] + r[3] / 2) * h, bw = r[2] * w * sc, bh = r[3] * h * sc;
+      ctx.globalAlpha *= clamp(p / 0.3);
+      if (m.k === 'zoom') { ctx.setLineDash([U * 1.5 / k, U / k]); ctx.strokeStyle = '#fff'; ctx.shadowBlur = 0; }
+      else { ctx.save(); ctx.shadowBlur = 0; ctx.fillStyle = hexA(col, 0.14); rr(ctx, cx - bw / 2, cy - bh / 2, bw, bh, U * 1.2 / k); ctx.fill(); ctx.restore(); }
+      rr(ctx, cx - bw / 2, cy - bh / 2, bw, bh, U * 1.2 / k); ctx.stroke();
+      if (m.k === 'zoom') { setFont(ctx, U * 2.6 / k, 800); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText('ZOOM', cx, cy - bh / 2 - U * 0.4 / k); }
+    } else if (m.k === 'text' && m.t) {
+      var a = ease.out(p / 0.5), fs = U * 3.4 / k; setFont(ctx, fs, 800);
+      var tw = ctx.measureText(m.t).width + fs * 1.2, th = fs * 1.7, tx = m.p[0] * w, ty = m.p[1] * h;
+      ctx.globalAlpha *= a; ctx.shadowBlur = U * 2 / k; ctx.shadowColor = 'rgba(0,0,0,.5)';
+      rr(ctx, tx - tw / 2, ty - th / 2 + (1 - a) * fs * 0.5, tw, th, th / 2); ctx.fillStyle = 'rgba(5,13,36,.88)'; ctx.fill();
+      ctx.shadowBlur = 0; ctx.lineWidth = U * 0.4 / k; ctx.strokeStyle = col; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(m.t, tx, ty + (1 - a) * fs * 0.5 + fs * 0.05);
+    }
+    ctx.restore();
+  }
+  function drawMarks(ctx, marks, w, h, U, k, editing) { (marks || []).forEach(function (m) { drawMark(ctx, m, w, h, U, k, 9, editing); }); }
+  function laser(ctx, W, H, L, t, U) {
+    if (!L || L.length < 2) return;
+    var lo = 0, hi = L.length - 1; if (L[0][0] > t) return;
+    while (lo < hi) { var mid = (lo + hi + 1) >> 1; if (L[mid][0] <= t) lo = mid; else hi = mid - 1; }
+    var cur = L[lo]; if (cur[1] < 0 || t - cur[0] > 0.25) return;
+    var pts = []; for (var i = lo; i >= 0 && t - L[i][0] < 0.4; i--) { if (L[i][1] < 0) break; pts.push(L[i]); }
+    ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (var j = 1; j < pts.length; j++) {
+      var f = 1 - j / pts.length; ctx.strokeStyle = 'rgba(255,40,60,' + (0.55 * f) + ')'; ctx.lineWidth = U * 1.3 * f + 1;
+      ctx.beginPath(); ctx.moveTo(pts[j - 1][1] * W, pts[j - 1][2] * H); ctx.lineTo(pts[j][1] * W, pts[j][2] * H); ctx.stroke();
+    }
+    var x = cur[1] * W, y = cur[2] * H; glow(ctx, x, y, U * 6.5, '#ff2a3c', 0.6);
+    ctx.beginPath(); ctx.arc(x, y, U * 1.7, 0, 7); ctx.fillStyle = '#ff3b4e'; ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, U * 0.55, 0, 7); ctx.fillStyle = '#fff'; ctx.fill();
+    ctx.restore();
+  }
+
   /* ---------- scenes ---------- */
   var SCENES = {
     intro: function (ctx, W, H, P, A, s, lt, U, L) {
@@ -2817,6 +2898,33 @@ var qrcode = function() {
       ctx.save(); ctx.globalAlpha *= vp; ctx.translate(0, (1 - vp) * U * 6);
       if (m) deviceFrame(ctx, m, W * 0.06, y + U * 2, W * 0.88, vh, U, 1 + 0.07 * clamp(lt / s.dur), c);
       else { var mw = Math.min(W * 0.86, vh * 1.5); uiMock(ctx, (W - mw) / 2, y + U * 2, mw, vh, c, lt, 21 + (idx || 0) * 3, U); }
+      ctx.restore();
+    },
+    image: function (ctx, W, H, P, A, s, lt, U, L, idx) {
+      var m = A.media && A.media[s.id], c = P.colors || [BRAND.blue, BRAND.navy], portrait = L.mode === 'portrait';
+      var y = H * 0.12;
+      if (s.kicker) y = kicker(ctx, s.kicker, W / 2, H * 0.12, U, lt, BRAND.gold) + U * 1.5;
+      if (s.title) { var T = fit(ctx, s.title, W * 0.88, 2, U * 5.6, 800, U * 3.4); setFont(ctx, T.size, 800); y = drawLines(ctx, T, W / 2, y + T.size * 0.6, T.size * 1.2, '#fff', lt, 0.1); }
+      var fx = W * 0.05, fw = W * 0.9, fy = y + U * 2.5, fh = (portrait ? H * 0.72 : H * 0.8) - fy;
+      if (!m) { uiMock(ctx, fx + fw * 0.08, fy, fw * 0.84, fh, c, lt, 31 + (idx || 0), U); return; }
+      var d = mediaSize(m), sc0 = Math.min(fw / d.w, fh / d.h), iw = d.w * sc0, ih = d.h * sc0, ix = fx + (fw - iw) / 2, iy = fy + (fh - ih) / 2;
+      var times = markTimes(s), marks = s.marks || [];
+      /* camera: follows zoom marks */
+      var k = 1, cx = 0.5, cy = 0.5;
+      for (var i = 0; i < marks.length; i++) {
+        if (marks[i].k !== 'zoom') continue; var q = ease.inOut((lt - times[i]) / 0.9); if (q <= 0) break;
+        var r = marks[i].r, tk = clamp(Math.min(1 / Math.max(r[2], 0.05), 1 / Math.max(r[3], 0.05)) * 0.92, 1, 4);
+        k = k + (tk - k) * q; cx = cx + (r[0] + r[2] / 2 - cx) * q; cy = cy + (r[1] + r[3] / 2 - cy) * q;
+      }
+      var vp = ease.out(lt / 0.6);
+      ctx.save(); ctx.globalAlpha *= vp;
+      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = U * 5; rr(ctx, ix - U, iy - U, iw + U * 2, ih + U * 2, U * 2.2); ctx.fillStyle = '#0b1736'; ctx.fill(); ctx.restore();
+      ctx.save(); rr(ctx, ix, iy, iw, ih, U * 1.6); ctx.clip();
+      ctx.translate(ix + iw / 2, iy + ih / 2); ctx.scale(k, k); ctx.translate(-cx * iw, -cy * ih);
+      try { ctx.drawImage(m, 0, 0, iw, ih); } catch (e) { }
+      for (var j = 0; j < marks.length; j++) if (marks[j].k !== 'zoom') drawMark(ctx, marks[j], iw, ih, U, k, lt - times[j], false);
+      ctx.restore();
+      ctx.lineWidth = Math.max(1.5, U * 0.3); ctx.strokeStyle = hexA(c[0], 0.75); rr(ctx, ix, iy, iw, ih, U * 1.6); ctx.stroke();
       ctx.restore();
     },
     list: function (ctx, W, H, P, A, s, lt, U, L) {
@@ -2906,11 +3014,12 @@ var qrcode = function() {
       if (P.captions && s.say && s.type !== 'intro') { ctx.save(); ctx.globalAlpha = clamp(Math.min(fin, fout) * 1.2); ctx.direction = L.rtl ? 'rtl' : 'ltr'; captions(ctx, W, H, s, lt, U, L.rtl, L.mode); ctx.restore(); }
     }
     presenter(ctx, W, H, A, U, P.camPos || 'tl');
+    laser(ctx, W, H, A.laser || P.laser, t, U);
     progressBar(ctx, W, H, t, dur, U);
     ctx.restore();
   }
 
-  var api = { drawFrame: drawFrame, totalDuration: totalDuration, sceneAt: sceneAt, TYPES: TYPES, BRAND: BRAND, layoutOf: layoutOf };
+  var api = { drawMarks: drawMarks, drawFrame: drawFrame, totalDuration: totalDuration, sceneAt: sceneAt, TYPES: TYPES, BRAND: BRAND, layoutOf: layoutOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.DONIA_RENDER = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
@@ -3178,6 +3287,7 @@ var qrcode = function() {
     if (!fromRec) startAudio(st.t);
   }
   function stop() {
+    if (st.laserOnly) { st.laserOnly = false; laserEnd(); $('#laserRec').textContent = 'سجّل حركة القلم الليزري'; }
     st.playing = false; $('#play').textContent = 'تشغيل';
     stopAudio(); syncVideos(st.t, false);
   }
@@ -3254,13 +3364,13 @@ var qrcode = function() {
           n--; if (n > 0) { cd.textContent = n; return; }
           clearInterval(h); cd.hidden = true;
           st.recording = true; $('#recBtn').textContent = 'إنهاء التسجيل'; $('#recBtn').classList.add('rec');
-          recorder.start(250); play(true); /* preview plays silently while you talk */
+          recorder.start(250); laserStart(); play(true); /* preview plays silently while you talk */
         }, 900);
       }).catch(function () { toast('اسمح باستعمال الميكروفون' + (withCam ? ' والكاميرا' : '') + ' ثم اضغط مرة أخرى'); });
   }
   function finishRecording() {
     if (!st.recording) return;
-    st.recording = false; stop(); $('#recBtn').textContent = 'ابدأ التسجيل مع المعاينة'; $('#recBtn').classList.remove('rec');
+    st.recording = false; laserEnd(); stop(); $('#recBtn').textContent = 'ابدأ التسجيل مع المعاينة'; $('#recBtn').classList.remove('rec');
     if (recorder && recorder.state !== 'inactive') recorder.stop();
   }
   function setVoice(blob, isVideo) {
@@ -3278,7 +3388,7 @@ var qrcode = function() {
   }
 
   /* ---------- scenes editor ---------- */
-  var TYPE_NAMES = { intro: 'افتتاحية الشعار', title: 'اسم المنتج', hook: 'سؤال المشكلة', feature: 'ميزة', demo: 'عرض / لقطة شاشة', list: 'قائمة فوائد', cta: 'دعوة + رمز QR', outro: 'خاتمة' };
+  var TYPE_NAMES = { intro: 'افتتاحية الشعار', title: 'اسم المنتج', hook: 'سؤال المشكلة', feature: 'ميزة', demo: 'عرض / لقطة شاشة', image: 'صورة مع شرح', list: 'قائمة فوائد', cta: 'دعوة + رمز QR', outro: 'خاتمة' };
   function sceneStart(i) { var a = 0; for (var k = 0; k < i; k++) a += P.scenes[k].dur; return a; }
   function renderScenes() {
     var box = $('#scenes'); box.innerHTML = '';
@@ -3293,8 +3403,9 @@ var qrcode = function() {
         '<div class="sbody">' +
         (s.type === 'intro' ? '' : '<label>عنوان صغير<input data-k="kicker" value="' + esc(s.kicker) + '"></label>') +
         '<label>العنوان<div class="row"><input data-k="title" value="' + esc(s.title) + '"><button class="mic" data-mic="title" title="إملاء">🎤</button></div></label>' +
-        (s.type === 'list' ? '<label>الفوائد (كل سطر فائدة)<textarea data-k="items" rows="3">' + esc((s.items || []).join('\n')) + '</textarea></label>' : '<label>النص<div class="row"><input data-k="text" value="' + esc(s.text) + '"><button class="mic" data-mic="text" title="إملاء">🎤</button></div></label>') +
+        (s.type === 'list' ? '<label>الفوائد (كل سطر فائدة)<textarea data-k="items" rows="3">' + esc((s.items || []).join('\n')) + '</textarea></label>' : s.type === 'image' ? '' : '<label>النص<div class="row"><input data-k="text" value="' + esc(s.text) + '"><button class="mic" data-mic="text" title="إملاء">🎤</button></div></label>') +
         (s.type === 'intro' ? '' : '<label>ما يُقال في هذا المشهد (الترجمة)<div class="row"><textarea data-k="say" rows="2">' + esc(s.say) + '</textarea><span class="col"><button class="mic" data-mic="say" title="إملاء">🎤</button><button class="mic" data-speak="1" title="استمع">🔊</button></span></div></label>') +
+        (s.type === 'image' ? '<div class="media"><label class="btn ghost sm">' + (hasMedia ? 'تغيير الصورة' : 'أضف صورة') + '<input type="file" accept="image/*" data-media="1" hidden></label>' + (hasMedia ? '<button class="btn blue sm" data-a="annot">✎ ارسم الشرح على الصورة</button><span class="ok">' + ((s.marks || []).length ? (s.marks || []).length + ' علامات شرح' : '✓ مضافة') + '</span>' : '<span class="muted">أضف صورة منتجك ثم ارسم عليها الشرح</span>') + '</div>' : '') +
         ((s.type === 'feature' || s.type === 'demo') ? '<div class="media"><label class="btn ghost sm">' + (hasMedia ? 'تغيير الصورة/الفيديو' : 'أضف لقطة شاشة أو فيديو') + '<input type="file" accept="image/*,video/*" data-media="1" hidden></label>' + (hasMedia ? '<button class="btn ghost sm" data-a="clearm">إزالة</button><span class="ok">✓ مضاف</span>' : '<span class="muted">بدونها يظهر رسم واجهة أنيق</span>') + '</div>' : '') +
         '</div>';
       box.appendChild(c);
@@ -3319,6 +3430,7 @@ var qrcode = function() {
     if (a === 'dup') { var c = JSON.parse(JSON.stringify(s)); c.id = s.id + 'c' + Date.now() % 1000; P.scenes.splice(i + 1, 0, c); if (mediaFiles[s.id]) mediaFiles[c.id] = mediaFiles[s.id]; renderScenes(); save(); return; }
     if (a === 'del') { if (P.scenes.length > 1) { P.scenes.splice(i, 1); renderScenes(); save(); } return; }
     if (a === 'clearm') { delete mediaFiles[s.id]; renderScenes(); return; }
+    if (a === 'annot') { openEditor(s); return; }
     if (!st.playing && !/INPUT|TEXTAREA|SELECT|BUTTON|LABEL/.test(e.target.tagName)) { st.t = sceneStart(i) + Math.min(1.2, s.dur / 2); }
   }
   function onSceneFocus(e) { var card = e.target.closest && e.target.closest('.scene'); if (card && !st.playing) { var i = +card.dataset.i; st.t = sceneStart(i) + Math.min(1.4, P.scenes[i].dur * 0.6); } }
@@ -3360,6 +3472,107 @@ var qrcode = function() {
     $('#dictIdea').onclick = function () { dictate($('#aiIdea')); };
     $('#aiGen').onclick = aiWrite;
     $('#dictTag').onclick = function () { dictate($('#pTag')); };
+  }
+
+  /* ---------- explanation editor: pen, arrow, box, text, zoom ---------- */
+  var ED = { s: null, img: null, tool: 'arrow', color: '#E6B035', marks: [], cur: null };
+  function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+  function openEditor(s) {
+    var img = mediaFiles[s.id]; if (!img) { toast('أضف صورة أولاً'); return; }
+    if (st.playing) stop();
+    ED.s = s; ED.img = img; ED.marks = JSON.parse(JSON.stringify(s.marks || [])); ED.cur = null;
+    $('#ed').hidden = false; document.body.style.overflow = 'hidden'; sizeEd(); drawEd();
+  }
+  function sizeEd() {
+    var c = $('#edCv'), w = ED.img.naturalWidth || ED.img.videoWidth || 800, h = ED.img.naturalHeight || ED.img.videoHeight || 600;
+    var sc = Math.min((window.innerWidth - 24) / w, (window.innerHeight - 230) / h, 1100 / w), dpr = Math.min(2, window.devicePixelRatio || 1);
+    c.style.width = Math.round(w * sc) + 'px'; c.style.height = Math.round(h * sc) + 'px'; c.width = Math.round(w * sc * dpr); c.height = Math.round(h * sc * dpr);
+  }
+  function drawEd() {
+    var c = $('#edCv'), x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height);
+    try { x.drawImage(ED.img, 0, 0, c.width, c.height); } catch (e) { }
+    R.drawMarks(x, ED.marks.concat(ED.cur ? [ED.cur] : []), c.width, c.height, c.width / 88, 1, true);
+    $('#edCount').textContent = ED.marks.length ? ED.marks.length + ' علامات، تظهر في الفيديو بهذا الترتيب' : 'ارسم على الصورة بإصبعك أو بالفأرة';
+  }
+  function edPos(e) { var r = $('#edCv').getBoundingClientRect(); return [clamp01((e.clientX - r.left) / r.width), clamp01((e.clientY - r.top) / r.height)]; }
+  function r3(v) { return Math.round(v * 1000) / 1000; }
+  function bindEditor() {
+    var c = $('#edCv');
+    c.addEventListener('pointerdown', function (e) {
+      e.preventDefault(); var p = edPos(e), col = ED.color;
+      if (ED.tool === 'text') { var t = $('#edText').value.trim(); if (!t) { toast('اكتب النص في الخانة أولاً ثم اضغط على مكانه'); return; } ED.marks.push({ k: 'text', p: [r3(p[0]), r3(p[1])], t: t, c: col }); $('#edText').value = ''; drawEd(); return; }
+      if (ED.tool === 'pen') ED.cur = { k: 'pen', pts: [[r3(p[0]), r3(p[1])]], c: col };
+      else if (ED.tool === 'arrow') ED.cur = { k: 'arrow', a: p, b: p, c: col };
+      else ED.cur = { k: ED.tool, r: [p[0], p[1], 0, 0], c: col, o: p };
+      try { c.setPointerCapture(e.pointerId); } catch (x) { }
+      drawEd();
+    });
+    c.addEventListener('pointermove', function (e) {
+      if (!ED.cur) return; e.preventDefault(); var p = edPos(e), m = ED.cur;
+      if (m.k === 'pen') { var l = m.pts[m.pts.length - 1]; if (Math.hypot(p[0] - l[0], p[1] - l[1]) > 0.004) m.pts.push([r3(p[0]), r3(p[1])]); }
+      else if (m.k === 'arrow') m.b = p;
+      else m.r = [Math.min(m.o[0], p[0]), Math.min(m.o[1], p[1]), Math.abs(p[0] - m.o[0]), Math.abs(p[1] - m.o[1])];
+      drawEd();
+    });
+    var up = function () {
+      var m = ED.cur; if (!m) return; ED.cur = null;
+      var ok = m.k === 'pen' ? m.pts.length > 2 : m.k === 'arrow' ? Math.hypot(m.b[0] - m.a[0], m.b[1] - m.a[1]) > 0.02 : (m.r[2] > 0.02 && m.r[3] > 0.02);
+      if (ok) { if (m.a) { m.a = m.a.map(r3); m.b = m.b.map(r3); } if (m.r) m.r = m.r.map(r3); delete m.o; ED.marks.push(m); }
+      drawEd();
+    };
+    c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+    $$('[data-tool]').forEach(function (b) { b.onclick = function () { ED.tool = b.dataset.tool; $$('[data-tool]').forEach(function (x) { x.classList.toggle('on', x === b); }); $('#edTextRow').hidden = ED.tool !== 'text'; }; });
+    $$('[data-col]').forEach(function (b) { b.style.background = b.dataset.col; b.onclick = function () { ED.color = b.dataset.col; $$('[data-col]').forEach(function (x) { x.classList.toggle('on', x === b); }); }; });
+    $('#edUndo').onclick = function () { ED.marks.pop(); drawEd(); };
+    $('#edClear').onclick = function () { ED.marks = []; drawEd(); };
+    $('#edCancel').onclick = closeEditor;
+    $('#edDone').onclick = function () {
+      ED.s.marks = ED.marks; if (ED.marks.length && ED.s.dur < 3 + ED.marks.length * 1.2) ED.s.dur = Math.min(30, Math.round((3 + ED.marks.length * 1.2) * 10) / 10);
+      save(); var i = P.scenes.indexOf(ED.s); closeEditor(); renderScenes(); if (i >= 0) st.t = sceneStart(i) + ED.s.dur - 0.5; toast('تم حفظ الشرح، شغّل المعاينة لتراه يتحرك');
+    };
+    $('#edDict').onclick = function () { dictate($('#edText')); };
+    window.addEventListener('resize', function () { if (!$('#ed').hidden) { sizeEd(); drawEd(); } });
+  }
+  function closeEditor() { $('#ed').hidden = true; document.body.style.overflow = ''; ED.cur = null; }
+
+  /* ---------- laser pointer: drawn on the preview while it plays, kept in the video ---------- */
+  var laserTmp = null, laserDown = false;
+  function laserStart() { laserTmp = []; A.laser = laserTmp; cv.classList.add('laser'); }
+  function laserEnd() {
+    cv.classList.remove('laser');
+    if (laserTmp && laserTmp.length > 3) { P.laser = laserTmp; save(); toast('تم حفظ حركة القلم الليزري'); }
+    laserTmp = null; A.laser = null; laserDown = false; laserInfo();
+  }
+  function laserInfo() { var el = $('#laserInfo'); if (el) el.textContent = P.laser && P.laser.length ? 'حركة قلم محفوظة في الفيديو.' : 'لا توجد حركة قلم بعد.'; }
+  function bindLaser() {
+    var add = function (e, upFlag) {
+      if (!laserTmp || !st.playing) return; e.preventDefault();
+      var r = cv.getBoundingClientRect(), t = Math.round(st.t * 100) / 100;
+      if (upFlag) { laserTmp.push([t, -1, -1]); return; }
+      laserTmp.push([t, r3(clamp01((e.clientX - r.left) / r.width)), r3(clamp01((e.clientY - r.top) / r.height))]);
+    };
+    cv.addEventListener('pointerdown', function (e) { if (!laserTmp) return; laserDown = true; try { cv.setPointerCapture(e.pointerId); } catch (x) { } add(e); });
+    cv.addEventListener('pointermove', function (e) { if (laserDown) add(e); });
+    var up = function (e) { if (laserDown) { laserDown = false; add(e, true); } };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    $('#laserRec').onclick = function () {
+      if (st.recording) return;
+      if (st.laserOnly) { stop(); return; }
+      ensureAC(); st.t = 0; laserStart(); st.laserOnly = true; $('#laserRec').textContent = 'إنهاء حركة القلم'; play();
+      toast('حرّك إصبعك على المعاينة أثناء التشغيل');
+    };
+    $('#laserClear').onclick = function () { P.laser = null; save(); laserInfo(); toast('تم حذف حركة القلم'); };
+    laserInfo();
+  }
+  function addPhotos(files) {
+    var list = Array.prototype.slice.call(files || []).filter(function (f) { return f.type.indexOf('image') === 0; }); if (!list.length) return;
+    var at = -1; P.scenes.forEach(function (s, i) { if (s.type === 'cta') at = i; }); if (at < 0) at = P.scenes.length;
+    var n = 0;
+    list.forEach(function (f, k) {
+      var s = { type: 'image', id: 's' + Date.now() + '_' + k, kicker: '', title: '', text: '', say: '', dur: 5, marks: [] };
+      P.scenes.splice(at + k, 0, s);
+      loadImg(URL.createObjectURL(f)).then(function (img) { if (img) mediaFiles[s.id] = img; n++; if (n === list.length) { renderScenes(); save(); toast('أضيفت ' + n + ' صور، اضغط «ارسم الشرح» على كل صورة'); } });
+    });
   }
 
   /* ---------- AI script writer (inside Claude) ---------- */
@@ -3471,9 +3684,10 @@ var qrcode = function() {
     if (saved && saved.scenes && saved.scenes.length) { P = saved; product = D.PRODUCTS.filter(function (p) { return p.id === P.pid; })[0] || D.PRODUCTS[0]; }
     else { product = D.PRODUCTS[0]; P = newProject(product, 'ar', 'promo'); }
     loadImg(ASSETS.logo).then(function (i) { A.logo = i; });
-    refreshAssets(); fillProduct(); bindProduct(); renderScenes(); bindTabs(); sizePreview();
+    refreshAssets(); fillProduct(); bindProduct(); renderScenes(); bindTabs(); sizePreview(); bindEditor(); bindLaser();
+    $('#bulkImg').onchange = function () { addPhotos(this.files); this.value = ''; };
     var sb = $('#scenes'); sb.addEventListener('input', onSceneInput); sb.addEventListener('change', function (e) { onSceneInput(e); onMedia(e); }); sb.addEventListener('click', onSceneClick); sb.addEventListener('focusin', onSceneFocus);
-    $('#addScene').onclick = function () { var t = $('#addType').value; var s = { type: t, id: 's' + Date.now(), kicker: '', title: TYPE_NAMES[t], text: '', say: '', items: t === 'list' ? ['فائدة أولى', 'فائدة ثانية'] : undefined, dur: 4 }; P.scenes.push(s); renderScenes(); save(); st.t = dur() - 2; };
+    $('#addScene').onclick = function () { var t = $('#addType').value; var s = { type: t, id: 's' + Date.now(), kicker: '', title: t === 'image' ? '' : TYPE_NAMES[t], text: '', say: '', items: t === 'list' ? ['فائدة أولى', 'فائدة ثانية'] : undefined, dur: 4 }; P.scenes.push(s); renderScenes(); save(); st.t = dur() - 2; };
     $('#play').onclick = function () { if (st.recording) return; st.playing ? stop() : play(); };
     $('#seek').oninput = function () { if (st.recording) return; st.t = this.value / 1000 * dur(); if (st.playing) { stopAudio(); startAudio(st.t); } else syncVideos(st.t, false); };
     $$('.fmt').forEach(function (b) { b.onclick = function () { if (st.exporting) return; st.format = b.dataset.f; sizePreview(); }; });
