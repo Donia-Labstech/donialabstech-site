@@ -2,6 +2,103 @@
  "_readme": "مصدر واحد لكل منتجات DONIA LABS TECH. أضف منتجاً هنا ثم شغّل scripts/build_product_pages.py: يحدّث قسم المنتجات في index.html وصفحة كل منتج و products/index.html. isNew=true يجعل وكيل المقالات يكتب عنه أولاً. status: live | sale | soon. لا تكتب ميزة أو سعراً غير صحيح، فالوكيل يكتب من هذه البيانات فقط.",
  "products": [
   {
+   "slug": "donia-tap",
+   "name": {
+    "ar": "DONIA TAP — بطاقة ولاء ذكية بـ QR وNFC",
+    "fr": "DONIA TAP — Carte de fidélité QR et NFC",
+    "en": "DONIA TAP — QR and NFC loyalty card"
+   },
+   "cat": {
+    "ar": "ولاء الزبائن للمحلات",
+    "fr": "Fidélisation client",
+    "en": "Customer loyalty"
+   },
+   "desc": {
+    "ar": "بطاقة ولاء رقمية للمحلات: يمسح الزبون رمز QR أو يلمس بطاقة NFC فتصله بطاقته دون تطبيق، وكل زيارة تضيء نقطة في نجمة ثمانية. ومحرك وِصال يتعلم إيقاع كل زبون ويجهز لصاحب المحل رسالة العودة في أفضل وقت.",
+    "fr": "Carte de fidélité numérique pour commerces : le client scanne un QR ou touche une carte NFC et reçoit sa carte sans application. Chaque visite allume une branche d'une étoile à huit branches, et le moteur Wisal prépare le bon message de retour au bon moment.",
+    "en": "A digital loyalty card for shops: customers scan a QR code or tap an NFC card and get their card with no app. Each visit lights a point on an eight-point star, and the Wisal engine prepares the right comeback message at the right time."
+   },
+   "url": "https://tap.donialabstech.online",
+   "status": "sale",
+   "isNew": true,
+   "added": "2026-12-31",
+   "glyph": "cart",
+   "img": "images/products/donia-tap.webp",
+   "colors": [
+    "#e9b949",
+    "#0b1e4a"
+   ],
+   "cta": {
+    "ar": "جرّب العرض مجاناً"
+   },
+   "buy": {
+    "url": "https://shop.donialabstech.online/b/nCST5",
+    "ar": "اشترِ الرخصة من المتجر"
+   },
+   "price": {
+    "ar": "سعر الإطلاق 49 يورو للسنة لكل محل حتى 31 مارس 2027، بدل 99 يورو. تجربة مجانية 30 يوماً بكل الميزات.",
+    "note": "رخصة سنوية واحدة لكل محل، بلا اشتراكات معقدة. قد يتغير السعر لاحقاً."
+   },
+   "audience": "المقاهي والحلاقون والمخابز والمطاعم والصيدليات وصالونات التجميل، في الجزائر وفي كل الدول",
+   "features": [
+    "الزبون لا يحمّل أي تطبيق: يمسح رمز QR أو يلمس بطاقة NFC فتظهر بطاقته",
+    "نجمة ثمانية من الزخرفة المغاربية تضيء نقطة مع كل زيارة، بمستويات برونزي وفضي وذهبي",
+    "محرك وِصال: يعرف من بدأ يتأخر ومن غاب طويلاً ومن لم يعد بعد زيارته الأولى، ويقترح أفضل وقت للرسالة",
+    "نبض المحل والقيمة العائدة كل شهر",
+    "حلقة الحي: محلات متجاورة تتبادل الزبائن بهدية ترحيب",
+    "هدية صديق، وترحيب بصوت صاحب المحل ورد صوتي على آراء الزبائن",
+    "مواسم جاهزة: رمضان والعيدان والمولد ويناير والدخول المدرسي",
+    "لافتة QR جاهزة للطباعة وبرمجة بطاقات NFC من الهاتف",
+    "ثلاث لغات: العربية والفرنسية والإنجليزية، ويعمل دون إنترنت",
+    "حماية البيانات: صاحب المحل يرى الاسم الأول فقط، والرسائل لمن وافق، والزبون يحذف بطاقته متى شاء"
+   ],
+   "intl": {
+    "fr": {
+     "title": "DONIA TAP : vos clients reviennent",
+     "desc": "Carte de fidélité numérique pour commerces, par QR et NFC, sans application pour le client. Le moteur Wisal apprend le rythme de chaque client et vous prépare le bon message au bon moment.",
+     "features": [
+      "Aucune application à installer pour le client",
+      "Étoile à huit branches inspirée du motif maghrébin, niveaux bronze, argent et or",
+      "Moteur Wisal : clients en retard, absents ou venus une seule fois, et meilleur moment d'envoi",
+      "Cercle du quartier, cadeau parrainage, accueil vocal du commerçant",
+      "Saisons prêtes : Ramadan, Aïds, Mawlid, Yennayer, rentrée",
+      "Arabe, français et anglais, fonctionne hors ligne"
+     ],
+     "price": "Prix de lancement : 49 € par an et par commerce jusqu'au 31 mars 2027, au lieu de 99 €. Essai gratuit de 30 jours. Le prix peut changer.",
+     "cta": "Essayer la démo gratuite",
+     "buy": "Acheter la licence"
+    },
+    "en": {
+     "title": "DONIA TAP: your customers come back",
+     "desc": "A digital loyalty card for shops, by QR and NFC, with no app for the customer. The Wisal engine learns each customer's rhythm and prepares the right message at the right time.",
+     "features": [
+      "No app for the customer to install",
+      "Eight-point star inspired by Maghrebi patterns, bronze, silver and gold tiers",
+      "Wisal engine: customers slipping, long absent or seen once, plus the best time to send",
+      "Neighbourhood circle, friend gift, shop owner's voice welcome",
+      "Ready seasons: Ramadan, Eids, Mawlid, Yennayer, back to school",
+      "Arabic, French and English, works offline"
+     ],
+     "price": "Launch price: €49 per year per shop until 31 March 2027, instead of €99. 30-day free trial. Prices may change.",
+     "cta": "Try the free demo",
+     "buy": "Buy the licence"
+    }
+   },
+   "keywords": [
+    "بطاقة ولاء",
+    "ولاء الزبائن",
+    "QR",
+    "NFC",
+    "محل",
+    "مقهى",
+    "حلاق",
+    "وِصال",
+    "carte de fidélité",
+    "loyalty card",
+    "DONIA TAP"
+   ]
+  },
+  {
    "slug": "donia-smart-stock",
    "name": {
     "ar": "DONIA SMART STOCK — تسيير المخازن",
