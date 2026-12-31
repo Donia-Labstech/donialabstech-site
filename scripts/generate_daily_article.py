@@ -767,6 +767,7 @@ footer{{text-align:center;padding:24px;font-size:.8rem;color:#64748b;border-top:
 <div class="tags">{''.join(f'<span class="tag">{esc(t)}</span>' for t in p["tags"])}</div>
 </div>
 <footer>© 2026 DONIA LABS TECH — <a href="{SITE_URL}">donialabstech.online</a></footer>
+<script src="/greetings/donia-greetings.js" data-site="company" data-donia-greet defer></script>
 </body>
 </html>"""
 

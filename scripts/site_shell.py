@@ -163,6 +163,7 @@ def shell(title, desc, canonical, body, jsonld, active="", og_img=None, qr=False
 <div class="voice"><button id="vSay" type="button" aria-pressed="false" title="اقرأ الصفحة بصوت عالٍ" aria-label="اقرأ الصفحة بصوت عالٍ">🔊</button><button id="vMic" type="button" aria-pressed="false" title="قل: اقرأ، تطبيقات، مختبر، منتجات، تواصل" aria-label="أوامر صوتية">🎤</button></div>
 {qr_lib}
 <script>{VOICE_JS}</script>
+<script src="/greetings/donia-greetings.js" data-site="company" data-donia-greet defer></script>
 </body>
 </html>
 """
