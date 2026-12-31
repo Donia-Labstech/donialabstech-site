@@ -139,5 +139,6 @@ var mb=document.querySelector('.mb'),nv=document.getElementById('nav');
 if(mb)mb.addEventListener('click',function(){var o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 document.querySelectorAll('[data-qr]').forEach(function(el){try{new QRCode(el,{text:el.dataset.qr,width:130,height:130,colorDark:'#071634',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){el.innerHTML='<a style="color:#071634;font-size:12px;word-break:break-all" href="'+el.dataset.qr+'">'+el.dataset.qr+'</a>'}});
 })();</script>
+<script src="/greetings/donia-greetings.js" data-site="company" data-donia-greet defer></script>
 </body>
 </html>
